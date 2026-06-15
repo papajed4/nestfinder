@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NestFinder Real Estate | Property Listings</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Premium CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts - Inter only -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Additional page-specific styles */
+        .filter-sidebar {
+            transition: all 0.3s ease;
+        }
+
+        .filter-group {
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .filter-group:last-child {
+            border-bottom: none;
+        }
+
+        .price-slider {
+            width: 100%;
+            height: 4px;
+            border-radius: 5px;
+            background: #e9ecef;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .price-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #0066cc;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3);
+        }
+
+        .filter-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .filter-checkbox input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #0066cc;
+        }
+
+        .bed-bath-btn {
+            padding: 8px 16px;
+            border: 1px solid #e9ecef;
+            border-radius: 40px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.875rem;
+        }
+
+        .bed-bath-btn.active {
+            background: #0066cc;
+            color: white;
+            border-color: #0066cc;
+        }
+
+        .view-toggle-btn {
+            padding: 8px 16px;
+            border: 1px solid #e9ecef;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .view-toggle-btn.active {
+            background: #0066cc;
+            color: white;
+            border-color: #0066cc;
+        }
+
+        .view-toggle-btn:first-child {
+            border-radius: 40px 0 0 40px;
+        }
+
+        .view-toggle-btn:last-child {
+            border-radius: 0 40px 40px 0;
+        }
+
+        /* List view specific styles */
+        .list-view .property-card {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+        }
+
+        .list-view .property-gallery {
+            width: 280px;
+            height: 200px;
+            flex-shrink: 0;
+        }
+
+        .list-view .property-info {
+            flex: 1;
+        }
+
+        @media (max-width: 768px) {
+            .list-view .property-card {
+                flex-direction: column;
+            }
+
+            .list-view .property-gallery {
+                width: 100%;
+                height: 240px;
+            }
+        }
+
+        /* Map view overlay */
+        .map-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            z-index: 1000;
+            display: none;
+        }
+
+        .map-overlay.active {
+            display: block;
+        }
+
+        .map-container {
+            height: 100vh;
+            background: #e9ecef;
+            position: relative;
+        }
+
+        .close-map {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s;
+        }
+
+        .close-map:hover {
+            transform: scale(1.05);
+        }
+
+        /* Mobile filter drawer */
+        .filter-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 85%;
+            max-width: 400px;
+            height: 100vh;
+            background: white;
+            z-index: 1001;
+            transition: right 0.3s ease;
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+        }
+
+        .filter-drawer.active {
+            right: 0;
+        }
+
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+        }
+
+        .drawer-overlay.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== NAVIGATION BAR (same as index) ==================== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-inner">
+                <a href="index.html" class="logo">NestFinder</a>
+                <div class="nav-links">
+                    <a href="buy.html" class="nav-link">Buy</a>
+                    <a href="sell.html" class="nav-link">Sell</a>
+                    <a href="listings.html" class="nav-link active">Listings</a>
+                    <a href="map-search.html" class="nav-link">Map Search</a>
+                    <a href="agents.html" class="nav-link">Agents</a>
+                    <a href="neighborhood-guide.html" class="nav-link">Neighborhoods</a>
+                    <a href="blog.html" class="nav-link">Insights</a>
+                </div>
+                <div class="nav-actions">
+                    <a href="saved-listings.html" class="favorites-icon">
+                        <i class="bi bi-heart"></i>
+                        <span class="favorites-count">3</span>
+                    </a>
+                    <a href="contact.html" class="btn-contact">Contact</a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="buy.html">Buy</a>
+                <a href="sell.html">Sell</a>
+                <a href="listings.html">Listings</a>
+                <a href="map-search.html">Map Search</a>
+                <a href="agents.html">Agents</a>
+                <a href="neighborhood-guide.html">Neighborhoods</a>
+                <a href="blog.html">Insights</a>
+                <a href="saved-listings.html">Favorites</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== PAGE HEADER ==================== -->
+    <section class="page-header"
+        style="background: linear-gradient(135deg, #f8faff 0%, #ffffff 100%); padding: 48px 0 32px;">
+        <div class="container">
+            <div class="flex justify-between items-center flex-wrap gap-4">
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-bold text-[#222222]">Property Listings</h1>
+                    <p class="text-gray-500 mt-2">Discover your perfect home from our curated collection</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-sm text-gray-500" id="resultsCount">Showing 24 properties</span>
+                    <button class="filter-drawer-open md:hidden btn-secondary"
+                        style="padding: 10px 20px; border: 1px solid #e9ecef; border-radius: 40px; background: white;">
+                        <i class="bi bi-funnel"></i> Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <section class="py-8">
+        <div class="container">
+            <div class="flex gap-8">
+
+                <!-- FILTER SIDEBAR (Desktop) -->
+                <aside class="filter-sidebar hidden md:block w-80 flex-shrink-0">
+                    <div class="bg-white rounded-2xl border border-soft p-6 sticky top-24">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="font-bold text-lg">Filters</h3>
+                            <button class="text-sm text-[#0066cc] hover:underline" id="clearFilters">Clear all</button>
+                        </div>
+
+                        <!-- Price Range -->
+                        <div class="filter-group">
+                            <h4 class="font-semibold mb-3">Price Range</h4>
+                            <div class="space-y-4">
+                                <input type="range" min="0" max="5000000" step="50000" class="price-slider w-full"
+                                    id="priceSlider">
+                                <div class="flex justify-between text-sm">
+                                    <span>$<span id="minPriceVal">0</span></span>
+                                    <span>$<span id="maxPriceVal">5,000,000</span></span>
+                                </div>
+                                <div class="flex gap-2">
+                                    <input type="text" placeholder="Min"
+                                        class="border border-soft rounded-xl px-3 py-2 w-full text-sm"
+                                        id="minPriceInput">
+                                    <input type="text" placeholder="Max"
+                                        class="border border-soft rounded-xl px-3 py-2 w-full text-sm"
+                                        id="maxPriceInput">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bedrooms -->
+                        <div class="filter-group">
+                            <h4 class="font-semibold mb-3">Bedrooms</h4>
+                            <div class="flex gap-2 flex-wrap">
+                                <button class="bed-bath-btn bed-btn active" data-beds="any">Any</button>
+                                <button class="bed-bath-btn bed-btn" data-beds="1">1+</button>
+                                <button class="bed-bath-btn bed-btn" data-beds="2">2+</button>
+                                <button class="bed-bath-btn bed-btn" data-beds="3">3+</button>
+                                <button class="bed-bath-btn bed-btn" data-beds="4">4+</button>
+                            </div>
+                        </div>
+
+                        <!-- Bathrooms -->
+                        <div class="filter-group">
+                            <h4 class="font-semibold mb-3">Bathrooms</h4>
+                            <div class="flex gap-2 flex-wrap">
+                                <button class="bed-bath-btn bath-btn active" data-baths="any">Any</button>
+                                <button class="bed-bath-btn bath-btn" data-baths="1">1+</button>
+                                <button class="bed-bath-btn bath-btn" data-baths="2">2+</button>
+                                <button class="bed-bath-btn bath-btn" data-baths="3">3+</button>
+                            </div>
+                        </div>
+
+                        <!-- Property Type -->
+                        <div class="filter-group">
+                            <h4 class="font-semibold mb-3">Property Type</h4>
+                            <label class="filter-checkbox"><input type="checkbox" value="house"> Single Family</label>
+                            <label class="filter-checkbox"><input type="checkbox" value="condo"> Condo/Townhouse</label>
+                            <label class="filter-checkbox"><input type="checkbox" value="apartment"> Apartment</label>
+                            <label class="filter-checkbox"><input type="checkbox" value="luxury"> Luxury Estate</label>
+                        </div>
+
+                        <!-- Features -->
+                        <div class="filter-group">
+                            <h4 class="font-semibold mb-3">Features</h4>
+                            <label class="filter-checkbox"><input type="checkbox" value="pool"> Swimming Pool</label>
+                            <label class="filter-checkbox"><input type="checkbox" value="garage"> Garage</label>
+                            <label class="filter-checkbox"><input type="checkbox" value="basement"> Basement</label>
+                            <label class="filter-checkbox"><input type="checkbox" value="waterfront"> Waterfront</label>
+                        </div>
+
+                        <button class="btn-primary w-full py-3 rounded-xl mt-4" id="applyFilters">Apply Filters</button>
+                    </div>
+                </aside>
+
+                <!-- PROPERTIES GRID -->
+                <div class="flex-1">
+                    <!-- Top Bar: Results, Sort, View Toggle, Map Toggle -->
+                    <div
+                        class="bg-white rounded-xl border border-soft p-4 mb-6 flex flex-wrap justify-between items-center gap-4">
+                        <div class="text-sm text-gray-600">
+                            <span id="resultCountText">24</span> properties found
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <select class="border border-soft rounded-xl px-4 py-2 text-sm" id="sortSelect">
+                                <option value="newest">Newest</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="sqft">Square Footage</option>
+                            </select>
+
+                            <div class="flex view-toggle">
+                                <button class="view-toggle-btn active" id="gridViewBtn">
+                                    <i class="bi bi-grid-3x3-gap-fill"></i> Grid
+                                </button>
+                                <button class="view-toggle-btn" id="listViewBtn">
+                                    <i class="bi bi-list-ul"></i> List
+                                </button>
+                            </div>
+
+                            <button class="view-toggle-btn" id="mapToggleBtn">
+                                <i class="bi bi-map"></i> Map View
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Properties Container -->
+                    <div id="propertiesContainer" class="property-grid">
+                        <!-- Properties will be dynamically injected here -->
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="flex justify-center mt-12">
+                        <nav class="flex gap-2">
+                            <button class="px-4 py-2 border border-soft rounded-lg hover:bg-gray-50">Prev</button>
+                            <button class="px-4 py-2 bg-[#0066cc] text-white rounded-lg">1</button>
+                            <button class="px-4 py-2 border border-soft rounded-lg hover:bg-gray-50">2</button>
+                            <button class="px-4 py-2 border border-soft rounded-lg hover:bg-gray-50">3</button>
+                            <button class="px-4 py-2 border border-soft rounded-lg hover:bg-gray-50">Next</button>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP OVERLAY -->
+    <div class="map-overlay" id="mapOverlay">
+        <div class="map-container">
+            <div class="close-map" id="closeMapBtn">
+                <i class="bi bi-x-lg"></i>
+            </div>
+            <iframe width="100%" height="100%" frameborder="0" style="border:0"
+                src="https://www.google.com/maps/embed/v1/search?q=real+estate+Los+Angeles&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <!-- MOBILE FILTER DRAWER -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <div class="filter-drawer" id="filterDrawer">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-bold text-xl">Filters</h3>
+                <button class="close-drawer text-2xl">&times;</button>
+            </div>
+            <!-- Same filter content as desktop -->
+            <div class="filter-group">
+                <h4 class="font-semibold mb-3">Price Range</h4>
+                <div class="space-y-4">
+                    <input type="range" min="0" max="5000000" step="50000" class="price-slider w-full"
+                        id="mobilePriceSlider">
+                    <div class="flex justify-between text-sm">
+                        <span>$<span id="mobileMinPriceVal">0</span></span>
+                        <span>$<span id="mobileMaxPriceVal">5,000,000</span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="filter-group">
+                <h4 class="font-semibold mb-3">Bedrooms</h4>
+                <div class="flex gap-2 flex-wrap">
+                    <button class="bed-bath-btn mobile-bed-btn active" data-beds="any">Any</button>
+                    <button class="bed-bath-btn mobile-bed-btn" data-beds="1">1+</button>
+                    <button class="bed-bath-btn mobile-bed-btn" data-beds="2">2+</button>
+                    <button class="bed-bath-btn mobile-bed-btn" data-beds="3">3+</button>
+                    <button class="bed-bath-btn mobile-bed-btn" data-beds="4">4+</button>
+                </div>
+            </div>
+            <button class="btn-primary w-full py-3 rounded-xl mt-4" id="mobileApplyFilters">Apply Filters</button>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER (same as index) ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">NestFinder</div>
+                    <p class="footer-description">Find your perfect home with confidence. Premium real estate services
+                        since 2012.</p>
+                    <div class="equal-housing">
+                        <img src="https://placehold.co/120x40/e9ecef/333?text=Equal+Housing+Logo"
+                            alt="Equal Housing Opportunity">
+                    </div>
+                    <p class="license">CA DRE #02123456 | FL #CQ1067890</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="listings.html">All Listings</a></li>
+                        <li><a href="map-search.html">Map Search</a></li>
+                        <li><a href="agents.html">Find an Agent</a></li>
+                        <li><a href="blog.html">Market Trends</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="mortgage-calculator.html">Mortgage Calculator</a></li>
+                        <li><a href="sell.html">Home Valuation</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-geo-alt"></i> 888 Market St, San Francisco, CA</li>
+                        <li><i class="bi bi-telephone"></i> (800) 555-1234</li>
+                        <li><i class="bi bi-envelope"></i> hello@nestfinder.com</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 NestFinder Real Estate. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 600, once: true });
+
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('active'));
+        }
+
+        // Sample property data
+        const properties = [
+            { id: 1, price: 895000, address: "1428 Sunset Blvd", city: "Los Angeles, CA", beds: 4, baths: 3, sqft: 2450, type: "house", year: 2020, image: "https://placehold.co/600x400/e9ecef/222?text=Modern+Villa", agent: "Emily Chen", agentImg: "https://randomuser.me/api/portraits/women/68.jpg", badge: "Hot Home", featured: true },
+            { id: 2, price: 649000, address: "855 Grand Ave #PH", city: "Austin, TX", beds: 2, baths: 2, sqft: 1280, type: "condo", year: 2018, image: "https://placehold.co/600x400/e9ecef/222?text=Downtown+Condo", agent: "Marcus Lee", agentImg: "https://randomuser.me/api/portraits/men/32.jpg", badge: "New" },
+            { id: 3, price: 1250000, address: "27 Magnolia Lane", city: "Greenwich, CT", beds: 5, baths: 4, sqft: 3800, type: "house", year: 2005, image: "https://placehold.co/600x400/e9ecef/222?text=Suburban+Estate", agent: "Sarah Johnson", agentImg: "https://randomuser.me/api/portraits/women/45.jpg", features: ["pool"] },
+            { id: 4, price: 2495000, address: "412 Ocean Drive", city: "Miami, FL", beds: 4, baths: 3.5, sqft: 2950, type: "luxury", year: 2022, image: "https://placehold.co/600x400/e9ecef/222?text=Beachfront+Retreat", agent: "David Rivera", agentImg: "https://randomuser.me/api/portraits/men/75.jpg", badge: "Hot Home" },
+            { id: 5, price: 525000, address: "1890 Elm Street", city: "Denver, CO", beds: 3, baths: 2, sqft: 1650, type: "house", year: 1995, image: "https://placehold.co/600x400/e9ecef/222?text=Mountain+View", agent: "Lisa Wong", agentImg: "https://randomuser.me/api/portraits/women/22.jpg" },
+            { id: 6, price: 789000, address: "4500 Lake Shore Dr", city: "Chicago, IL", beds: 3, baths: 2.5, sqft: 2100, type: "condo", year: 2015, image: "https://placehold.co/600x400/e9ecef/222?text=Lakefront+Condos", agent: "James Wilson", agentImg: "https://randomuser.me/api/portraits/men/45.jpg", features: ["garage"] }
+        ];
+
+        function renderProperties(filteredProps = properties) {
+            const container = document.getElementById('propertiesContainer');
+            const isGridView = document.getElementById('gridViewBtn').classList.contains('active');
+
+            container.className = isGridView ? 'property-grid' : 'property-grid list-view';
+
+            container.innerHTML = filteredProps.map(prop => `
+      <div class="property-card" data-aos="fade-up" onclick="window.location.href='property-detail.html?id=${prop.id}'">
+        <div class="property-gallery">
+          <img src="${prop.image}" alt="Property" class="property-image">
+          ${prop.badge ? `<div class="property-badge property-badge-${prop.badge === 'Hot Home' ? 'hot' : 'new'}">${prop.badge}</div>` : ''}
+          <button class="favorite-button" onclick="event.stopPropagation(); this.classList.toggle('active');">
+            <i class="bi bi-heart"></i>
+          </button>
+        </div>
+        <div class="property-info">
+          <div class="property-price">$${prop.price.toLocaleString()}</div>
+          <div class="property-address">${prop.address}</div>
+          <div class="property-location">${prop.city}</div>
+          <div class="property-details">
+            <span><i class="bi bi-door-open"></i> ${prop.beds} Beds</span>
+            <span><i class="bi bi-droplet"></i> ${prop.baths} Baths</span>
+            <span><i class="bi bi-aspect-ratio"></i> ${prop.sqft.toLocaleString()} sqft</span>
+          </div>
+          <div class="property-footer">
+            <div class="agent-info">
+              <img src="${prop.agentImg}" alt="Agent" class="agent-avatar">
+              <span class="agent-name">${prop.agent}</span>
+            </div>
+            <div class="property-tag">Built ${prop.year}</div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+            document.getElementById('resultCountText').innerText = filteredProps.length;
+        }
+
+        // View toggle
+        document.getElementById('gridViewBtn').addEventListener('click', function () {
+            this.classList.add('active');
+            document.getElementById('listViewBtn').classList.remove('active');
+            renderProperties();
+        });
+
+        document.getElementById('listViewBtn').addEventListener('click', function () {
+            this.classList.add('active');
+            document.getElementById('gridViewBtn').classList.remove('active');
+            renderProperties();
+        });
+
+        // Map toggle
+        const mapOverlay = document.getElementById('mapOverlay');
+        document.getElementById('mapToggleBtn').addEventListener('click', () => mapOverlay.classList.add('active'));
+        document.getElementById('closeMapBtn').addEventListener('click', () => mapOverlay.classList.remove('active'));
+
+        // Mobile filter drawer
+        const filterDrawer = document.getElementById('filterDrawer');
+        const drawerOverlay = document.getElementById('drawerOverlay');
+        document.querySelector('.filter-drawer-open')?.addEventListener('click', () => {
+            filterDrawer.classList.add('active');
+            drawerOverlay.classList.add('active');
+        });
+        document.querySelector('.close-drawer')?.addEventListener('click', () => {
+            filterDrawer.classList.remove('active');
+            drawerOverlay.classList.remove('active');
+        });
+        drawerOverlay.addEventListener('click', () => {
+            filterDrawer.classList.remove('active');
+            drawerOverlay.classList.remove('active');
+        });
+
+        // Initial render
+        renderProperties();
+    </script>
+
+</body>
+
+</html>

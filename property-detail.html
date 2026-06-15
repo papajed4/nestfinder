@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NestFinder Real Estate | 1428 Sunset Blvd - Modern Villa</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Premium CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts - Inter only -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Chart.js for price history -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <style>
+        /* Gallery specific styles */
+        .gallery-main {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            background: #f8f9fa;
+        }
+
+        .gallery-main-img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-thumbnails {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .gallery-thumb {
+            width: 100px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            opacity: 0.7;
+        }
+
+        .gallery-thumb:hover,
+        .gallery-thumb.active {
+            opacity: 1;
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0066cc;
+            font-size: 1.25rem;
+        }
+
+        .info-row {
+            display: flex;
+            padding: 16px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .info-label {
+            width: 140px;
+            font-weight: 500;
+            color: #6c757d;
+        }
+
+        .info-value {
+            flex: 1;
+            color: #222222;
+            font-weight: 500;
+        }
+
+        .score-badge {
+            background: linear-gradient(135deg, #0066cc, #00a699);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .school-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            border: 1px solid #e9ecef;
+            border-radius: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .school-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .rating-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.125rem;
+        }
+
+        .rating-excellent {
+            background: #28a745;
+            color: white;
+        }
+
+        .rating-good {
+            background: #ffc107;
+            color: #222;
+        }
+
+        .rating-average {
+            background: #fd7e14;
+            color: white;
+        }
+
+        .schedule-form input,
+        .schedule-form select,
+        .schedule-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+        }
+
+        .schedule-form input:focus,
+        .schedule-form select:focus,
+        .schedule-form textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .mortgage-result {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-main-img {
+                height: 300px;
+            }
+
+            .info-row {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .info-label {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-inner">
+                <a href="index.html" class="logo">NestFinder</a>
+                <div class="nav-links">
+                    <a href="buy.html" class="nav-link">Buy</a>
+                    <a href="sell.html" class="nav-link">Sell</a>
+                    <a href="listings.html" class="nav-link">Listings</a>
+                    <a href="map-search.html" class="nav-link">Map Search</a>
+                    <a href="agents.html" class="nav-link">Agents</a>
+                    <a href="neighborhood-guide.html" class="nav-link">Neighborhoods</a>
+                    <a href="blog.html" class="nav-link">Insights</a>
+                </div>
+                <div class="nav-actions">
+                    <a href="saved-listings.html" class="favorites-icon">
+                        <i class="bi bi-heart"></i>
+                        <span class="favorites-count">3</span>
+                    </a>
+                    <a href="contact.html" class="btn-contact">Contact</a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="buy.html">Buy</a>
+                <a href="sell.html">Sell</a>
+                <a href="listings.html">Listings</a>
+                <a href="map-search.html">Map Search</a>
+                <a href="agents.html">Agents</a>
+                <a href="neighborhood-guide.html">Neighborhoods</a>
+                <a href="blog.html">Insights</a>
+                <a href="saved-listings.html">Favorites</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== PROPERTY DETAIL ==================== -->
+    <div class="container py-8">
+
+        <!-- Breadcrumb -->
+        <div class="text-sm text-gray-500 mb-6">
+            <a href="index.html" class="hover:text-[#0066cc]">Home</a> /
+            <a href="listings.html" class="hover:text-[#0066cc]">Listings</a> /
+            <span class="text-[#222222]">1428 Sunset Blvd</span>
+        </div>
+
+        <!-- Header with Price and Actions -->
+        <div class="flex flex-wrap justify-between items-start gap-4 mb-6">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <h1 class="text-3xl md:text-4xl font-bold text-[#222222]">1428 Sunset Boulevard</h1>
+                    <div class="property-badge property-badge-hot">Hot Home</div>
+                </div>
+                <p class="text-gray-500 text-lg">Los Angeles, CA 90028</p>
+            </div>
+            <div class="flex gap-3">
+                <button class="favorite-button !relative !top-0 !right-0 !shadow-none !bg-white border border-soft">
+                    <i class="bi bi-heart"></i> Save
+                </button>
+                <button
+                    class="bg-white border border-soft rounded-full px-5 py-2 flex items-center gap-2 hover:bg-gray-50 transition">
+                    <i class="bi bi-share"></i> Share
+                </button>
+            </div>
+        </div>
+
+        <!-- Price -->
+        <div class="text-4xl font-bold text-[#0066cc] mb-6">$895,000</div>
+
+        <!-- Image Gallery -->
+        <div class="mb-8" data-aos="fade-up">
+            <div class="gallery-main">
+                <img id="mainGalleryImg" src="https://placehold.co/1200x500/e9ecef/222?text=Modern+Villa+-+Front+View"
+                    alt="Property" class="gallery-main-img">
+            </div>
+            <div class="gallery-thumbnails mt-4">
+                <img src="https://placehold.co/200x150/e9ecef/222?text=Front+View" class="gallery-thumb active"
+                    onclick="changeImage(this, 'https://placehold.co/1200x500/e9ecef/222?text=Modern+Villa+-+Front+View')">
+                <img src="https://placehold.co/200x150/e9ecef/222?text=Living+Room" class="gallery-thumb"
+                    onclick="changeImage(this, 'https://placehold.co/1200x500/e9ecef/222?text=Living+Room')">
+                <img src="https://placehold.co/200x150/e9ecef/222?text=Kitchen" class="gallery-thumb"
+                    onclick="changeImage(this, 'https://placehold.co/1200x500/e9ecef/222?text=Kitchen')">
+                <img src="https://placehold.co/200x150/e9ecef/222?text=Bedroom" class="gallery-thumb"
+                    onclick="changeImage(this, 'https://placehold.co/1200x500/e9ecef/222?text=Bedroom')">
+                <img src="https://placehold.co/200x150/e9ecef/222?text=Backyard" class="gallery-thumb"
+                    onclick="changeImage(this, 'https://placehold.co/1200x500/e9ecef/222?text=Backyard')">
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Left Column: Details -->
+            <div class="lg:col-span-2">
+
+                <!-- Key Details Row -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-[#f8f9fa] rounded-2xl p-4 text-center">
+                        <i class="bi bi-door-open text-2xl text-[#0066cc]"></i>
+                        <div class="text-2xl font-bold mt-2">4</div>
+                        <div class="text-sm text-gray-500">Bedrooms</div>
+                    </div>
+                    <div class="bg-[#f8f9fa] rounded-2xl p-4 text-center">
+                        <i class="bi bi-droplet text-2xl text-[#0066cc]"></i>
+                        <div class="text-2xl font-bold mt-2">3</div>
+                        <div class="text-sm text-gray-500">Bathrooms</div>
+                    </div>
+                    <div class="bg-[#f8f9fa] rounded-2xl p-4 text-center">
+                        <i class="bi bi-aspect-ratio text-2xl text-[#0066cc]"></i>
+                        <div class="text-2xl font-bold mt-2">2,450</div>
+                        <div class="text-sm text-gray-500">Sq Ft</div>
+                    </div>
+                    <div class="bg-[#f8f9fa] rounded-2xl p-4 text-center">
+                        <i class="bi bi-calendar text-2xl text-[#0066cc]"></i>
+                        <div class="text-2xl font-bold mt-2">2020</div>
+                        <div class="text-sm text-gray-500">Year Built</div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-4">Description</h2>
+                    <p class="text-gray-600 leading-relaxed">
+                        Stunning modern villa in the heart of Los Angeles. This exquisite property features an
+                        open-concept layout with floor-to-ceiling windows, gourmet kitchen with premium appliances, and
+                        a private backyard oasis. The master suite includes a spa-like bathroom and walk-in closet.
+                        Located in a prime neighborhood close to dining, shopping, and entertainment.
+                    </p>
+                </div>
+
+                <!-- Features & Amenities -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-4">Features & Amenities</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <div class="flex items-center gap-3"><i class="bi bi-car-front text-[#0066cc]"></i> Attached
+                            Garage (2 cars)</div>
+                        <div class="flex items-center gap-3"><i class="bi bi-tree text-[#0066cc]"></i> Landscaped Garden
+                        </div>
+                        <div class="flex items-center gap-3"><i class="bi bi-droplet text-[#0066cc]"></i> Swimming Pool
+                        </div>
+                        <div class="flex items-center gap-3"><i class="bi bi-fire text-[#0066cc]"></i> Fireplace</div>
+                        <div class="flex items-center gap-3"><i class="bi bi-wifi text-[#0066cc]"></i> Smart Home System
+                        </div>
+                        <div class="flex items-center gap-3"><i class="bi bi-snow text-[#0066cc]"></i> Central A/C</div>
+                        <div class="flex items-center gap-3"><i class="bi bi-cup-straw text-[#0066cc]"></i> Outdoor
+                            Kitchen</div>
+                        <div class="flex items-center gap-3"><i class="bi bi-shield-check text-[#0066cc]"></i> Security
+                            System</div>
+                    </div>
+                </div>
+
+                <!-- Price History Chart -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-4">Price History</h2>
+                    <div class="bg-white border border-soft rounded-2xl p-4">
+                        <canvas id="priceHistoryChart" height="200"></canvas>
+                    </div>
+                </div>
+
+                <!-- School Ratings -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-4">Nearby Schools</h2>
+                    <div class="space-y-3">
+                        <div class="school-card">
+                            <div class="rating-circle rating-excellent">8/10</div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Sunset Elementary School</div>
+                                <div class="text-sm text-gray-500">Grades K-5 • 0.3 miles away</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-semibold">GreatSchools Rating</div>
+                                <div class="text-[#28a745]">Excellent</div>
+                            </div>
+                        </div>
+                        <div class="school-card">
+                            <div class="rating-circle rating-good">7/10</div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Hollywood Middle School</div>
+                                <div class="text-sm text-gray-500">Grades 6-8 • 0.8 miles away</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-semibold">GreatSchools Rating</div>
+                                <div class="text-[#ffc107]">Good</div>
+                            </div>
+                        </div>
+                        <div class="school-card">
+                            <div class="rating-circle rating-excellent">9/10</div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Hollywood High School</div>
+                                <div class="text-sm text-gray-500">Grades 9-12 • 1.2 miles away</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-semibold">GreatSchools Rating</div>
+                                <div class="text-[#28a745]">Excellent</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Walk Score & Transit Score -->
+                <div class="grid md:grid-cols-2 gap-4 mb-8">
+                    <div class="score-badge">
+                        <i class="bi bi-person-walking text-2xl"></i>
+                        <div class="text-3xl font-bold mt-2">78</div>
+                        <div class="text-sm">Walk Score</div>
+                        <div class="text-xs opacity-90">Very Walkable</div>
+                    </div>
+                    <div class="score-badge" style="background: linear-gradient(135deg, #00a699, #0066cc);">
+                        <i class="bi bi-bus-front text-2xl"></i>
+                        <div class="text-3xl font-bold mt-2">65</div>
+                        <div class="text-sm">Transit Score</div>
+                        <div class="text-xs opacity-90">Good Transit</div>
+                    </div>
+                </div>
+
+                <!-- Location Map -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-4">Location</h2>
+                    <div class="rounded-2xl overflow-hidden border border-soft">
+                        <iframe width="100%" height="300" frameborder="0" style="border:0"
+                            src="https://www.google.com/maps/embed/v1/place?q=Los+Angeles+CA&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="mt-3 text-sm text-gray-500">
+                        <i class="bi bi-geo-alt"></i> Nearby: Grocery stores, restaurants, parks, and entertainment
+                    </div>
+                </div>
+
+                <!-- Similar Homes -->
+                <div>
+                    <h2 class="text-2xl font-bold mb-4">Similar Homes You Might Like</h2>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="flex gap-4 p-4 border border-soft rounded-xl hover:shadow-md transition cursor-pointer"
+                            onclick="window.location.href='property-detail.html'">
+                            <img src="https://placehold.co/100x100/e9ecef/222?text=Property"
+                                class="w-24 h-24 rounded-xl object-cover">
+                            <div>
+                                <div class="font-bold text-[#0066cc]">$925,000</div>
+                                <div class="text-sm font-medium">456 Hollywood Blvd</div>
+                                <div class="text-xs text-gray-500">4 beds • 3 baths • 2,600 sqft</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 p-4 border border-soft rounded-xl hover:shadow-md transition cursor-pointer"
+                            onclick="window.location.href='property-detail.html'">
+                            <img src="https://placehold.co/100x100/e9ecef/222?text=Property"
+                                class="w-24 h-24 rounded-xl object-cover">
+                            <div>
+                                <div class="font-bold text-[#0066cc]">$849,000</div>
+                                <div class="text-sm font-medium">789 Vine Street</div>
+                                <div class="text-xs text-gray-500">3 beds • 2.5 baths • 2,100 sqft</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Agent & Mortgage -->
+            <div>
+                <!-- Agent Card -->
+                <div class="bg-white border border-soft rounded-2xl p-6 mb-6 sticky top-24" data-aos="fade-left">
+                    <div class="text-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg"
+                            class="w-24 h-24 rounded-full mx-auto mb-3 object-cover">
+                        <h3 class="text-xl font-bold">Emily Chen</h3>
+                        <p class="text-gray-500">Senior Real Estate Advisor</p>
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between text-sm"><span>Experience</span><span class="font-semibold">12+
+                                years</span></div>
+                        <div class="flex justify-between text-sm"><span>Active Listings</span><span
+                                class="font-semibold">24</span></div>
+                        <div class="flex justify-between text-sm"><span>Reviews</span><span class="font-semibold">★★★★★
+                                4.9 (128 reviews)</span></div>
+                    </div>
+                    <button class="btn-primary w-full py-3 rounded-xl mb-2" onclick="scrollToSchedule()">Contact
+                        Agent</button>
+                    <button class="w-full py-3 rounded-xl border border-soft hover:bg-gray-50 transition"
+                        onclick="window.location.href='agent-profile.html'">View All Listings</button>
+                </div>
+
+                <!-- Mortgage Calculator -->
+                <div class="bg-white border border-soft rounded-2xl p-6">
+                    <h3 class="text-xl font-bold mb-4">Estimated Monthly Payment</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-sm font-medium block mb-2">Down Payment</label>
+                            <input type="range" id="downPaymentSlider" min="0" max="50" step="5" value="20"
+                                class="w-full">
+                            <div class="flex justify-between text-sm mt-1">
+                                <span>0%</span>
+                                <span id="downPaymentPercent">20%</span>
+                                <span>50%</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium block mb-2">Loan Term</label>
+                            <select id="loanTerm" class="w-full border border-soft rounded-xl px-3 py-2">
+                                <option value="30">30 years</option>
+                                <option value="15">15 years</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium block mb-2">Interest Rate</label>
+                            <input type="range" id="interestRate" min="2" max="8" step="0.1" value="6.5" class="w-full">
+                            <div class="flex justify-between text-sm mt-1">
+                                <span>2%</span>
+                                <span id="interestRateVal">6.5%</span>
+                                <span>8%</span>
+                            </div>
+                        </div>
+                        <div class="mortgage-result">
+                            <div class="flex justify-between mb-2"><span>Principal & Interest</span><span
+                                    class="font-semibold" id="principalInterest">$4,527</span></div>
+                            <div class="flex justify-between mb-2"><span>Property Tax (est.)</span><span
+                                    class="font-semibold">$746</span></div>
+                            <div class="flex justify-between mb-2"><span>Home Insurance</span><span
+                                    class="font-semibold">$125</span></div>
+                            <div class="border-t pt-2 mt-2 flex justify-between font-bold"><span>Total
+                                    Monthly</span><span id="totalPayment">$5,398</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Schedule Showing Form -->
+        <div class="mt-12" id="scheduleSection">
+            <h2 class="text-2xl font-bold mb-4">Schedule a Showing</h2>
+            <div class="bg-[#f8f9fa] rounded-2xl p-6">
+                <form class="schedule-form grid md:grid-cols-2 gap-4">
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <input type="tel" placeholder="Phone Number">
+                    <select>
+                        <option>Select preferred date</option>
+                        <option>Tomorrow</option>
+                        <option>This Weekend</option>
+                        <option>Next Week</option>
+                    </select>
+                    <select>
+                        <option>Select time slot</option>
+                        <option>9:00 AM - 11:00 AM</option>
+                        <option>11:00 AM - 1:00 PM</option>
+                        <option>1:00 PM - 3:00 PM</option>
+                        <option>3:00 PM - 5:00 PM</option>
+                    </select>
+                    <textarea rows="2" placeholder="Additional questions or comments"></textarea>
+                    <div class="md:col-span-2">
+                        <button type="submit" class="btn-primary px-8 py-3 rounded-xl w-full md:w-auto">Request
+                            Showing</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer mt-12">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">NestFinder</div>
+                    <p class="footer-description">Find your perfect home with confidence. Premium real estate services
+                        since 2012.</p>
+                    <div class="equal-housing"><img src="https://placehold.co/120x40/e9ecef/333?text=Equal+Housing+Logo"
+                            alt="Equal Housing Opportunity"></div>
+                    <p class="license">CA DRE #02123456 | FL #CQ1067890</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="listings.html">All Listings</a></li>
+                        <li><a href="map-search.html">Map Search</a></li>
+                        <li><a href="agents.html">Find an Agent</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="mortgage-calculator.html">Mortgage Calculator</a></li>
+                        <li><a href="sell.html">Home Valuation</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-geo-alt"></i> 888 Market St, San Francisco, CA</li>
+                        <li><i class="bi bi-telephone"></i> (800) 555-1234</li>
+                        <li><i class="bi bi-envelope"></i> hello@nestfinder.com</li>
+                    </ul>
+                    <div class="social-links"><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i
+                                class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-linkedin"></i></a></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 NestFinder Real Estate. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 600, once: true });
+
+        // Mobile menu
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        });
+
+        // Gallery image change
+        window.changeImage = function (thumb, src) {
+            document.getElementById('mainGalleryImg').src = src;
+            document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+        };
+
+        // Mortgage calculator
+        const price = 895000;
+        const updateMortgage = () => {
+            const downPercent = parseInt(document.getElementById('downPaymentSlider').value);
+            const termYears = parseInt(document.getElementById('loanTerm').value);
+            const rate = parseFloat(document.getElementById('interestRate').value) / 100 / 12;
+            const months = termYears * 12;
+            const loanAmount = price * (1 - downPercent / 100);
+            const monthlyPayment = loanAmount * rate * Math.pow(1 + rate, months) / (Math.pow(1 + rate, months) - 1);
+            const tax = price * 0.01 / 12;
+            const insurance = 125;
+            const total = monthlyPayment + tax + insurance;
+
+            document.getElementById('downPaymentPercent').innerText = downPercent + '%';
+            document.getElementById('interestRateVal').innerText = document.getElementById('interestRate').value + '%';
+            document.getElementById('principalInterest').innerText = '$' + Math.round(monthlyPayment).toLocaleString();
+            document.getElementById('totalPayment').innerText = '$' + Math.round(total).toLocaleString();
+        };
+
+        document.getElementById('downPaymentSlider').addEventListener('input', updateMortgage);
+        document.getElementById('loanTerm').addEventListener('change', updateMortgage);
+        document.getElementById('interestRate').addEventListener('input', updateMortgage);
+        updateMortgage();
+
+        // Price history chart
+        const ctx = document.getElementById('priceHistoryChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['2021', '2022', '2023', '2024', '2025'],
+                datasets: [{
+                    label: 'Estimated Value',
+                    data: [720000, 780000, 820000, 860000, 895000],
+                    borderColor: '#0066cc',
+                    backgroundColor: 'rgba(0, 102, 204, 0.05)',
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: { legend: { position: 'top' } }
+            }
+        });
+
+        function scrollToSchedule() {
+            document.getElementById('scheduleSection').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+
+</html>

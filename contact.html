@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NestFinder Real Estate | Contact Us</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Premium CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts - Inter only -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Contact page specific styles */
+        .office-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .office-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e9ecef;
+            cursor: pointer;
+        }
+
+        .faq-question {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #6c757d;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-bottom: 20px;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 16px;
+            transition: all 0.2s;
+        }
+
+        .contact-method:hover {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transform: translateX(4px);
+        }
+
+        .agent-contact-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            border: 1px solid #e9ecef;
+            border-radius: 16px;
+            transition: all 0.2s;
+        }
+
+        .agent-contact-card:hover {
+            background: #f8f9fa;
+            transform: translateX(4px);
+        }
+
+        @media (max-width: 768px) {
+            .office-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-inner">
+                <a href="index.html" class="logo">NestFinder</a>
+                <div class="nav-links">
+                    <a href="buy.html" class="nav-link">Buy</a>
+                    <a href="sell.html" class="nav-link">Sell</a>
+                    <a href="listings.html" class="nav-link">Listings</a>
+                    <a href="map-search.html" class="nav-link">Map Search</a>
+                    <a href="agents.html" class="nav-link">Agents</a>
+                    <a href="neighborhood-guide.html" class="nav-link">Neighborhoods</a>
+                    <a href="blog.html" class="nav-link">Insights</a>
+                </div>
+                <div class="nav-actions">
+                    <a href="saved-listings.html" class="favorites-icon">
+                        <i class="bi bi-heart"></i>
+                        <span class="favorites-count">3</span>
+                    </a>
+                    <a href="contact.html" class="btn-contact">Contact</a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="buy.html">Buy</a>
+                <a href="sell.html">Sell</a>
+                <a href="listings.html">Listings</a>
+                <a href="map-search.html">Map Search</a>
+                <a href="agents.html">Agents</a>
+                <a href="neighborhood-guide.html">Neighborhoods</a>
+                <a href="blog.html">Insights</a>
+                <a href="saved-listings.html">Favorites</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== PAGE HEADER ==================== -->
+    <section class="bg-gradient-to-r from-[#f8faff] to-white py-16">
+        <div class="container text-center" data-aos="fade-up">
+            <i class="bi bi-chat-dots-fill text-4xl text-[#0066cc] mb-4 block"></i>
+            <h1 class="text-3xl md:text-5xl font-bold mb-4">Get in Touch</h1>
+            <p class="text-lg text-gray-500 max-w-2xl mx-auto">
+                Have questions? Our team of real estate experts is here to help you every step of the way.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT METHODS ==================== -->
+    <section class="py-12">
+        <div class="container">
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                <div class="contact-method" data-aos="fade-up">
+                    <div class="w-12 h-12 bg-[#0066cc] bg-opacity-10 rounded-full flex items-center justify-center">
+                        <i class="bi bi-telephone-fill text-2xl text-[#0066cc]"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold mb-1">Call Us</h3>
+                        <p class="text-gray-600">(800) 555-1234</p>
+                        <p class="text-xs text-gray-400">Mon-Fri 9am-6pm PST</p>
+                    </div>
+                </div>
+                <div class="contact-method" data-aos="fade-up" data-aos-delay="50">
+                    <div class="w-12 h-12 bg-[#0066cc] bg-opacity-10 rounded-full flex items-center justify-center">
+                        <i class="bi bi-envelope-fill text-2xl text-[#0066cc]"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold mb-1">Email Us</h3>
+                        <p class="text-gray-600">hello@nestfinder.com</p>
+                        <p class="text-xs text-gray-400">Response within 24 hours</p>
+                    </div>
+                </div>
+                <div class="contact-method" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 bg-[#0066cc] bg-opacity-10 rounded-full flex items-center justify-center">
+                        <i class="bi bi-chat-fill text-2xl text-[#0066cc]"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold mb-1">Live Chat</h3>
+                        <p class="text-gray-600">Chat with an agent</p>
+                        <p class="text-xs text-gray-400">Available now</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT FORM & OFFICE LOCATIONS ==================== -->
+    <section class="py-12 bg-[#f8f9fa]">
+        <div class="container">
+            <div class="grid lg:grid-cols-2 gap-8">
+
+                <!-- Contact Form -->
+                <div class="bg-white rounded-2xl p-6 md:p-8 border border-soft" data-aos="fade-right">
+                    <h2 class="text-2xl font-bold mb-2">Send a Message</h2>
+                    <p class="text-gray-500 mb-6">We'll get back to you within 24 hours</p>
+
+                    <form id="contactForm" class="contact-form space-y-5">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Full Name *</label>
+                                <input type="text" placeholder="John Doe" required id="contactName">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Email Address *</label>
+                                <input type="email" placeholder="john@example.com" required id="contactEmail">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Phone Number</label>
+                                <input type="tel" placeholder="(555) 555-5555" id="contactPhone">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Subject *</label>
+                                <select id="contactSubject">
+                                    <option>General Inquiry</option>
+                                    <option>Buying a Home</option>
+                                    <option>Selling a Home</option>
+                                    <option>Mortgage Questions</option>
+                                    <option>Agent Partnership</option>
+                                    <option>Feedback</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Message *</label>
+                            <textarea rows="5" placeholder="How can we help you?" required
+                                id="contactMessage"></textarea>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" id="contactNewsletter" class="w-4 h-4">
+                            <label class="text-sm text-gray-600">Subscribe to market updates and new listings</label>
+                        </div>
+
+                        <button type="submit" class="btn-primary w-full py-3 rounded-xl font-semibold">
+                            Send Message <i class="bi bi-send"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Office Locations -->
+                <div data-aos="fade-left">
+                    <h2 class="text-2xl font-bold mb-6">Our Office Locations</h2>
+                    <div class="space-y-4">
+                        <div class="office-card">
+                            <div class="flex items-start gap-3 mb-3">
+                                <i class="bi bi-building text-2xl text-[#0066cc]"></i>
+                                <div>
+                                    <h3 class="font-bold text-lg">San Francisco (HQ)</h3>
+                                    <p class="text-gray-500 text-sm">888 Market Street, Suite 1200</p>
+                                    <p class="text-gray-500 text-sm">San Francisco, CA 94102</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 text-sm text-gray-600 mt-3 pt-3 border-t border-soft">
+                                <span><i class="bi bi-telephone"></i> (415) 555-0123</span>
+                                <span><i class="bi bi-envelope"></i> sf@nestfinder.com</span>
+                            </div>
+                        </div>
+
+                        <div class="office-card">
+                            <div class="flex items-start gap-3 mb-3">
+                                <i class="bi bi-building text-2xl text-[#0066cc]"></i>
+                                <div>
+                                    <h3 class="font-bold text-lg">Los Angeles</h3>
+                                    <p class="text-gray-500 text-sm">10250 Santa Monica Blvd, Suite 300</p>
+                                    <p class="text-gray-500 text-sm">Los Angeles, CA 90067</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 text-sm text-gray-600 mt-3 pt-3 border-t border-soft">
+                                <span><i class="bi bi-telephone"></i> (310) 555-0456</span>
+                                <span><i class="bi bi-envelope"></i> la@nestfinder.com</span>
+                            </div>
+                        </div>
+
+                        <div class="office-card">
+                            <div class="flex items-start gap-3 mb-3">
+                                <i class="bi bi-building text-2xl text-[#0066cc]"></i>
+                                <div>
+                                    <h3 class="font-bold text-lg">New York</h3>
+                                    <p class="text-gray-500 text-sm">350 Fifth Avenue, Suite 5500</p>
+                                    <p class="text-gray-500 text-sm">New York, NY 10118</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 text-sm text-gray-600 mt-3 pt-3 border-t border-soft">
+                                <span><i class="bi bi-telephone"></i> (212) 555-0789</span>
+                                <span><i class="bi bi-envelope"></i> ny@nestfinder.com</span>
+                            </div>
+                        </div>
+
+                        <div class="office-card">
+                            <div class="flex items-start gap-3 mb-3">
+                                <i class="bi bi-building text-2xl text-[#0066cc]"></i>
+                                <div>
+                                    <h3 class="font-bold text-lg">Miami</h3>
+                                    <p class="text-gray-500 text-sm">100 Biscayne Blvd, Suite 1600</p>
+                                    <p class="text-gray-500 text-sm">Miami, FL 33132</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 text-sm text-gray-600 mt-3 pt-3 border-t border-soft">
+                                <span><i class="bi bi-telephone"></i> (305) 555-0234</span>
+                                <span><i class="bi bi-envelope"></i> miami@nestfinder.com</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MAP SECTION ==================== -->
+    <section class="py-12">
+        <div class="container">
+            <div class="rounded-2xl overflow-hidden border border-soft" data-aos="fade-up">
+                <iframe width="100%" height="400" frameborder="0" style="border:0"
+                    src="https://www.google.com/maps/embed/v1/view?center=37.7749,-122.4194&zoom=12&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DIRECT CONTACT AGENTS ==================== -->
+    <section class="py-12 bg-[#f8f9fa]">
+        <div class="container">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="section-tag">Expert Team</span>
+                <h2 class="text-3xl font-bold mt-2">Connect With an Agent Directly</h2>
+                <p class="text-gray-500 mt-2">Our top-rated agents are ready to help</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="agent-contact-card" data-aos="fade-up" onclick="window.location.href='agent-profile.html'">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg"
+                        class="w-12 h-12 rounded-full object-cover">
+                    <div>
+                        <div class="font-semibold">Emily Chen</div>
+                        <div class="text-xs text-gray-500">Senior Advisor</div>
+                        <div class="text-xs text-[#0066cc] mt-1">(310) 555-0123</div>
+                    </div>
+                </div>
+                <div class="agent-contact-card" data-aos="fade-up" data-aos-delay="50"
+                    onclick="window.location.href='agent-profile.html'">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg"
+                        class="w-12 h-12 rounded-full object-cover">
+                    <div>
+                        <div class="font-semibold">Marcus Lee</div>
+                        <div class="text-xs text-gray-500">Investment Specialist</div>
+                        <div class="text-xs text-[#0066cc] mt-1">(512) 555-0456</div>
+                    </div>
+                </div>
+                <div class="agent-contact-card" data-aos="fade-up" data-aos-delay="100"
+                    onclick="window.location.href='agent-profile.html'">
+                    <img src="https://randomuser.me/api/portraits/women/45.jpg"
+                        class="w-12 h-12 rounded-full object-cover">
+                    <div>
+                        <div class="font-semibold">Sarah Johnson</div>
+                        <div class="text-xs text-gray-500">Luxury Director</div>
+                        <div class="text-xs text-[#0066cc] mt-1">(203) 555-0789</div>
+                    </div>
+                </div>
+                <div class="agent-contact-card" data-aos="fade-up" data-aos-delay="150"
+                    onclick="window.location.href='agent-profile.html'">
+                    <img src="https://randomuser.me/api/portraits/men/75.jpg"
+                        class="w-12 h-12 rounded-full object-cover">
+                    <div>
+                        <div class="font-semibold">David Rivera</div>
+                        <div class="text-xs text-gray-500">Beachfront Expert</div>
+                        <div class="text-xs text-[#0066cc] mt-1">(305) 555-0345</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FAQ SECTION ==================== -->
+    <section class="py-12">
+        <div class="container">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="section-tag">FAQ</span>
+                <h2 class="text-3xl font-bold mt-2">Frequently Asked Questions</h2>
+                <p class="text-gray-500 mt-2">Quick answers to common questions</p>
+            </div>
+            <div class="max-w-3xl mx-auto">
+                <div class="faq-item" data-aos="fade-up">
+                    <div class="faq-question">
+                        <span>How do I schedule a home tour?</span>
+                        <i class="bi bi-chevron-down transition-transform"></i>
+                    </div>
+                    <div class="faq-answer">
+                        You can schedule a tour by clicking "Schedule Showing" on any property detail page, or contact
+                        any of our agents directly. We offer both in-person and virtual tours.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="50">
+                    <div class="faq-question">
+                        <span>What are your agent commission rates?</span>
+                        <i class="bi bi-chevron-down transition-transform"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Our standard commission rate is 5-6% of the sale price, split between buyer's and seller's
+                        agents. We offer competitive rates and flexible options. Contact us for a personalized
+                        consultation.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="faq-question">
+                        <span>How long does the home buying process take?</span>
+                        <i class="bi bi-chevron-down transition-transform"></i>
+                    </div>
+                    <div class="faq-answer">
+                        From pre-approval to closing, the average home buying process takes 30-45 days. However,
+                        timeline can vary based on market conditions, financing, and negotiations.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="150">
+                    <div class="faq-question">
+                        <span>Do you offer virtual consultations?</span>
+                        <i class="bi bi-chevron-down transition-transform"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! We offer virtual consultations via video call for buyers and sellers. Our agents can guide
+                        you through the process, show properties virtually, and handle paperwork digitally.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="faq-question">
+                        <span>What areas do you serve?</span>
+                        <i class="bi bi-chevron-down transition-transform"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We have offices in San Francisco, Los Angeles, New York, and Miami, serving the surrounding
+                        metropolitan areas. Our network also connects you with trusted agents nationwide.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BUSINESS HOURS ==================== -->
+    <section class="py-12 bg-[#f8f9fa]">
+        <div class="container">
+            <div class="bg-white rounded-2xl p-8 text-center border border-soft" data-aos="fade-up">
+                <i class="bi bi-clock-history text-3xl text-[#0066cc] mb-3 block"></i>
+                <h3 class="text-xl font-bold mb-2">Business Hours</h3>
+                <p class="text-gray-600">Monday - Friday: 9:00 AM - 6:00 PM (PST)</p>
+                <p class="text-gray-600">Saturday: 10:00 AM - 4:00 PM</p>
+                <p class="text-gray-600">Sunday: Closed (Emergency support available)</p>
+                <div class="mt-4 pt-4 border-t border-soft">
+                    <p class="text-sm text-gray-500">24/7 emergency support for active clients</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer mt-12">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">NestFinder</div>
+                    <p class="footer-description">Find your perfect home with confidence. Premium real estate services
+                        since 2012.</p>
+                    <div class="equal-housing"><img src="https://placehold.co/120x40/e9ecef/333?text=Equal+Housing+Logo"
+                            alt="Equal Housing Opportunity"></div>
+                    <p class="license">CA DRE #02123456 | FL #CQ1067890</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="listings.html">All Listings</a></li>
+                        <li><a href="map-search.html">Map Search</a></li>
+                        <li><a href="agents.html">Find an Agent</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="mortgage-calculator.html">Mortgage Calculator</a></li>
+                        <li><a href="sell.html">Home Valuation</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-geo-alt"></i> 888 Market St, San Francisco, CA</li>
+                        <li><i class="bi bi-telephone"></i> (800) 555-1234</li>
+                        <li><i class="bi bi-envelope"></i> hello@nestfinder.com</li>
+                    </ul>
+                    <div class="social-links"><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i
+                                class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-linkedin"></i></a></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 NestFinder Real Estate. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 600, once: true });
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        });
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // Open first FAQ by default
+        if (document.querySelector('.faq-item')) {
+            document.querySelector('.faq-item').classList.add('active');
+        }
+
+        // Form submission
+        const form = document.getElementById('contactForm');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('contactName')?.value || 'there';
+                alert(`Thank you ${name}! Your message has been sent. A NestFinder representative will contact you within 24 hours.`);
+                form.reset();
+            });
+        }
+    </script>
+
+</body>
+
+</html>

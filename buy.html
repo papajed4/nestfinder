@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NestFinder Real Estate | Buyer Resources</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Premium CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts - Inter only -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Buy page specific styles */
+        .step-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+            position: relative;
+        }
+
+        .step-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .step-number-circle {
+            width: 48px;
+            height: 48px;
+            background: #0066cc;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+        }
+
+        .resource-card {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .resource-card:hover {
+            background: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .affordability-slider {
+            width: 100%;
+            height: 4px;
+            border-radius: 5px;
+            background: #e9ecef;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .affordability-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #0066cc;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3);
+        }
+
+        .tip-badge {
+            background: #ff5a5f;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            .step-number-circle {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-inner">
+                <a href="index.html" class="logo">NestFinder</a>
+                <div class="nav-links">
+                    <a href="buy.html" class="nav-link active">Buy</a>
+                    <a href="sell.html" class="nav-link">Sell</a>
+                    <a href="listings.html" class="nav-link">Listings</a>
+                    <a href="map-search.html" class="nav-link">Map Search</a>
+                    <a href="agents.html" class="nav-link">Agents</a>
+                    <a href="neighborhood-guide.html" class="nav-link">Neighborhoods</a>
+                    <a href="blog.html" class="nav-link">Insights</a>
+                </div>
+                <div class="nav-actions">
+                    <a href="saved-listings.html" class="favorites-icon">
+                        <i class="bi bi-heart"></i>
+                        <span class="favorites-count">3</span>
+                    </a>
+                    <a href="contact.html" class="btn-contact">Contact</a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="buy.html">Buy</a>
+                <a href="sell.html">Sell</a>
+                <a href="listings.html">Listings</a>
+                <a href="map-search.html">Map Search</a>
+                <a href="agents.html">Agents</a>
+                <a href="neighborhood-guide.html">Neighborhoods</a>
+                <a href="blog.html">Insights</a>
+                <a href="saved-listings.html">Favorites</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== PAGE HEADER ==================== -->
+    <section class="bg-gradient-to-r from-[#f8faff] to-white py-16">
+        <div class="container text-center" data-aos="fade-up">
+            <i class="bi bi-house-door-fill text-4xl text-[#0066cc] mb-4 block"></i>
+            <h1 class="text-3xl md:text-5xl font-bold mb-4">Your Journey to Homeownership</h1>
+            <p class="text-lg text-gray-500 max-w-2xl mx-auto">
+                Expert guidance, tools, and resources to help you find and finance your dream home
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== BUYING PROCESS STEPS ==================== -->
+    <section class="py-12">
+        <div class="container">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="section-tag">Simple Process</span>
+                <h2 class="text-3xl font-bold mt-2">Your 5-Step Buying Journey</h2>
+                <p class="text-gray-500 mt-2">We're with you every step of the way</p>
+            </div>
+            <div class="grid md:grid-cols-5 gap-6">
+                <div class="step-card" data-aos="fade-up">
+                    <div class="step-number-circle">1</div>
+                    <h3 class="text-xl font-bold mb-2">Get Pre-Approved</h3>
+                    <p class="text-gray-500 text-sm">Secure financing and know your budget before house hunting</p>
+                </div>
+                <div class="step-card" data-aos="fade-up" data-aos-delay="50">
+                    <div class="step-number-circle">2</div>
+                    <h3 class="text-xl font-bold mb-2">Define Your Needs</h3>
+                    <p class="text-gray-500 text-sm">Location, size, amenities, and must-haves for your lifestyle</p>
+                </div>
+                <div class="step-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="step-number-circle">3</div>
+                    <h3 class="text-xl font-bold mb-2">Start Searching</h3>
+                    <p class="text-gray-500 text-sm">Tour homes, save favorites, and narrow down options</p>
+                </div>
+                <div class="step-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="step-number-circle">4</div>
+                    <h3 class="text-xl font-bold mb-2">Make an Offer</h3>
+                    <p class="text-gray-500 text-sm">Negotiate price, contingencies, and closing timeline</p>
+                </div>
+                <div class="step-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="step-number-circle">5</div>
+                    <h3 class="text-xl font-bold mb-2">Close & Move In</h3>
+                    <p class="text-gray-500 text-sm">Inspections, final walkthrough, and keys in hand</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== AFFORDABILITY CALCULATOR ==================== -->
+    <section class="py-12 bg-[#f8f9fa]">
+        <div class="container">
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl p-6 md:p-8 border border-soft" data-aos="fade-right">
+                    <h2 class="text-2xl font-bold mb-2">How Much Home Can You Afford?</h2>
+                    <p class="text-gray-500 mb-6">Use our quick calculator to estimate your budget</p>
+
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="font-medium">Annual Income</label>
+                                <span id="incomeDisplay" class="text-[#0066cc] font-semibold">$100,000</span>
+                            </div>
+                            <input type="range" id="annualIncome" class="affordability-slider" min="30000" max="300000"
+                                step="5000" value="100000">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="font-medium">Monthly Debt Payments</label>
+                                <span id="debtDisplay" class="text-[#0066cc] font-semibold">$500</span>
+                            </div>
+                            <input type="range" id="monthlyDebt" class="affordability-slider" min="0" max="3000"
+                                step="100" value="500">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="font-medium">Down Payment</label>
+                                <span id="downPaymentDisplay" class="text-[#0066cc] font-semibold">$50,000 (10%)</span>
+                            </div>
+                            <input type="range" id="downPaymentAmount" class="affordability-slider" min="0" max="100000"
+                                step="5000" value="50000">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="font-medium">Interest Rate</label>
+                                <span id="rateDisplay" class="text-[#0066cc] font-semibold">6.5%</span>
+                            </div>
+                            <input type="range" id="interestRate" class="affordability-slider" min="3" max="10"
+                                step="0.25" value="6.5">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-[#0066cc] to-[#00a699] rounded-2xl p-6 md:p-8 text-white"
+                    data-aos="fade-left">
+                    <h2 class="text-2xl font-bold mb-4">Your Estimated Budget</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-sm opacity-80">Maximum Home Price</p>
+                            <div class="text-3xl md:text-4xl font-bold" id="maxHomePrice">$450,000</div>
+                        </div>
+                        <div class="border-t border-white/20 my-4"></div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-sm opacity-80">Monthly Payment</p>
+                                <div class="text-xl font-bold" id="monthlyPayment">$2,845</div>
+                            </div>
+                            <div>
+                                <p class="text-sm opacity-80">Loan Amount</p>
+                                <div class="text-xl font-bold" id="loanAmount">$400,000</div>
+                            </div>
+                            <div>
+                                <p class="text-sm opacity-80">DTI Ratio</p>
+                                <div class="text-xl font-bold" id="dtiRatio">28%</div>
+                            </div>
+                            <div>
+                                <p class="text-sm opacity-80">Min. Income Needed</p>
+                                <div class="text-xl font-bold" id="minIncome">$122,000</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/20">
+                        <p class="text-sm opacity-80"><i class="bi bi-info-circle"></i> Based on 28% front-end DTI ratio
+                            (lender standard)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MORTGAGE OPTIONS ==================== -->
+    <section class="py-12">
+        <div class="container">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="section-tag">Financing Options</span>
+                <h2 class="text-3xl font-bold mt-2">Choose the Right Mortgage</h2>
+                <p class="text-gray-500 mt-2">Compare loan types to find what fits your situation</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl border border-soft p-6 hover:shadow-lg transition" data-aos="fade-up">
+                    <i class="bi bi-bank text-3xl text-[#0066cc] mb-3 block"></i>
+                    <h3 class="text-xl font-bold mb-2">Conventional Loan</h3>
+                    <div class="text-2xl font-bold text-[#0066cc] mb-2">5-20%</div>
+                    <p class="text-gray-500 text-sm mb-3">Down payment required</p>
+                    <ul class="text-sm space-y-2 text-gray-600">
+                        <li><i class="bi bi-check-circle-fill text-[#00a699] text-xs"></i> Best for good credit (620+)
+                        </li>
+                        <li><i class="bi bi-check-circle-fill text-[#00a699] text-xs"></i> PMI if less than 20% down
+                        </li>
+                        <li><i class="bi bi-check-circle-fill text-[#00a699] text-xs"></i> Competitive interest rates
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-xl border border-soft p-6 hover:shadow-lg transition" data-aos="fade-up"
+                    data-aos-delay="50">
+                    <i class="bi bi-building text-3xl text-[#0066cc] mb-3 block"></i>
+                    <h3 class="text-xl font-bold mb-2">FHA Loan</h3>
+                    <div class="text-2xl font-bold text-[#0066cc] mb-2">3.5%</div>
+                    <p class="text-gray-500 text-sm mb-3">Down payment required</p>
+                    <ul class="text-sm space-y-2 text-gray-600">
+                        <li><i class="bi bi-check-circle-fill text-[#00a699] text-xs"></i> Credit score as low as 580
+                        </li>
+                        <li><i class="bi bi-check-circle-fill text-[#00a699] text-xs"></i> Government-backed loan</li>
+                        <li><i class="bi bi-check-circle-fill text-[#00a699] text-xs"></i> MIP required for life</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-xl border border-soft p-6 hover:shadow-lg transition" data-aos="fade-up"
+                    data-aos-delay="100">
+                    <i class="bi bi-shield-check text-3xl text-[#0066cc] mb-3 block"></i>
+                    <h3 class="text-xl font-bold mb-2">VA Loan</h3>
+                    <div class="text-2xl font-bold text-[#0066cc] mb-2">0%</div>
+                    <p class="text-gray-500 text-sm mb-3">Down payment required</p>
+                    <ul class="text-sm space-y-2 text-gray-600">
+                        <li><i class="bi bi-check-circle-fill text-[#00a699] text-xs"></i> For veterans & military</li>
+                        <li><i class="bi bi-check-circle-fill text-[#00a699] text-xs"></i> No PMI requirement</li>
+                        <li><i class="bi bi-check-circle-fill text-[#00a699] text-xs"></i> Competitive rates</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BUYER RESOURCES ==================== -->
+    <section class="py-12 bg-[#f8f9fa]">
+        <div class="container">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="section-tag">Helpful Resources</span>
+                <h2 class="text-3xl font-bold mt-2">Tools & Guides for Buyers</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="resource-card" data-aos="fade-up" onclick="window.location.href='mortgage-calculator.html'">
+                    <i class="bi bi-calculator-fill text-2xl text-[#0066cc] mb-3 block"></i>
+                    <h3 class="font-bold mb-1">Mortgage Calculator</h3>
+                    <p class="text-sm text-gray-500">Estimate monthly payments</p>
+                </div>
+                <div class="resource-card" data-aos="fade-up" data-aos-delay="50"
+                    onclick="window.location.href='neighborhood-guide.html'">
+                    <i class="bi bi-map-fill text-2xl text-[#0066cc] mb-3 block"></i>
+                    <h3 class="font-bold mb-1">Neighborhood Guides</h3>
+                    <p class="text-sm text-gray-500">Compare areas & amenities</p>
+                </div>
+                <div class="resource-card" data-aos="fade-up" data-aos-delay="100"
+                    onclick="window.location.href='agents.html'">
+                    <i class="bi bi-people-fill text-2xl text-[#0066cc] mb-3 block"></i>
+                    <h3 class="font-bold mb-1">Find an Agent</h3>
+                    <p class="text-sm text-gray-500">Local expert guidance</p>
+                </div>
+                <div class="resource-card" data-aos="fade-up" data-aos-delay="150"
+                    onclick="window.location.href='blog.html'">
+                    <i class="bi bi-file-text-fill text-2xl text-[#0066cc] mb-3 block"></i>
+                    <h3 class="font-bold mb-1">Buyer's Guide</h3>
+                    <p class="text-sm text-gray-500">Step-by-step resources</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FIRST-TIME BUYER CHECKLIST ==================== -->
+    <section class="py-12">
+        <div class="container">
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl border border-soft p-6 md:p-8" data-aos="fade-right">
+                    <div class="flex items-center gap-3 mb-6">
+                        <i class="bi bi-check2-square text-2xl text-[#00a699]"></i>
+                        <h2 class="text-2xl font-bold">First-Time Buyer Checklist</h2>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="checklist-item">
+                            <i class="bi bi-check-circle text-[#00a699] text-xl"></i>
+                            <div><span class="font-medium">Check your credit score</span><br><span
+                                    class="text-sm text-gray-500">Aim for 620+ for conventional loans</span></div>
+                        </div>
+                        <div class="checklist-item">
+                            <i class="bi bi-check-circle text-[#00a699] text-xl"></i>
+                            <div><span class="font-medium">Get pre-approved</span><br><span
+                                    class="text-sm text-gray-500">Shows sellers you're serious</span></div>
+                        </div>
+                        <div class="checklist-item">
+                            <i class="bi bi-check-circle text-[#00a699] text-xl"></i>
+                            <div><span class="font-medium">Save for down payment & closing costs</span><br><span
+                                    class="text-sm text-gray-500">Typically 3-20% of home price</span></div>
+                        </div>
+                        <div class="checklist-item">
+                            <i class="bi bi-check-circle text-[#00a699] text-xl"></i>
+                            <div><span class="font-medium">Research first-time buyer programs</span><br><span
+                                    class="text-sm text-gray-500">Many states offer assistance</span></div>
+                        </div>
+                        <div class="checklist-item">
+                            <i class="bi bi-check-circle text-[#00a699] text-xl"></i>
+                            <div><span class="font-medium">Find a trusted real estate agent</span><br><span
+                                    class="text-sm text-gray-500">Buyer's agent works for you</span></div>
+                        </div>
+                        <div class="checklist-item">
+                            <i class="bi bi-check-circle text-[#00a699] text-xl"></i>
+                            <div><span class="font-medium">Schedule home inspections</span><br><span
+                                    class="text-sm text-gray-500">Never skip this crucial step</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-soft p-6 md:p-8" data-aos="fade-left">
+                    <div class="flex items-center gap-3 mb-6">
+                        <i class="bi bi-lightbulb text-2xl text-[#ff5a5f]"></i>
+                        <h2 class="text-2xl font-bold">Pro Tips for Buyers</h2>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-[#f8f9fa] rounded-xl">
+                            <span class="tip-badge mb-2 inline-block">Tip 1</span>
+                            <p class="text-sm mt-2">Get pre-approved BEFORE house hunting. Sellers take pre-approved
+                                buyers more seriously.</p>
+                        </div>
+                        <div class="p-4 bg-[#f8f9fa] rounded-xl">
+                            <span class="tip-badge mb-2 inline-block">Tip 2</span>
+                            <p class="text-sm mt-2">Don't skip the home inspection. It can reveal costly issues and give
+                                you negotiating power.</p>
+                        </div>
+                        <div class="p-4 bg-[#f8f9fa] rounded-xl">
+                            <span class="tip-badge mb-2 inline-block">Tip 3</span>
+                            <p class="text-sm mt-2">Factor in closing costs (2-5% of home price) when budgeting for your
+                                purchase.</p>
+                        </div>
+                        <div class="p-4 bg-[#f8f9fa] rounded-xl">
+                            <span class="tip-badge mb-2 inline-block">Tip 4</span>
+                            <p class="text-sm mt-2">Visit neighborhoods at different times of day to get a true feel for
+                                the area.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DOWN PAYMENT ASSISTANCE ==================== -->
+    <section class="py-12 bg-[#f8f9fa]">
+        <div class="container">
+            <div class="bg-gradient-to-r from-[#0066cc] to-[#00a699] rounded-2xl p-8 md:p-12 text-center text-white"
+                data-aos="fade-up">
+                <i class="bi bi-gift-fill text-4xl mb-4 block"></i>
+                <h2 class="text-2xl md:text-3xl font-bold mb-3">Down Payment Assistance Available</h2>
+                <p class="opacity-90 max-w-2xl mx-auto mb-6">Many first-time buyers qualify for grants and low-interest
+                    loans to help with down payment and closing costs.</p>
+                <button
+                    class="bg-white text-[#0066cc] px-8 py-3 rounded-full font-semibold hover:shadow-lg transition transform hover:scale-105">
+                    Check Eligibility <i class="bi bi-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer mt-12">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">NestFinder</div>
+                    <p class="footer-description">Find your perfect home with confidence. Premium real estate services
+                        since 2012.</p>
+                    <div class="equal-housing"><img src="https://placehold.co/120x40/e9ecef/333?text=Equal+Housing+Logo"
+                            alt="Equal Housing Opportunity"></div>
+                    <p class="license">CA DRE #02123456 | FL #CQ1067890</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="listings.html">All Listings</a></li>
+                        <li><a href="map-search.html">Map Search</a></li>
+                        <li><a href="agents.html">Find an Agent</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="mortgage-calculator.html">Mortgage Calculator</a></li>
+                        <li><a href="sell.html">Home Valuation</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-geo-alt"></i> 888 Market St, San Francisco, CA</li>
+                        <li><i class="bi bi-telephone"></i> (800) 555-1234</li>
+                        <li><i class="bi bi-envelope"></i> hello@nestfinder.com</li>
+                    </ul>
+                    <div class="social-links"><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i
+                                class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-linkedin"></i></a></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 NestFinder Real Estate. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 600, once: true });
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        });
+
+        // Affordability calculator
+        const incomeSlider = document.getElementById('annualIncome');
+        const debtSlider = document.getElementById('monthlyDebt');
+        const downPaymentSlider = document.getElementById('downPaymentAmount');
+        const rateSlider = document.getElementById('interestRate');
+
+        function calculateAffordability() {
+            const annualIncome = parseFloat(incomeSlider.value);
+            const monthlyDebt = parseFloat(debtSlider.value);
+            const downPayment = parseFloat(downPaymentSlider.value);
+            const annualRate = parseFloat(rateSlider.value);
+
+            // Monthly income
+            const monthlyIncome = annualIncome / 12;
+
+            // Maximum monthly housing payment (28% of gross income)
+            const maxHousingPayment = monthlyIncome * 0.28;
+
+            // Subtract monthly debt from max payment for PITI
+            const availableForPITI = maxHousingPayment - monthlyDebt;
+
+            // Estimate taxes & insurance (1.5% of home value annually)
+            // Solve for home price: PITI = PI + Tax + Insurance
+            // Using simplified formula: Monthly PI = (availableForPITI * 0.85) for P&I portion
+            const monthlyPI = availableForPITI * 0.85;
+
+            // Calculate max loan amount based on monthly PI
+            const monthlyRate = annualRate / 100 / 12;
+            const months = 360; // 30-year loan
+
+            let maxLoan = 0;
+            if (monthlyRate > 0) {
+                maxLoan = monthlyPI * (Math.pow(1 + monthlyRate, months) - 1) / (monthlyRate * Math.pow(1 + monthlyRate, months));
+            } else {
+                maxLoan = monthlyPI * months;
+            }
+
+            const maxHomePrice = maxLoan + downPayment;
+            const monthlyTaxInsurance = (maxHomePrice * 0.015) / 12;
+            const totalMonthly = monthlyPI + monthlyTaxInsurance + monthlyDebt;
+            const dtiRatio = (totalMonthly / monthlyIncome) * 100;
+            const minIncomeNeeded = (monthlyDebt + (maxHomePrice * 0.28 / 12)) * 12;
+
+            // Update displays
+            document.getElementById('incomeDisplay').innerHTML = `$${annualIncome.toLocaleString()}`;
+            document.getElementById('debtDisplay').innerHTML = `$${monthlyDebt.toLocaleString()}`;
+            document.getElementById('downPaymentDisplay').innerHTML = `$${downPayment.toLocaleString()} (${Math.round((downPayment / maxHomePrice) * 100)}%)`;
+            document.getElementById('rateDisplay').innerHTML = `${annualRate}%`;
+
+            document.getElementById('maxHomePrice').innerHTML = `$${Math.round(maxHomePrice).toLocaleString()}`;
+            document.getElementById('monthlyPayment').innerHTML = `$${Math.round(totalMonthly).toLocaleString()}`;
+            document.getElementById('loanAmount').innerHTML = `$${Math.round(maxLoan).toLocaleString()}`;
+            document.getElementById('dtiRatio').innerHTML = `${Math.round(dtiRatio)}%`;
+            document.getElementById('minIncome').innerHTML = `$${Math.round(minIncomeNeeded).toLocaleString()}`;
+        }
+
+        incomeSlider.addEventListener('input', calculateAffordability);
+        debtSlider.addEventListener('input', calculateAffordability);
+        downPaymentSlider.addEventListener('input', calculateAffordability);
+        rateSlider.addEventListener('input', calculateAffordability);
+
+        calculateAffordability();
+    </script>
+
+</body>
+
+</html>

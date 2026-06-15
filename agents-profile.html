@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NestFinder Real Estate | Emily Chen - Senior Real Estate Advisor</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Premium CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts - Inter only -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Profile specific styles */
+        .profile-header {
+            background: linear-gradient(135deg, #0066cc 0%, #00a699 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://placehold.co/1920x400/e9ecef/222?text=Pattern') repeat;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .agent-avatar-large {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            object-fit: cover;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .review-card {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 24px;
+            transition: all 0.2s ease;
+        }
+
+        .review-card:hover {
+            background: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .listing-card-mini {
+            display: flex;
+            gap: 16px;
+            padding: 16px;
+            border: 1px solid #e9ecef;
+            border-radius: 16px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .listing-card-mini:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-color: #0066cc;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .social-icon-large {
+            width: 44px;
+            height: 44px;
+            background: #f8f9fa;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #0066cc;
+            transition: all 0.2s;
+            margin-right: 12px;
+        }
+
+        .social-icon-large:hover {
+            background: #0066cc;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .agent-avatar-large {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-inner">
+                <a href="index.html" class="logo">NestFinder</a>
+                <div class="nav-links">
+                    <a href="buy.html" class="nav-link">Buy</a>
+                    <a href="sell.html" class="nav-link">Sell</a>
+                    <a href="listings.html" class="nav-link">Listings</a>
+                    <a href="map-search.html" class="nav-link">Map Search</a>
+                    <a href="agents.html" class="nav-link active">Agents</a>
+                    <a href="neighborhood-guide.html" class="nav-link">Neighborhoods</a>
+                    <a href="blog.html" class="nav-link">Insights</a>
+                </div>
+                <div class="nav-actions">
+                    <a href="saved-listings.html" class="favorites-icon">
+                        <i class="bi bi-heart"></i>
+                        <span class="favorites-count">3</span>
+                    </a>
+                    <a href="contact.html" class="btn-contact">Contact</a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="buy.html">Buy</a>
+                <a href="sell.html">Sell</a>
+                <a href="listings.html">Listings</a>
+                <a href="map-search.html">Map Search</a>
+                <a href="agents.html">Agents</a>
+                <a href="neighborhood-guide.html">Neighborhoods</a>
+                <a href="blog.html">Insights</a>
+                <a href="saved-listings.html">Favorites</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== AGENT PROFILE HEADER ==================== -->
+    <section class="profile-header py-16">
+        <div class="container">
+            <div class="text-center text-white" data-aos="fade-up">
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emily Chen"
+                    class="agent-avatar-large mx-auto mb-6">
+                <h1 class="text-4xl md:text-5xl font-bold mb-2">Emily Chen</h1>
+                <p class="text-xl opacity-90 mb-4">Senior Real Estate Advisor</p>
+                <div class="flex justify-center gap-6 flex-wrap">
+                    <span class="flex items-center gap-2"><i class="bi bi-geo-alt"></i> Los Angeles, CA</span>
+                    <span class="flex items-center gap-2"><i class="bi bi-star-fill"></i> 4.9 ★ (128 reviews)</span>
+                    <span class="flex items-center gap-2"><i class="bi bi-trophy"></i> Top Producer 2024</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STATS SECTION ==================== -->
+    <section class="py-12 bg-white">
+        <div class="container">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="stat-card" data-aos="fade-up">
+                    <div class="text-3xl font-bold text-[#0066cc]">12+</div>
+                    <div class="text-sm text-gray-500 mt-1">Years Experience</div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="50">
+                    <div class="text-3xl font-bold text-[#0066cc]">342</div>
+                    <div class="text-sm text-gray-500 mt-1">Homes Sold</div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-3xl font-bold text-[#0066cc]">$218M</div>
+                    <div class="text-sm text-gray-500 mt-1">Total Sales Volume</div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="text-3xl font-bold text-[#0066cc]">24</div>
+                    <div class="text-sm text-gray-500 mt-1">Active Listings</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <div class="container py-12">
+        <div class="grid lg:grid-cols-3 gap-12">
+
+            <!-- LEFT COLUMN: Bio & Details -->
+            <div class="lg:col-span-2">
+
+                <!-- About Section -->
+                <div class="mb-12" data-aos="fade-up">
+                    <h2 class="text-2xl font-bold mb-4">About Emily</h2>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        Emily Chen is a top-producing real estate advisor with over 12 years of experience serving the
+                        Los Angeles luxury market. Known for her exceptional negotiation skills, market expertise, and
+                        client-first approach, Emily has helped over 300 families find their dream homes and
+                        successfully navigate complex transactions.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        A Los Angeles native, Emily brings deep local knowledge and an extensive network to every
+                        transaction. Her background in architecture gives her a unique perspective on property value,
+                        design, and potential. She specializes in luxury estates, beachfront properties, and helping
+                        first-time buyers enter the market with confidence.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        Emily's dedication to her clients has earned her recognition as a Top Producer for three
+                        consecutive years and a consistent 5-star rating across all platforms.
+                    </p>
+                </div>
+
+                <!-- Specialties -->
+                <div class="mb-12" data-aos="fade-up">
+                    <h2 class="text-2xl font-bold mb-4">Areas of Expertise</h2>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="specialty-tag bg-[#0066cc] text-white">Luxury Homes</span>
+                        <span class="specialty-tag bg-[#0066cc] text-white">First-Time Buyers</span>
+                        <span class="specialty-tag bg-[#0066cc] text-white">Beach Properties</span>
+                        <span class="specialty-tag bg-[#0066cc] text-white">New Construction</span>
+                        <span class="specialty-tag bg-[#0066cc] text-white">Investment Properties</span>
+                        <span class="specialty-tag bg-[#0066cc] text-white">Relocation Specialist</span>
+                    </div>
+                </div>
+
+                <!-- Active Listings -->
+                <div class="mb-12" data-aos="fade-up">
+                    <h2 class="text-2xl font-bold mb-4">Active Listings by Emily</h2>
+                    <div class="space-y-4">
+                        <div class="listing-card-mini" onclick="window.location.href='property-detail.html'">
+                            <img src="https://placehold.co/100x100/e9ecef/222?text=Modern+Villa"
+                                class="w-24 h-24 rounded-xl object-cover">
+                            <div class="flex-1">
+                                <div class="font-bold text-[#0066cc] text-lg">$895,000</div>
+                                <div class="font-medium">1428 Sunset Blvd, Los Angeles, CA</div>
+                                <div class="text-sm text-gray-500">4 beds • 3 baths • 2,450 sqft</div>
+                                <div class="property-badge property-badge-hot inline-block mt-2 text-xs">Hot Home</div>
+                            </div>
+                        </div>
+                        <div class="listing-card-mini" onclick="window.location.href='property-detail.html'">
+                            <img src="https://placehold.co/100x100/e9ecef/222?text=Beachfront"
+                                class="w-24 h-24 rounded-xl object-cover">
+                            <div class="flex-1">
+                                <div class="font-bold text-[#0066cc] text-lg">$2,495,000</div>
+                                <div class="font-medium">412 Ocean Drive, Malibu, CA</div>
+                                <div class="text-sm text-gray-500">4 beds • 3.5 baths • 2,950 sqft</div>
+                                <div class="property-badge property-badge-new inline-block mt-2 text-xs">New Listing
+                                </div>
+                            </div>
+                        </div>
+                        <div class="listing-card-mini" onclick="window.location.href='property-detail.html'">
+                            <img src="https://placehold.co/100x100/e9ecef/222?text=Hollywood+Hills"
+                                class="w-24 h-24 rounded-xl object-cover">
+                            <div class="flex-1">
+                                <div class="font-bold text-[#0066cc] text-lg">$1,650,000</div>
+                                <div class="font-medium">789 Hollywood Hills Dr, Los Angeles, CA</div>
+                                <div class="text-sm text-gray-500">3 beds • 2.5 baths • 2,100 sqft</div>
+                            </div>
+                        </div>
+                        <div class="listing-card-mini" onclick="window.location.href='property-detail.html'">
+                            <img src="https://placehold.co/100x100/e9ecef/222?text=Penthouse"
+                                class="w-24 h-24 rounded-xl object-cover">
+                            <div class="flex-1">
+                                <div class="font-bold text-[#0066cc] text-lg">$1,895,000</div>
+                                <div class="font-medium">100 Century Park East #PH, Los Angeles, CA</div>
+                                <div class="text-sm text-gray-500">2 beds • 2 baths • 1,850 sqft</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 text-center">
+                        <a href="listings.html" class="text-[#0066cc] font-medium hover:underline">View all 24 listings
+                            →</a>
+                    </div>
+                </div>
+
+                <!-- Client Reviews -->
+                <div data-aos="fade-up">
+                    <h2 class="text-2xl font-bold mb-4">What Clients Say</h2>
+                    <div class="space-y-4">
+                        <div class="review-card">
+                            <div class="flex items-center gap-2 mb-3">
+                                <div class="stars text-yellow-400">★★★★★</div>
+                                <span class="text-sm text-gray-500">5.0 · 2 weeks ago</span>
+                            </div>
+                            <p class="text-gray-600 italic">"Emily made buying our first home an absolute dream. She was
+                                patient, knowledgeable, and fought hard for us during negotiations. We couldn't be
+                                happier with our new home!"</p>
+                            <div class="mt-3 flex items-center gap-3">
+                                <img src="https://randomuser.me/api/portraits/men/41.jpg"
+                                    class="w-10 h-10 rounded-full">
+                                <div>
+                                    <div class="font-semibold text-sm">Michael & Sarah Thompson</div>
+                                    <div class="text-xs text-gray-500">Hollywood Hills, CA</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="review-card">
+                            <div class="flex items-center gap-2 mb-3">
+                                <div class="stars text-yellow-400">★★★★★</div>
+                                <span class="text-sm text-gray-500">5.0 · 1 month ago</span>
+                            </div>
+                            <p class="text-gray-600 italic">"Emily is hands-down the best realtor we've ever worked
+                                with. Her market knowledge is unparalleled, and she sold our home in just 12 days for
+                                over asking price. Highly recommend!"</p>
+                            <div class="mt-3 flex items-center gap-3">
+                                <img src="https://randomuser.me/api/portraits/women/56.jpg"
+                                    class="w-10 h-10 rounded-full">
+                                <div>
+                                    <div class="font-semibold text-sm">Jennifer Rodriguez</div>
+                                    <div class="text-xs text-gray-500">Santa Monica, CA</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="review-card">
+                            <div class="flex items-center gap-2 mb-3">
+                                <div class="stars text-yellow-400">★★★★★</div>
+                                <span class="text-sm text-gray-500">5.0 · 3 months ago</span>
+                            </div>
+                            <p class="text-gray-600 italic">"As first-time buyers, we were nervous about the process.
+                                Emily guided us every step of the way, answered all our questions, and found us the
+                                perfect starter home. Forever grateful!"</p>
+                            <div class="mt-3 flex items-center gap-3">
+                                <img src="https://randomuser.me/api/portraits/men/28.jpg"
+                                    class="w-10 h-10 rounded-full">
+                                <div>
+                                    <div class="font-semibold text-sm">David & Lisa Chen</div>
+                                    <div class="text-xs text-gray-500">Pasadena, CA</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 text-center">
+                        <a href="#" class="text-[#0066cc] font-medium hover:underline">Read all 128 reviews →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Contact Card & Form -->
+            <div>
+
+                <!-- Contact Card -->
+                <div class="bg-white border border-soft rounded-2xl p-6 sticky top-24 mb-8" data-aos="fade-left">
+                    <h3 class="text-xl font-bold mb-4">Contact Emily</h3>
+                    <div class="space-y-4 mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-[#f8f9fa] rounded-full flex items-center justify-center">
+                                <i class="bi bi-telephone text-[#0066cc]"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-500">Direct Line</div>
+                                <div class="font-medium">(310) 555-0123</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-[#f8f9fa] rounded-full flex items-center justify-center">
+                                <i class="bi bi-envelope text-[#0066cc]"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-500">Email</div>
+                                <div class="font-medium">emily.chen@nestfinder.com</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-[#f8f9fa] rounded-full flex items-center justify-center">
+                                <i class="bi bi-building text-[#0066cc]"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-500">Office</div>
+                                <div class="font-medium">888 Market St, San Francisco, CA</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center gap-2 mb-6">
+                        <a href="#" class="social-icon-large"><i class="bi bi-linkedin text-xl"></i></a>
+                        <a href="#" class="social-icon-large"><i class="bi bi-instagram text-xl"></i></a>
+                        <a href="#" class="social-icon-large"><i class="bi bi-facebook text-xl"></i></a>
+                        <a href="#" class="social-icon-large"><i class="bi bi-twitter-x text-xl"></i></a>
+                    </div>
+
+                    <button class="btn-primary w-full py-3 rounded-xl mb-3"
+                        onclick="document.getElementById('contactForm').scrollIntoView({ behavior: 'smooth' })">
+                        Send a Message
+                    </button>
+                    <button class="w-full py-3 rounded-xl border border-soft hover:bg-gray-50 transition"
+                        onclick="window.location.href='listings.html'">
+                        View All Listings
+                    </button>
+                </div>
+
+                <!-- Contact Form -->
+                <div id="contactForm" class="bg-white border border-soft rounded-2xl p-6" data-aos="fade-left"
+                    data-aos-delay="100">
+                    <h3 class="text-xl font-bold mb-4">Send a Message</h3>
+                    <form class="contact-form space-y-4">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Email Address" required>
+                        <input type="tel" placeholder="Phone Number">
+                        <select>
+                            <option>I'm interested in buying</option>
+                            <option>I'm interested in selling</option>
+                            <option>I have a general question</option>
+                            <option>Schedule a consultation</option>
+                        </select>
+                        <textarea rows="4" placeholder="Your message..."></textarea>
+                        <button type="submit" class="btn-primary w-full py-3 rounded-xl">
+                            Send Message <i class="bi bi-send"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Languages -->
+                <div class="mt-6 bg-[#f8f9fa] rounded-2xl p-6 text-center">
+                    <i class="bi bi-chat-dots text-2xl text-[#0066cc] mb-2 block"></i>
+                    <div class="font-semibold mb-1">Languages</div>
+                    <div class="text-sm text-gray-600">English, Mandarin, Cantonese</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer mt-12">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">NestFinder</div>
+                    <p class="footer-description">Find your perfect home with confidence. Premium real estate services
+                        since 2012.</p>
+                    <div class="equal-housing">
+                        <img src="https://placehold.co/120x40/e9ecef/333?text=Equal+Housing+Logo"
+                            alt="Equal Housing Opportunity">
+                    </div>
+                    <p class="license">CA DRE #02123456 | FL #CQ1067890</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="listings.html">All Listings</a></li>
+                        <li><a href="map-search.html">Map Search</a></li>
+                        <li><a href="agents.html">Find an Agent</a></li>
+                        <li><a href="blog.html">Market Trends</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="mortgage-calculator.html">Mortgage Calculator</a></li>
+                        <li><a href="sell.html">Home Valuation</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-geo-alt"></i> 888 Market St, San Francisco, CA</li>
+                        <li><i class="bi bi-telephone"></i> (800) 555-1234</li>
+                        <li><i class="bi bi-envelope"></i> hello@nestfinder.com</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 NestFinder Real Estate. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 600, once: true });
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        });
+
+        // Simple form submission alert
+        const form = document.querySelector('.contact-form');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you! Emily will get back to you within 24 hours.');
+                form.reset();
+            });
+        }
+    </script>
+
+</body>
+
+</html>

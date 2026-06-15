@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NestFinder Real Estate | My Saved Listings</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Premium CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts - Inter only -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Saved listings specific styles */
+        .saved-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+            position: relative;
+        }
+
+        .saved-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 32px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .saved-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .saved-card:hover .saved-image {
+            transform: scale(1.05);
+        }
+
+        .remove-favorite {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            color: #ff5a5f;
+            font-size: 1.125rem;
+            z-index: 2;
+        }
+
+        .remove-favorite:hover {
+            background: #ff5a5f;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            background: #f8f9fa;
+            border-radius: 32px;
+        }
+
+        .price-drop-badge {
+            background: #ff5a5f;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .compare-checkbox {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            background: white;
+            border-radius: 8px;
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+
+        .compare-checkbox input {
+            cursor: pointer;
+            accent-color: #0066cc;
+        }
+
+        @media (max-width: 768px) {
+            .saved-image {
+                height: 200px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-inner">
+                <a href="index.html" class="logo">NestFinder</a>
+                <div class="nav-links">
+                    <a href="buy.html" class="nav-link">Buy</a>
+                    <a href="sell.html" class="nav-link">Sell</a>
+                    <a href="listings.html" class="nav-link">Listings</a>
+                    <a href="map-search.html" class="nav-link">Map Search</a>
+                    <a href="agents.html" class="nav-link">Agents</a>
+                    <a href="neighborhood-guide.html" class="nav-link">Neighborhoods</a>
+                    <a href="blog.html" class="nav-link">Insights</a>
+                </div>
+                <div class="nav-actions">
+                    <a href="saved-listings.html" class="favorites-icon">
+                        <i class="bi bi-heart-fill text-[#ff5a5f]"></i>
+                        <span class="favorites-count" id="favoritesCount">4</span>
+                    </a>
+                    <a href="contact.html" class="btn-contact">Contact</a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="buy.html">Buy</a>
+                <a href="sell.html">Sell</a>
+                <a href="listings.html">Listings</a>
+                <a href="map-search.html">Map Search</a>
+                <a href="agents.html">Agents</a>
+                <a href="neighborhood-guide.html">Neighborhoods</a>
+                <a href="blog.html">Insights</a>
+                <a href="saved-listings.html">Favorites</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== PAGE HEADER ==================== -->
+    <section class="bg-gradient-to-r from-[#f8faff] to-white py-12">
+        <div class="container">
+            <div class="flex justify-between items-center flex-wrap gap-4">
+                <div data-aos="fade-up">
+                    <div class="flex items-center gap-3 mb-2">
+                        <i class="bi bi-heart-fill text-3xl text-[#ff5a5f]"></i>
+                        <h1 class="text-3xl md:text-4xl font-bold">My Saved Listings</h1>
+                    </div>
+                    <p class="text-gray-500">Properties you've saved for later</p>
+                </div>
+                <div class="flex gap-3" data-aos="fade-up" data-aos-delay="100">
+                    <button class="btn-secondary" id="compareBtn"
+                        style="background: white; border: 1px solid #e9ecef; padding: 10px 24px; border-radius: 40px; display: flex; align-items: center; gap: 8px;">
+                        <i class="bi bi-files"></i> Compare (<span id="compareCount">0</span>)
+                    </button>
+                    <button class="btn-secondary" id="clearAllBtn"
+                        style="background: white; border: 1px solid #e9ecef; padding: 10px 24px; border-radius: 40px; display: flex; align-items: center; gap: 8px;">
+                        <i class="bi bi-trash"></i> Clear All
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SAVED LISTINGS GRID ==================== -->
+    <section class="py-12">
+        <div class="container">
+            <div id="savedListingsContainer" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Saved listings will be dynamically injected -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RECOMMENDED FOR YOU ==================== -->
+    <section class="py-12 bg-[#f8f9fa]" id="recommendedSection" style="display: none;">
+        <div class="container">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-2">Recommended For You</h2>
+                <p class="text-gray-500">Based on your saved properties</p>
+            </div>
+            <div id="recommendedContainer" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Recommended properties will be dynamically injected -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SAVED SEARCHES ==================== -->
+    <section class="py-12">
+        <div class="container">
+            <div class="bg-white border border-soft rounded-2xl p-6" data-aos="fade-up">
+                <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold mb-1">Saved Searches</h2>
+                        <p class="text-sm text-gray-500">Get email alerts when new properties match your criteria</p>
+                    </div>
+                    <button class="btn-primary px-6 py-2 rounded-full text-sm" id="newSearchBtn">
+                        <i class="bi bi-plus-lg"></i> New Saved Search
+                    </button>
+                </div>
+                <div id="savedSearchesContainer" class="space-y-3">
+                    <!-- Saved searches will be dynamically injected -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RECENTLY VIEWED ==================== -->
+    <section class="py-12">
+        <div class="container">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-2">Recently Viewed</h2>
+                <p class="text-gray-500">Properties you've recently checked out</p>
+            </div>
+            <div id="recentlyViewedContainer" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Recently viewed will be dynamically injected -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer mt-12">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">NestFinder</div>
+                    <p class="footer-description">Find your perfect home with confidence. Premium real estate services
+                        since 2012.</p>
+                    <div class="equal-housing">
+                        <img src="https://placehold.co/120x40/e9ecef/333?text=Equal+Housing+Logo"
+                            alt="Equal Housing Opportunity">
+                    </div>
+                    <p class="license">CA DRE #02123456 | FL #CQ1067890</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="listings.html">All Listings</a></li>
+                        <li><a href="map-search.html">Map Search</a></li>
+                        <li><a href="agents.html">Find an Agent</a></li>
+                        <li><a href="blog.html">Market Trends</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="mortgage-calculator.html">Mortgage Calculator</a></li>
+                        <li><a href="sell.html">Home Valuation</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-geo-alt"></i> 888 Market St, San Francisco, CA</li>
+                        <li><i class="bi bi-telephone"></i> (800) 555-1234</li>
+                        <li><i class="bi bi-envelope"></i> hello@nestfinder.com</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 NestFinder Real Estate. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 600, once: true });
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        });
+
+        // Sample saved listings data
+        let savedListings = [
+            {
+                id: 1,
+                price: 895000,
+                originalPrice: 925000,
+                address: "1428 Sunset Blvd",
+                city: "Los Angeles, CA 90028",
+                beds: 4,
+                baths: 3,
+                sqft: 2450,
+                image: "https://placehold.co/600x400/e9ecef/222?text=Modern+Villa",
+                status: "Price Reduced",
+                savedDate: "2024-03-15",
+                agent: "Emily Chen",
+                hasPriceDrop: true
+            },
+            {
+                id: 2,
+                price: 649000,
+                address: "855 Grand Ave #PH",
+                city: "Austin, TX 78701",
+                beds: 2,
+                baths: 2,
+                sqft: 1280,
+                image: "https://placehold.co/600x400/e9ecef/222?text=Downtown+Condo",
+                status: "New",
+                savedDate: "2024-03-14",
+                agent: "Marcus Lee",
+                hasPriceDrop: false
+            },
+            {
+                id: 3,
+                price: 1250000,
+                address: "27 Magnolia Lane",
+                city: "Greenwich, CT 06830",
+                beds: 5,
+                baths: 4,
+                sqft: 3800,
+                image: "https://placehold.co/600x400/e9ecef/222?text=Suburban+Estate",
+                status: "Hot Home",
+                savedDate: "2024-03-12",
+                agent: "Sarah Johnson",
+                hasPriceDrop: false
+            },
+            {
+                id: 4,
+                price: 2495000,
+                address: "412 Ocean Drive",
+                city: "Miami, FL 33139",
+                beds: 4,
+                baths: 3.5,
+                sqft: 2950,
+                image: "https://placehold.co/600x400/e9ecef/222?text=Beachfront+Retreat",
+                status: "Virtual Tour",
+                savedDate: "2024-03-10",
+                agent: "David Rivera",
+                hasPriceDrop: false
+            }
+        ];
+
+        // Recommended properties
+        const recommendedListings = [
+            {
+                id: 5,
+                price: 525000,
+                address: "1890 Elm Street",
+                city: "Denver, CO 80202",
+                beds: 3,
+                baths: 2,
+                sqft: 1650,
+                image: "https://placehold.co/600x400/e9ecef/222?text=Mountain+View"
+            },
+            {
+                id: 6,
+                price: 789000,
+                address: "4500 Lake Shore Dr",
+                city: "Chicago, IL 60614",
+                beds: 3,
+                baths: 2.5,
+                sqft: 2100,
+                image: "https://placehold.co/600x400/e9ecef/222?text=Lakefront+Condos"
+            },
+            {
+                id: 7,
+                price: 1850000,
+                address: "123 Beverly Hills Dr",
+                city: "Beverly Hills, CA 90210",
+                beds: 5,
+                baths: 5,
+                sqft: 4500,
+                image: "https://placehold.co/600x400/e9ecef/222?text=Luxury+Estate"
+            },
+            {
+                id: 8,
+                price: 975000,
+                address: "567 Pacific Heights",
+                city: "San Francisco, CA 94115",
+                beds: 3,
+                baths: 2,
+                sqft: 1850,
+                image: "https://placehold.co/600x400/e9ecef/222?text=Pacific+Heights"
+            }
+        ];
+
+        // Recently viewed
+        let recentlyViewed = [
+            {
+                id: 9,
+                price: 445000,
+                address: "321 Maple Avenue",
+                city: "Seattle, WA 98101",
+                beds: 2,
+                baths: 1.5,
+                sqft: 1120,
+                image: "https://placehold.co/600x400/e9ecef/222?text=Maple+Avenue"
+            },
+            {
+                id: 10,
+                price: 1695000,
+                address: "890 Rodeo Drive",
+                city: "Beverly Hills, CA 90210",
+                beds: 4,
+                baths: 4,
+                sqft: 3200,
+                image: "https://placehold.co/600x400/e9ecef/222?text=Rodeo+Drive"
+            }
+        ];
+
+        let selectedForCompare = [];
+
+        // Render saved listings
+        function renderSavedListings() {
+            const container = document.getElementById('savedListingsContainer');
+            const favoritesCount = document.getElementById('favoritesCount');
+
+            if (savedListings.length === 0) {
+                container.innerHTML = `
+        <div class="empty-state col-span-full" data-aos="fade-up">
+          <i class="bi bi-heart text-5xl text-gray-300 mb-4 block"></i>
+          <h3 class="text-2xl font-bold mb-2">No saved listings yet</h3>
+          <p class="text-gray-500 mb-6">Start hearting properties you love and they'll appear here</p>
+          <a href="listings.html" class="btn-primary inline-block px-8 py-3 rounded-full">
+            Browse Listings <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      `;
+                favoritesCount.innerText = '0';
+                document.getElementById('recommendedSection').style.display = 'block';
+                return;
+            }
+
+            favoritesCount.innerText = savedListings.length;
+
+            container.innerHTML = savedListings.map(listing => `
+      <div class="saved-card" data-id="${listing.id}" data-aos="fade-up">
+        <div class="relative overflow-hidden">
+          <img src="${listing.image}" alt="${listing.address}" class="saved-image">
+          <button class="remove-favorite" onclick="removeFromFavorites(${listing.id})">
+            <i class="bi bi-trash"></i>
+          </button>
+          ${listing.hasPriceDrop ? `<div class="price-drop-badge" style="position: absolute; bottom: 16px; left: 16px;"><i class="bi bi-arrow-down-short"></i> Price Reduced</div>` : ''}
+          <label class="compare-checkbox">
+            <input type="checkbox" class="compare-check" value="${listing.id}" onchange="toggleCompare(${listing.id}, this)">
+            Compare
+          </label>
+        </div>
+        <div class="p-5">
+          <div class="flex justify-between items-start mb-2">
+            <div class="text-2xl font-bold text-[#0066cc]">$${listing.price.toLocaleString()}</div>
+            ${listing.originalPrice ? `<div class="text-sm text-gray-400 line-through">$${listing.originalPrice.toLocaleString()}</div>` : ''}
+          </div>
+          <div class="font-medium mb-1">${listing.address}</div>
+          <div class="text-sm text-gray-500 mb-3">${listing.city}</div>
+          <div class="flex gap-3 text-sm text-gray-600 mb-3">
+            <span><i class="bi bi-door-open"></i> ${listing.beds} beds</span>
+            <span><i class="bi bi-droplet"></i> ${listing.baths} baths</span>
+            <span><i class="bi bi-aspect-ratio"></i> ${listing.sqft.toLocaleString()} sqft</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <div class="flex items-center gap-2">
+              <i class="bi bi-clock text-gray-400"></i>
+              <span class="text-xs text-gray-500">Saved ${listing.savedDate}</span>
+            </div>
+            <div class="property-badge property-badge-${listing.status === 'Price Reduced' ? 'hot' : 'new'}">${listing.status}</div>
+          </div>
+          <div class="action-buttons">
+            <button onclick="window.location.href='property-detail.html?id=${listing.id}'" class="flex-1 btn-primary py-2 rounded-xl text-sm">View Details</button>
+            <button onclick="window.location.href='agent-profile.html'" class="flex-1 border border-soft py-2 rounded-xl text-sm hover:bg-gray-50 transition">Contact Agent</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+            document.getElementById('recommendedSection').style.display = 'block';
+        }
+
+        // Remove from favorites
+        window.removeFromFavorites = function (id) {
+            savedListings = savedListings.filter(listing => listing.id !== id);
+            selectedForCompare = selectedForCompare.filter(compareId => compareId !== id);
+            updateCompareCount();
+            renderSavedListings();
+            showNotification('Property removed from saved listings');
+        };
+
+        // Clear all favorites
+        document.getElementById('clearAllBtn')?.addEventListener('click', () => {
+            if (confirm('Are you sure you want to remove all saved listings?')) {
+                savedListings = [];
+                selectedForCompare = [];
+                updateCompareCount();
+                renderSavedListings();
+                showNotification('All saved listings cleared');
+            }
+        });
+
+        // Toggle compare
+        window.toggleCompare = function (id, checkbox) {
+            if (checkbox.checked) {
+                if (selectedForCompare.length < 3) {
+                    selectedForCompare.push(id);
+                } else {
+                    checkbox.checked = false;
+                    alert('You can compare up to 3 properties at a time');
+                }
+            } else {
+                selectedForCompare = selectedForCompare.filter(compareId => compareId !== id);
+            }
+            updateCompareCount();
+        };
+
+        function updateCompareCount() {
+            document.getElementById('compareCount').innerText = selectedForCompare.length;
+        }
+
+        // Compare button
+        document.getElementById('compareBtn')?.addEventListener('click', () => {
+            if (selectedForCompare.length < 2) {
+                alert('Please select at least 2 properties to compare');
+                return;
+            }
+            const compareIds = selectedForCompare.join(',');
+            window.location.href = `compare.html?ids=${compareIds}`;
+        });
+
+        // Render recommended
+        function renderRecommended() {
+            const container = document.getElementById('recommendedContainer');
+            container.innerHTML = recommendedListings.map(listing => `
+      <div class="bg-white rounded-xl overflow-hidden border border-soft cursor-pointer hover:shadow-md transition" onclick="window.location.href='property-detail.html?id=${listing.id}'">
+        <img src="${listing.image}" alt="${listing.address}" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <div class="font-bold text-[#0066cc] text-lg">$${listing.price.toLocaleString()}</div>
+          <div class="font-medium text-sm mt-1">${listing.address}</div>
+          <div class="text-xs text-gray-500 mt-1">${listing.city}</div>
+          <div class="flex gap-3 text-xs text-gray-600 mt-2">
+            <span>${listing.beds} beds</span>
+            <span>${listing.baths} baths</span>
+            <span>${listing.sqft.toLocaleString()} sqft</span>
+          </div>
+          <button class="mt-3 w-full border border-soft rounded-lg py-2 text-sm hover:bg-gray-50 transition" onclick="event.stopPropagation(); addToFavorites(${listing.id})">
+            <i class="bi bi-heart"></i> Save
+          </button>
+        </div>
+      </div>
+    `).join('');
+        }
+
+        // Render recently viewed
+        function renderRecentlyViewed() {
+            const container = document.getElementById('recentlyViewedContainer');
+            container.innerHTML = recentlyViewed.map(listing => `
+      <div class="bg-white rounded-xl overflow-hidden border border-soft cursor-pointer hover:shadow-md transition" onclick="window.location.href='property-detail.html?id=${listing.id}'">
+        <img src="${listing.image}" alt="${listing.address}" class="w-full h-40 object-cover">
+        <div class="p-3">
+          <div class="font-bold text-[#0066cc]">$${listing.price.toLocaleString()}</div>
+          <div class="text-sm font-medium truncate">${listing.address}</div>
+          <div class="text-xs text-gray-500">${listing.city}</div>
+        </div>
+      </div>
+    `).join('');
+        }
+
+        // Saved searches
+        let savedSearches = [
+            { id: 1, name: "Downtown LA Condos", criteria: "Los Angeles, 2+ beds, under $700k", alerts: true },
+            { id: 2, name: "Beachfront Properties", criteria: "Malibu, 3+ beds, ocean view", alerts: true },
+            { id: 3, name: "Investment Properties", criteria: "Multi-family, cap rate >5%", alerts: false }
+        ];
+
+        function renderSavedSearches() {
+            const container = document.getElementById('savedSearchesContainer');
+            container.innerHTML = savedSearches.map(search => `
+      <div class="flex justify-between items-center p-4 border border-soft rounded-xl hover:bg-gray-50 transition">
+        <div>
+          <div class="font-semibold">${search.name}</div>
+          <div class="text-sm text-gray-500 mt-1">${search.criteria}</div>
+          <div class="flex items-center gap-2 mt-2">
+            <label class="flex items-center gap-2 text-xs">
+              <input type="checkbox" ${search.alerts ? 'checked' : ''} onchange="toggleAlert(${search.id}, this.checked)">
+              Email alerts when new matches
+            </label>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button class="text-[#0066cc] hover:underline text-sm" onclick="editSearch(${search.id})">Edit</button>
+          <button class="text-red-500 hover:underline text-sm" onclick="deleteSearch(${search.id})">Delete</button>
+        </div>
+      </div>
+    `).join('');
+        }
+
+        window.toggleAlert = function (id, enabled) {
+            const search = savedSearches.find(s => s.id === id);
+            if (search) {
+                search.alerts = enabled;
+                showNotification(`Email alerts ${enabled ? 'enabled' : 'disabled'} for ${search.name}`);
+            }
+        };
+
+        window.deleteSearch = function (id) {
+            savedSearches = savedSearches.filter(s => s.id !== id);
+            renderSavedSearches();
+            showNotification('Saved search removed');
+        };
+
+        window.addToFavorites = function (id) {
+            const property = recommendedListings.find(l => l.id === id);
+            if (property && !savedListings.some(s => s.id === id)) {
+                savedListings.push({
+                    ...property,
+                    savedDate: new Date().toISOString().slice(0, 10),
+                    status: "New",
+                    hasPriceDrop: false
+                });
+                renderSavedListings();
+                showNotification('Added to saved listings');
+            }
+        };
+
+        document.getElementById('newSearchBtn')?.addEventListener('click', () => {
+            const searchName = prompt('Enter a name for this saved search:');
+            if (searchName) {
+                const newSearch = {
+                    id: savedSearches.length + 1,
+                    name: searchName,
+                    criteria: "Custom search criteria",
+                    alerts: true
+                };
+                savedSearches.push(newSearch);
+                renderSavedSearches();
+                showNotification('Search saved successfully');
+            }
+        });
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed bottom-4 right-4 bg-[#222222] text-white px-6 py-3 rounded-xl shadow-lg z-50 animate-fade-in';
+            notification.innerHTML = message;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        // Initial render
+        renderSavedListings();
+        renderRecommended();
+        renderRecentlyViewed();
+        renderSavedSearches();
+    </script>
+
+</body>
+
+</html>

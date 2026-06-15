@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NestFinder Real Estate | Neighborhood Guides</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Premium CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts - Inter only -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Neighborhood guide specific styles */
+        .neighborhood-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+            cursor: pointer;
+        }
+
+        .neighborhood-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 32px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .neighborhood-image {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .neighborhood-card:hover .neighborhood-image {
+            transform: scale(1.05);
+        }
+
+        .score-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: #f8f9fa;
+        }
+
+        .score-excellent {
+            background: #28a745;
+            color: white;
+        }
+
+        .score-good {
+            background: #ffc107;
+            color: #222;
+        }
+
+        .score-average {
+            background: #fd7e14;
+            color: white;
+        }
+
+        .amenity-icon {
+            width: 48px;
+            height: 48px;
+            background: #f8f9fa;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #0066cc;
+        }
+
+        .stat-badge {
+            background: #f8f9fa;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .commute-bar {
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .commute-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0066cc, #00a699);
+            border-radius: 10px;
+            width: 0%;
+        }
+
+        @media (max-width: 768px) {
+            .neighborhood-image {
+                height: 200px;
+            }
+
+            .score-circle {
+                width: 55px;
+                height: 55px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-inner">
+                <a href="index.html" class="logo">NestFinder</a>
+                <div class="nav-links">
+                    <a href="buy.html" class="nav-link">Buy</a>
+                    <a href="sell.html" class="nav-link">Sell</a>
+                    <a href="listings.html" class="nav-link">Listings</a>
+                    <a href="map-search.html" class="nav-link">Map Search</a>
+                    <a href="agents.html" class="nav-link">Agents</a>
+                    <a href="neighborhood-guide.html" class="nav-link active">Neighborhoods</a>
+                    <a href="blog.html" class="nav-link">Insights</a>
+                </div>
+                <div class="nav-actions">
+                    <a href="saved-listings.html" class="favorites-icon">
+                        <i class="bi bi-heart"></i>
+                        <span class="favorites-count">3</span>
+                    </a>
+                    <a href="contact.html" class="btn-contact">Contact</a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="buy.html">Buy</a>
+                <a href="sell.html">Sell</a>
+                <a href="listings.html">Listings</a>
+                <a href="map-search.html">Map Search</a>
+                <a href="agents.html">Agents</a>
+                <a href="neighborhood-guide.html">Neighborhoods</a>
+                <a href="blog.html">Insights</a>
+                <a href="saved-listings.html">Favorites</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== PAGE HEADER ==================== -->
+    <section class="bg-gradient-to-r from-[#f8faff] to-white py-12">
+        <div class="container text-center" data-aos="fade-up">
+            <i class="bi bi-geo-alt-fill text-4xl text-[#0066cc] mb-4 block"></i>
+            <h1 class="text-3xl md:text-4xl font-bold mb-4">Neighborhood Guides</h1>
+            <p class="text-lg text-gray-500 max-w-2xl mx-auto">
+                Discover the best places to live. Compare neighborhoods by schools, commute times, amenities, and
+                lifestyle.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== FEATURED NEIGHBORHOODS ==================== -->
+    <section class="py-12">
+        <div class="container">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-2">Explore Top Neighborhoods</h2>
+                <p class="text-gray-500">Hand-picked areas with the best quality of life</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="neighborhoodsContainer">
+                <!-- Neighborhood cards will be dynamically injected -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== NEIGHBORHOOD DETAIL (Default - Silver Lake) ==================== -->
+    <section class="py-12 bg-[#f8f9fa]" id="neighborhoodDetail">
+        <div class="container">
+            <div class="bg-white rounded-2xl border border-soft overflow-hidden" data-aos="fade-up">
+                <img id="detailImage" src="https://placehold.co/1200x400/e9ecef/222?text=Silver+Lake+Neighborhood"
+                    alt="Neighborhood" class="w-full h-64 md:h-80 object-cover">
+                <div class="p-6 md:p-8">
+                    <div class="flex justify-between items-start flex-wrap gap-4 mb-6">
+                        <div>
+                            <h2 id="detailName" class="text-3xl font-bold mb-2">Silver Lake</h2>
+                            <p id="detailLocation" class="text-gray-500">Los Angeles, CA</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <span class="stat-badge"><i class="bi bi-people"></i> <span
+                                    id="detailPopulation">42,000</span> residents</span>
+                            <span class="stat-badge"><i class="bi bi-calendar"></i> Established <span
+                                    id="detailEstablished">1907</span></span>
+                        </div>
+                    </div>
+
+                    <div class="grid lg:grid-cols-3 gap-8">
+                        <!-- Left Column: Description & Stats -->
+                        <div class="lg:col-span-2">
+                            <p id="detailDescription" class="text-gray-600 leading-relaxed mb-6">
+                                Silver Lake is one of Los Angeles' most vibrant and creative neighborhoods, known for
+                                its eclectic mix of mid-century homes, trendy cafes, and the iconic reservoir. This
+                                walkable community attracts artists, professionals, and families seeking a unique urban
+                                experience with a strong sense of community.
+                            </p>
+
+                            <!-- Key Stats Grid -->
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                                <div class="text-center p-3 bg-[#f8f9fa] rounded-xl">
+                                    <div class="text-2xl font-bold text-[#0066cc]" id="detailMedianPrice">$1,150,000
+                                    </div>
+                                    <div class="text-xs text-gray-500">Median Home Price</div>
+                                </div>
+                                <div class="text-center p-3 bg-[#f8f9fa] rounded-xl">
+                                    <div class="text-2xl font-bold text-[#0066cc]" id="detailAvgRent">$3,200</div>
+                                    <div class="text-xs text-gray-500">Average Rent</div>
+                                </div>
+                                <div class="text-center p-3 bg-[#f8f9fa] rounded-xl">
+                                    <div class="text-2xl font-bold text-[#0066cc]" id="detailWalkScore">85</div>
+                                    <div class="text-xs text-gray-500">Walk Score</div>
+                                </div>
+                                <div class="text-center p-3 bg-[#f8f9fa] rounded-xl">
+                                    <div class="text-2xl font-bold text-[#0066cc]" id="detailTransitScore">68</div>
+                                    <div class="text-xs text-gray-500">Transit Score</div>
+                                </div>
+                            </div>
+
+                            <!-- School Ratings -->
+                            <div class="mb-6">
+                                <h3 class="font-bold text-lg mb-3">School Ratings</h3>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-3">
+                                            <i class="bi bi-mortarboard text-[#0066cc]"></i>
+                                            <span>Ivanhoe Elementary School</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <div class="score-circle score-excellent"
+                                                style="width: 40px; height: 40px; font-size: 1rem;">9</div>
+                                            <span class="text-sm">Excellent</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-3">
+                                            <i class="bi bi-mortarboard text-[#0066cc]"></i>
+                                            <span>Thomas Starr King Middle School</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <div class="score-circle score-good"
+                                                style="width: 40px; height: 40px; font-size: 1rem;">7</div>
+                                            <span class="text-sm">Good</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-3">
+                                            <i class="bi bi-mortarboard text-[#0066cc]"></i>
+                                            <span>John Marshall High School</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <div class="score-circle score-good"
+                                                style="width: 40px; height: 40px; font-size: 1rem;">8</div>
+                                            <span class="text-sm">Good</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Commute Times -->
+                            <div class="mb-6">
+                                <h3 class="font-bold text-lg mb-3">Commute Times</h3>
+                                <div class="space-y-3">
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span>Downtown LA</span>
+                                            <span id="detailCommuteDTLA">15 min</span>
+                                        </div>
+                                        <div class="commute-bar">
+                                            <div class="commute-fill" style="width: 30%;"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span>Santa Monica</span>
+                                            <span id="detailCommuteSantaMonica">25 min</span>
+                                        </div>
+                                        <div class="commute-bar">
+                                            <div class="commute-fill" style="width: 50%;"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span>Hollywood</span>
+                                            <span id="detailCommuteHollywood">10 min</span>
+                                        </div>
+                                        <div class="commute-bar">
+                                            <div class="commute-fill" style="width: 20%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Amenities & Featured Listings -->
+                        <div>
+                            <!-- Amenities -->
+                            <div class="mb-6">
+                                <h3 class="font-bold text-lg mb-3">Nearby Amenities</h3>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="flex items-center gap-2"><i class="bi bi-cup-straw text-[#0066cc]"></i>
+                                        <span class="text-sm">35+ Cafes</span></div>
+                                    <div class="flex items-center gap-2"><i class="bi bi-shop text-[#0066cc]"></i> <span
+                                            class="text-sm">50+ Shops</span></div>
+                                    <div class="flex items-center gap-2"><i class="bi bi-tree text-[#0066cc]"></i> <span
+                                            class="text-sm">8 Parks</span></div>
+                                    <div class="flex items-center gap-2"><i class="bi bi-egg-fried text-[#0066cc]"></i>
+                                        <span class="text-sm">45+ Restaurants</span></div>
+                                    <div class="flex items-center gap-2"><i class="bi bi-bus-front text-[#0066cc]"></i>
+                                        <span class="text-sm">4 Transit Lines</span></div>
+                                    <div class="flex items-center gap-2"><i class="bi bi-droplet text-[#0066cc]"></i>
+                                        <span class="text-sm">Silver Lake Reservoir</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Featured Listings in Area -->
+                            <div>
+                                <h3 class="font-bold text-lg mb-3">Featured Listings</h3>
+                                <div id="featuredListings" class="space-y-3">
+                                    <!-- Featured listings will be dynamically injected -->
+                                </div>
+                                <a href="listings.html"
+                                    class="text-[#0066cc] text-sm font-medium mt-3 inline-block">View all listings in
+                                    this area →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== COMPARE NEIGHBORHOODS CTA ==================== -->
+    <section class="py-12">
+        <div class="container">
+            <div class="bg-gradient-to-r from-[#0066cc] to-[#00a699] rounded-2xl p-8 md:p-12 text-center text-white"
+                data-aos="fade-up">
+                <i class="bi bi-graph-up text-4xl mb-4 block"></i>
+                <h2 class="text-2xl md:text-3xl font-bold mb-3">Compare Neighborhoods Side by Side</h2>
+                <p class="opacity-90 mb-6 max-w-2xl mx-auto">See how different areas stack up on schools, pricing,
+                    commute, and lifestyle factors.</p>
+                <button
+                    class="bg-white text-[#0066cc] px-8 py-3 rounded-full font-semibold hover:shadow-lg transition transform hover:scale-105">
+                    Start Comparing <i class="bi bi-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer mt-12">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">NestFinder</div>
+                    <p class="footer-description">Find your perfect home with confidence. Premium real estate services
+                        since 2012.</p>
+                    <div class="equal-housing">
+                        <img src="https://placehold.co/120x40/e9ecef/333?text=Equal+Housing+Logo"
+                            alt="Equal Housing Opportunity">
+                    </div>
+                    <p class="license">CA DRE #02123456 | FL #CQ1067890</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="listings.html">All Listings</a></li>
+                        <li><a href="map-search.html">Map Search</a></li>
+                        <li><a href="agents.html">Find an Agent</a></li>
+                        <li><a href="neighborhood-guide.html">Neighborhoods</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="mortgage-calculator.html">Mortgage Calculator</a></li>
+                        <li><a href="sell.html">Home Valuation</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-geo-alt"></i> 888 Market St, San Francisco, CA</li>
+                        <li><i class="bi bi-telephone"></i> (800) 555-1234</li>
+                        <li><i class="bi bi-envelope"></i> hello@nestfinder.com</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 NestFinder Real Estate. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 600, once: true });
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        });
+
+        // Neighborhood data
+        const neighborhoods = [
+            {
+                id: 1,
+                name: "Silver Lake",
+                location: "Los Angeles, CA",
+                image: "https://placehold.co/600x400/e9ecef/222?text=Silver+Lake",
+                medianPrice: "$1,150,000",
+                walkScore: 85,
+                transitScore: 68,
+                population: "42,000",
+                established: 1907,
+                description: "Silver Lake is one of Los Angeles' most vibrant and creative neighborhoods, known for its eclectic mix of mid-century homes, trendy cafes, and the iconic reservoir.",
+                schools: [
+                    { name: "Ivanhoe Elementary School", rating: 9, score: "Excellent" },
+                    { name: "Thomas Starr King Middle School", rating: 7, score: "Good" },
+                    { name: "John Marshall High School", rating: 8, score: "Good" }
+                ],
+                commute: { dtla: "15 min", santamonica: "25 min", hollywood: "10 min" },
+                amenities: ["35+ Cafes", "50+ Shops", "8 Parks", "45+ Restaurants", "4 Transit Lines", "Silver Lake Reservoir"],
+                featuredListings: [
+                    { price: "$1,150,000", address: "1820 Silver Lake Blvd", beds: 3, baths: 2, sqft: 1850 },
+                    { price: "$895,000", address: "2424 Sunset Blvd", beds: 2, baths: 1, sqft: 1200 }
+                ]
+            },
+            {
+                id: 2,
+                name: "Highland Park",
+                location: "Los Angeles, CA",
+                image: "https://placehold.co/600x400/e9ecef/222?text=Highland+Park",
+                medianPrice: "$875,000",
+                walkScore: 82,
+                transitScore: 72,
+                population: "58,000",
+                established: 1895,
+                description: "Highland Park is a historic neighborhood known for its arts district, vintage shops, and revitalized York Boulevard. A favorite among young professionals and creatives.",
+                schools: [
+                    { name: "Avenue 50 Elementary", rating: 8, score: "Good" },
+                    { name: "Florence Nightingale Middle", rating: 6, score: "Average" },
+                    { name: "Franklin High School", rating: 7, score: "Good" }
+                ],
+                commute: { dtla: "12 min", santamonica: "28 min", hollywood: "15 min" },
+                amenities: ["25+ Vintage Shops", "30+ Restaurants", "5 Parks", "Art Galleries", "Metro Station"],
+                featuredListings: [
+                    { price: "$875,000", address: "5125 York Blvd", beds: 3, baths: 2, sqft: 1600 },
+                    { price: "$649,000", address: "6321 Figueroa St", beds: 2, baths: 1, sqft: 1100 }
+                ]
+            },
+            {
+                id: 3,
+                name: "Venice Beach",
+                location: "Los Angeles, CA",
+                image: "https://placehold.co/600x400/e9ecef/222?text=Venice+Beach",
+                medianPrice: "$1,895,000",
+                walkScore: 92,
+                transitScore: 62,
+                population: "38,000",
+                established: 1905,
+                description: "Venice Beach offers a unique coastal lifestyle with its famous boardwalk, canals, and bohemian spirit. Perfect for beach lovers and those seeking an active outdoor lifestyle.",
+                schools: [
+                    { name: "Venice Elementary", rating: 8, score: "Good" },
+                    { name: "Mark Twain Middle School", rating: 7, score: "Good" },
+                    { name: "Venice High School", rating: 8, score: "Good" }
+                ],
+                commute: { dtla: "35 min", santamonica: "8 min", hollywood: "30 min" },
+                amenities: ["Beach Boardwalk", "Venice Canals", "Muscle Beach", "60+ Restaurants", "Surf Spots"],
+                featuredListings: [
+                    { price: "$2,495,000", address: "25 Windward Ave", beds: 4, baths: 3, sqft: 2200 },
+                    { price: "$1,450,000", address: "815 Venice Blvd", beds: 3, baths: 2, sqft: 1700 }
+                ]
+            },
+            {
+                id: 4,
+                name: "Downtown LA",
+                location: "Los Angeles, CA",
+                image: "https://placehold.co/600x400/e9ecef/222?text=Downtown+LA",
+                medianPrice: "$725,000",
+                walkScore: 95,
+                transitScore: 85,
+                population: "85,000",
+                established: 1781,
+                description: "Downtown LA is the urban core of Los Angeles, featuring high-rise living, world-class dining, cultural institutions, and the city's best transit connectivity.",
+                schools: [
+                    { name: "Metro Charter Elementary", rating: 8, score: "Good" },
+                    { name: "Alliance Middle School", rating: 7, score: "Good" },
+                    { name: "LA High School", rating: 6, score: "Average" }
+                ],
+                commute: { dtla: "0 min", santamonica: "30 min", hollywood: "15 min" },
+                amenities: ["Staples Center", "The Broad Museum", "Grand Central Market", "Metro Hub", "50+ High-rises"],
+                featuredListings: [
+                    { price: "$725,000", address: "888 S Olive St #1204", beds: 1, baths: 1, sqft: 850 },
+                    { price: "$1,250,000", address: "1027 S Grand Ave", beds: 2, baths: 2, sqft: 1350 }
+                ]
+            },
+            {
+                id: 5,
+                name: "Pasadena",
+                location: "Pasadena, CA",
+                image: "https://placehold.co/600x400/e9ecef/222?text=Pasadena",
+                medianPrice: "$985,000",
+                walkScore: 72,
+                transitScore: 58,
+                population: "140,000",
+                established: 1886,
+                description: "Pasadena is known for its historic architecture, the Rose Bowl, and vibrant Old Town district. A family-friendly community with excellent schools and beautiful neighborhoods.",
+                schools: [
+                    { name: "Don Benito Elementary", rating: 9, score: "Excellent" },
+                    { name: "Sierra Madre Middle", rating: 8, score: "Good" },
+                    { name: "Pasadena High School", rating: 8, score: "Good" }
+                ],
+                commute: { dtla: "20 min", santamonica: "40 min", hollywood: "25 min" },
+                amenities: ["Rose Bowl", "Old Town", "Huntington Library", "50+ Parks", "Rose Parade Route"],
+                featuredListings: [
+                    { price: "$1,295,000", address: "789 Orange Grove Blvd", beds: 4, baths: 3, sqft: 2400 },
+                    { price: "$849,000", address: "456 Colorado Blvd", beds: 3, baths: 2, sqft: 1700 }
+                ]
+            },
+            {
+                id: 6,
+                name: "Santa Monica",
+                location: "Santa Monica, CA",
+                image: "https://placehold.co/600x400/e9ecef/222?text=Santa+Monica",
+                medianPrice: "$1,650,000",
+                walkScore: 94,
+                transitScore: 72,
+                population: "93,000",
+                established: 1887,
+                description: "Santa Monica offers a premier coastal lifestyle with its famous pier, Third Street Promenade, and some of the best beaches in Southern California.",
+                schools: [
+                    { name: "Roosevelt Elementary", rating: 9, score: "Excellent" },
+                    { name: "Lincoln Middle School", rating: 9, score: "Excellent" },
+                    { name: "Santa Monica High", rating: 9, score: "Excellent" }
+                ],
+                commute: { dtla: "30 min", santamonica: "0 min", hollywood: "25 min" },
+                amenities: ["Santa Monica Pier", "Third Street Promenade", "Beach", "Farmers Market", "Palisades Park"],
+                featuredListings: [
+                    { price: "$2,895,000", address: "123 Ocean Ave", beds: 4, baths: 3, sqft: 2500 },
+                    { price: "$1,450,000", address: "456 Montana Ave", beds: 2, baths: 2, sqft: 1400 }
+                ]
+            }
+        ];
+
+        // Render neighborhood cards
+        function renderNeighborhoodCards() {
+            const container = document.getElementById('neighborhoodsContainer');
+            container.innerHTML = neighborhoods.map(hood => `
+      <div class="neighborhood-card" onclick="showNeighborhoodDetail(${hood.id})" data-aos="fade-up">
+        <img src="${hood.image}" alt="${hood.name}" class="neighborhood-image">
+        <div class="p-5">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="text-xl font-bold">${hood.name}</h3>
+            <div class="score-circle ${hood.walkScore >= 80 ? 'score-excellent' : hood.walkScore >= 60 ? 'score-good' : 'score-average'}" style="width: 45px; height: 45px; font-size: 1rem;">${hood.walkScore}</div>
+          </div>
+          <p class="text-gray-500 text-sm mb-3">${hood.location}</p>
+          <div class="flex justify-between items-center">
+            <div class="font-bold text-[#0066cc]">${hood.medianPrice}</div>
+            <div class="text-sm text-gray-500"><i class="bi bi-person-walking"></i> Walk Score ${hood.walkScore}</div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+        }
+
+        // Show neighborhood detail
+        window.showNeighborhoodDetail = function (id) {
+            const hood = neighborhoods.find(n => n.id === id);
+            if (!hood) return;
+
+            // Update detail section
+            document.getElementById('detailImage').src = hood.image;
+            document.getElementById('detailName').innerText = hood.name;
+            document.getElementById('detailLocation').innerHTML = hood.location;
+            document.getElementById('detailPopulation').innerText = hood.population;
+            document.getElementById('detailEstablished').innerText = hood.established;
+            document.getElementById('detailDescription').innerText = hood.description;
+            document.getElementById('detailMedianPrice').innerText = hood.medianPrice;
+            document.getElementById('detailAvgRent').innerText = hood.name === "Silver Lake" ? "$3,200" :
+                hood.name === "Highland Park" ? "$2,800" :
+                    hood.name === "Venice Beach" ? "$4,500" :
+                        hood.name === "Downtown LA" ? "$3,500" :
+                            hood.name === "Pasadena" ? "$3,000" : "$4,200";
+            document.getElementById('detailWalkScore').innerText = hood.walkScore;
+            document.getElementById('detailTransitScore').innerText = hood.transitScore;
+            document.getElementById('detailCommuteDTLA').innerText = hood.commute.dtla;
+            document.getElementById('detailCommuteSantaMonica').innerText = hood.commute.santamonica;
+            document.getElementById('detailCommuteHollywood').innerText = hood.commute.hollywood;
+
+            // Update featured listings
+            const featuredContainer = document.getElementById('featuredListings');
+            featuredContainer.innerHTML = hood.featuredListings.map(listing => `
+      <div class="border border-soft rounded-xl p-3 hover:shadow-md transition cursor-pointer" onclick="window.location.href='property-detail.html'">
+        <div class="font-bold text-[#0066cc]">${listing.price}</div>
+        <div class="text-sm font-medium">${listing.address}</div>
+        <div class="text-xs text-gray-500 mt-1">${listing.beds} beds • ${listing.baths} baths • ${listing.sqft} sqft</div>
+      </div>
+    `).join('');
+
+            // Scroll to detail
+            document.getElementById('neighborhoodDetail').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        // Initial render
+        renderNeighborhoodCards();
+    </script>
+
+</body>
+
+</html>

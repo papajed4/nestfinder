@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>NestFinder Real Estate | Real Estate Insights & Tips</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom Premium CSS -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Google Fonts - Inter only -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- AOS Animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <style>
+    /* Blog specific styles */
+    .featured-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid #e9ecef;
+    }
+    
+    .featured-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 32px -12px rgba(0, 0, 0, 0.15);
+    }
+    
+    .blog-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid #e9ecef;
+    }
+    
+    .blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    }
+    
+    .blog-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .blog-card:hover .blog-image {
+      transform: scale(1.05);
+    }
+    
+    .category-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #f8f9fa;
+      color: #0066cc;
+    }
+    
+    .category-filter {
+      padding: 8px 20px;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+      background: white;
+      border: 1px solid #e9ecef;
+    }
+    
+    .category-filter.active {
+      background: #0066cc;
+      color: white;
+      border-color: #0066cc;
+    }
+    
+    .newsletter-box {
+      background: linear-gradient(135deg, #0066cc 0%, #00a699 100%);
+      border-radius: 24px;
+      padding: 32px;
+      color: white;
+    }
+    
+    .popular-post {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid #e9ecef;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .popular-post:hover {
+      transform: translateX(4px);
+    }
+    
+    .popular-post:last-child {
+      border-bottom: none;
+    }
+    
+    @media (max-width: 768px) {
+      .blog-image {
+        height: 200px;
+      }
+      
+      .featured-card .blog-image {
+        height: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== NAVIGATION BAR ==================== -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">NestFinder</a>
+      <div class="nav-links">
+        <a href="buy.html" class="nav-link">Buy</a>
+        <a href="sell.html" class="nav-link">Sell</a>
+        <a href="listings.html" class="nav-link">Listings</a>
+        <a href="map-search.html" class="nav-link">Map Search</a>
+        <a href="agents.html" class="nav-link">Agents</a>
+        <a href="neighborhood-guide.html" class="nav-link">Neighborhoods</a>
+        <a href="blog.html" class="nav-link active">Insights</a>
+      </div>
+      <div class="nav-actions">
+        <a href="saved-listings.html" class="favorites-icon">
+          <i class="bi bi-heart"></i>
+          <span class="favorites-count">3</span>
+        </a>
+        <a href="contact.html" class="btn-contact">Contact</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="buy.html">Buy</a>
+      <a href="sell.html">Sell</a>
+      <a href="listings.html">Listings</a>
+      <a href="map-search.html">Map Search</a>
+      <a href="agents.html">Agents</a>
+      <a href="neighborhood-guide.html">Neighborhoods</a>
+      <a href="blog.html">Insights</a>
+      <a href="saved-listings.html">Favorites</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== PAGE HEADER ==================== -->
+<section class="bg-gradient-to-r from-[#f8faff] to-white py-16">
+  <div class="container text-center" data-aos="fade-up">
+    <i class="bi bi-newspaper text-4xl text-[#0066cc] mb-4 block"></i>
+    <h1 class="text-3xl md:text-5xl font-bold mb-4">Real Estate Insights</h1>
+    <p class="text-lg text-gray-500 max-w-2xl mx-auto">
+      Expert advice, market trends, and tips for buyers and sellers
+    </p>
+  </div>
+</section>
+
+<!-- ==================== FEATURED ARTICLE ==================== -->
+<section class="py-12">
+  <div class="container">
+    <div class="featured-card" data-aos="fade-up" onclick="window.location.href='blog-post.html'">
+      <div class="grid md:grid-cols-2 gap-0">
+        <img src="https://placehold.co/600x400/e9ecef/222?text=2025+Market+Outlook" alt="Featured" class="h-full w-full object-cover">
+        <div class="p-8">
+          <span class="category-tag">Market Trends</span>
+          <h2 class="text-2xl md:text-3xl font-bold mt-3 mb-3">2025 Housing Market Outlook: What Buyers and Sellers Need to Know</h2>
+          <p class="text-gray-600 mb-4">As we look ahead to 2025, experts predict stabilizing interest rates, increasing inventory, and shifting buyer preferences. Here's what to expect in the coming year.</p>
+          <div class="flex items-center gap-3 text-sm text-gray-500">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-8 h-8 rounded-full">
+            <span>Sarah Chen</span>
+            <span>•</span>
+            <span>Jan 15, 2025</span>
+            <span>•</span>
+            <span>8 min read</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CATEGORY FILTERS ==================== -->
+<section class="py-8">
+  <div class="container">
+    <div class="flex flex-wrap gap-3 justify-center" id="categoryFilters">
+      <button class="category-filter active" data-category="all">All Posts</button>
+      <button class="category-filter" data-category="market">Market Updates</button>
+      <button class="category-filter" data-category="buying">Buying Tips</button>
+      <button class="category-filter" data-category="selling">Selling Tips</button>
+      <button class="category-filter" data-category="lifestyle">Lifestyle</button>
+      <button class="category-filter" data-category="finance">Finance</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BLOG GRID ==================== -->
+<section class="py-8">
+  <div class="container">
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="blogContainer">
+      <!-- Blog posts will be dynamically injected -->
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NEWSLETTER & SIDEBAR ==================== -->
+<section class="py-12">
+  <div class="container">
+    <div class="grid lg:grid-cols-3 gap-8">
+      
+      <!-- Newsletter Subscription -->
+      <div class="lg:col-span-2">
+        <div class="newsletter-box" data-aos="fade-right">
+          <i class="bi bi-envelope-paper text-3xl mb-3 block"></i>
+          <h3 class="text-2xl font-bold mb-2">Get Weekly Market Insights</h3>
+          <p class="opacity-90 mb-4">Subscribe to our newsletter for the latest real estate trends, tips, and exclusive content.</p>
+          <div class="flex gap-3 flex-wrap">
+            <input type="email" placeholder="Your email address" class="flex-1 px-4 py-3 rounded-xl text-gray-800" style="min-width: 200px;">
+            <button class="bg-white text-[#0066cc] px-6 py-3 rounded-xl font-semibold hover:shadow-lg transition">Subscribe</button>
+          </div>
+          <p class="text-xs opacity-75 mt-3">No spam. Unsubscribe anytime.</p>
+        </div>
+      </div>
+      
+      <!-- Popular Posts Sidebar -->
+      <div class="bg-white rounded-2xl border border-soft p-6" data-aos="fade-left">
+        <h3 class="text-xl font-bold mb-4">Popular Posts</h3>
+        <div id="popularPosts">
+          <!-- Popular posts will be dynamically injected -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer mt-12">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">NestFinder</div>
+        <p class="footer-description">Find your perfect home with confidence. Premium real estate services since 2012.</p>
+        <div class="equal-housing"><img src="https://placehold.co/120x40/e9ecef/333?text=Equal+Housing+Logo" alt="Equal Housing Opportunity"></div>
+        <p class="license">CA DRE #02123456 | FL #CQ1067890</p>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-title">Explore</h4>
+        <ul class="footer-links"><li><a href="listings.html">All Listings</a></li><li><a href="map-search.html">Map Search</a></li><li><a href="agents.html">Find an Agent</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-title">Resources</h4>
+        <ul class="footer-links"><li><a href="mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="sell.html">Home Valuation</a></li><li><a href="terms.html">Terms of Use</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-title">Contact</h4>
+        <ul class="footer-contact"><li><i class="bi bi-geo-alt"></i> 888 Market St, San Francisco, CA</li><li><i class="bi bi-telephone"></i> (800) 555-1234</li><li><i class="bi bi-envelope"></i> hello@nestfinder.com</li></ul>
+        <div class="social-links"><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-linkedin"></i></a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2025 NestFinder Real Estate. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 600, once: true });
+  
+  // Mobile menu toggle
+  document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('active');
+  });
+  
+  // Blog posts data
+  const blogPosts = [
+    {
+      id: 1,
+      title: "10 Tips for First-Time Home Buyers in 2025",
+      excerpt: "Navigate the home buying process with confidence using these expert tips for first-time buyers.",
+      image: "https://placehold.co/600x400/e9ecef/222?text=First+Time+Buyer",
+      category: "buying",
+      date: "Jan 10, 2025",
+      readTime: "6 min read",
+      author: "Emily Chen",
+      authorImg: "https://randomuser.me/api/portraits/women/68.jpg"
+    },
+    {
+      id: 2,
+      title: "How to Stage Your Home for a Quick Sale",
+      excerpt: "Learn proven staging techniques that help homes sell faster and for higher prices.",
+      image: "https://placehold.co/600x400/e9ecef/222?text=Home+Staging",
+      category: "selling",
+      date: "Jan 5, 2025",
+      readTime: "5 min read",
+      author: "Marcus Lee",
+      authorImg: "https://randomuser.me/api/portraits/men/32.jpg"
+    },
+    {
+      id: 3,
+      title: "Understanding Mortgage Rates: Fixed vs. Adjustable",
+      excerpt: "Compare fixed-rate and adjustable-rate mortgages to find the best fit for your financial situation.",
+      image: "https://placehold.co/600x400/e9ecef/222?text=Mortgage+Rates",
+      category: "finance",
+      date: "Dec 28, 2024",
+      readTime: "7 min read",
+      author: "Sarah Johnson",
+      authorImg: "https://randomuser.me/api/portraits/women/45.jpg"
+    },
+    {
+      id: 4,
+      title: "Top 5 Neighborhoods for Families in Los Angeles",
+      excerpt: "Discover the best family-friendly neighborhoods with great schools, parks, and community vibes.",
+      image: "https://placehold.co/600x400/e9ecef/222?text=Family+Neighborhoods",
+      category: "lifestyle",
+      date: "Dec 20, 2024",
+      readTime: "8 min read",
+      author: "David Rivera",
+      authorImg: "https://randomuser.me/api/portraits/men/75.jpg"
+    },
+    {
+      id: 5,
+      title: "2025 Real Estate Market Predictions",
+      excerpt: "Expert analysis on where home prices, inventory, and interest rates are headed this year.",
+      image: "https://placehold.co/600x400/e9ecef/222?text=Market+Predictions",
+      category: "market",
+      date: "Dec 15, 2024",
+      readTime: "10 min read",
+      author: "Sarah Chen",
+      authorImg: "https://randomuser.me/api/portraits/women/68.jpg"
+    },
+    {
+      id: 6,
+      title: "The Ultimate Home Inspection Checklist",
+      excerpt: "Don't miss these critical items during your home inspection. Protect your investment.",
+      image: "https://placehold.co/600x400/e9ecef/222?text=Home+Inspection",
+      category: "buying",
+      date: "Dec 10, 2024",
+      readTime: "6 min read",
+      author: "Lisa Wong",
+      authorImg: "https://randomuser.me/api/portraits/women/22.jpg"
+    },
+    {
+      id: 7,
+      title: "Maximizing Curb Appeal: Low-Cost Upgrades",
+      excerpt: "Simple, affordable improvements that dramatically increase your home's first impression.",
+      image: "https://placehold.co/600x400/e9ecef/222?text=Curb+Appeal",
+      category: "selling",
+      date: "Dec 5, 2024",
+      readTime: "5 min read",
+      author: "James Wilson",
+      authorImg: "https://randomuser.me/api/portraits/men/45.jpg"
+    },
+    {
+      id: 8,
+      title: "How to Save for a Down Payment Faster",
+      excerpt: "Practical strategies to accelerate your down payment savings and achieve homeownership sooner.",
+      image: "https://placehold.co/600x400/e9ecef/222?text=Down+Payment",
+      category: "finance",
+      date: "Nov 28, 2024",
+      readTime: "7 min read",
+      author: "Emily Chen",
+      authorImg: "https://randomuser.me/api/portraits/women/68.jpg"
+    },
+    {
+      id: 9,
+      title: "The Rise of Smart Homes: What Buyers Want",
+      excerpt: "Explore the latest smart home technology trends that are attracting today's buyers.",
+      image: "https://placehold.co/600x400/e9ecef/222?text=Smart+Homes",
+      category: "lifestyle",
+      date: "Nov 20, 2024",
+      readTime: "6 min read",
+      author: "Marcus Lee",
+      authorImg: "https://randomuser.me/api/portraits/men/32.jpg"
+    }
+  ];
+  
+  // Popular posts (top 3 by views/shares - using first 3 for demo)
+  const popularPosts = blogPosts.slice(0, 3);
+  
+  // Render blog posts
+  function renderBlogPosts(category = "all") {
+    const container = document.getElementById('blogContainer');
+    let filteredPosts = blogPosts;
+    
+    if (category !== "all") {
+      filteredPosts = blogPosts.filter(post => post.category === category);
+    }
+    
+    container.innerHTML = filteredPosts.map(post => `
+      <div class="blog-card cursor-pointer" onclick="window.location.href='blog-post.html?id=${post.id}'" data-aos="fade-up">
+        <img src="${post.image}" alt="${post.title}" class="blog-image">
+        <div class="p-5">
+          <span class="category-tag">${getCategoryName(post.category)}</span>
+          <h3 class="text-xl font-bold mt-3 mb-2 line-clamp-2">${post.title}</h3>
+          <p class="text-gray-500 text-sm mb-3 line-clamp-2">${post.excerpt}</p>
+          <div class="flex items-center gap-3 text-xs text-gray-400">
+            <img src="${post.authorImg}" class="w-6 h-6 rounded-full">
+            <span>${post.author}</span>
+            <span>•</span>
+            <span>${post.date}</span>
+            <span>•</span>
+            <span>${post.readTime}</span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+  
+  // Render popular posts
+  function renderPopularPosts() {
+    const container = document.getElementById('popularPosts');
+    container.innerHTML = popularPosts.map(post => `
+      <div class="popular-post" onclick="window.location.href='blog-post.html?id=${post.id}'">
+        <img src="${post.image}" class="w-16 h-16 rounded-xl object-cover">
+        <div class="flex-1">
+          <h4 class="font-semibold text-sm line-clamp-2">${post.title}</h4>
+          <div class="text-xs text-gray-400 mt-1">${post.date}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+  
+  function getCategoryName(category) {
+    const names = {
+      market: "Market Update",
+      buying: "Buying Tips",
+      selling: "Selling Tips",
+      lifestyle: "Lifestyle",
+      finance: "Finance"
+    };
+    return names[category] || category;
+  }
+  
+  // Category filter functionality
+  document.querySelectorAll('.category-filter').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.category-filter').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const category = btn.dataset.category;
+      renderBlogPosts(category);
+    });
+  });
+  
+  // Newsletter subscription
+  const newsletterBtn = document.querySelector('.newsletter-box button');
+  const newsletterInput = document.querySelector('.newsletter-box input');
+  if (newsletterBtn) {
+    newsletterBtn.addEventListener('click', () => {
+      const email = newsletterInput.value;
+      if (email && email.includes('@')) {
+        alert(`Thanks for subscribing! You'll receive our weekly market insights at ${email}`);
+        newsletterInput.value = '';
+      } else {
+        alert('Please enter a valid email address');
+      }
+    });
+  }
+  
+  // Initial render
+  renderBlogPosts('all');
+  renderPopularPosts();
+</script>
+
+</body>
+</html>

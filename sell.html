@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NestFinder Real Estate | Sell Your Home</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Premium CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts - Inter only -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Sell page specific styles */
+        .valuation-card {
+            background: white;
+            border-radius: 24px;
+            padding: 32px;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .valuation-card:hover {
+            box-shadow: 0 20px 32px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: #e9ecef;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-weight: 600;
+            color: #6c757d;
+            transition: all 0.3s;
+        }
+
+        .step.active .step-number {
+            background: #0066cc;
+            color: white;
+        }
+
+        .step.completed .step-number {
+            background: #00a699;
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+
+        .step.active .step-label {
+            color: #0066cc;
+            font-weight: 500;
+        }
+
+        .step-line {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background: #e9ecef;
+            z-index: -1;
+        }
+
+        .step:last-child .step-line {
+            display: none;
+        }
+
+        .condition-btn {
+            padding: 12px 20px;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .condition-btn.active {
+            background: #0066cc;
+            color: white;
+            border-color: #0066cc;
+        }
+
+        .estimate-result {
+            background: linear-gradient(135deg, #0066cc 0%, #00a699 100%);
+            border-radius: 20px;
+            padding: 24px;
+            color: white;
+        }
+
+        .selling-tip {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 20px;
+            border-left: 4px solid #ff5a5f;
+        }
+
+        @media (max-width: 768px) {
+            .valuation-card {
+                padding: 20px;
+            }
+
+            .step-label {
+                font-size: 0.7rem;
+            }
+
+            .step-number {
+                width: 32px;
+                height: 32px;
+                font-size: 0.875rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-inner">
+                <a href="index.html" class="logo">NestFinder</a>
+                <div class="nav-links">
+                    <a href="buy.html" class="nav-link">Buy</a>
+                    <a href="sell.html" class="nav-link active">Sell</a>
+                    <a href="listings.html" class="nav-link">Listings</a>
+                    <a href="map-search.html" class="nav-link">Map Search</a>
+                    <a href="agents.html" class="nav-link">Agents</a>
+                    <a href="neighborhood-guide.html" class="nav-link">Neighborhoods</a>
+                    <a href="blog.html" class="nav-link">Insights</a>
+                </div>
+                <div class="nav-actions">
+                    <a href="saved-listings.html" class="favorites-icon">
+                        <i class="bi bi-heart"></i>
+                        <span class="favorites-count">3</span>
+                    </a>
+                    <a href="contact.html" class="btn-contact">Contact</a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="buy.html">Buy</a>
+                <a href="sell.html">Sell</a>
+                <a href="listings.html">Listings</a>
+                <a href="map-search.html">Map Search</a>
+                <a href="agents.html">Agents</a>
+                <a href="neighborhood-guide.html">Neighborhoods</a>
+                <a href="blog.html">Insights</a>
+                <a href="saved-listings.html">Favorites</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== PAGE HEADER ==================== -->
+    <section class="bg-gradient-to-r from-[#f8faff] to-white py-16">
+        <div class="container text-center" data-aos="fade-up">
+            <i class="bi bi-house-heart-fill text-4xl text-[#ff5a5f] mb-4 block"></i>
+            <h1 class="text-3xl md:text-5xl font-bold mb-4">Sell Your Home with Confidence</h1>
+            <p class="text-lg text-gray-500 max-w-2xl mx-auto">
+                Get a free home valuation, connect with top local agents, and maximize your sale price
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== VALUATION FORM ==================== -->
+    <section class="py-12">
+        <div class="container">
+            <div class="grid lg:grid-cols-3 gap-8">
+
+                <!-- Left Column: Form -->
+                <div class="lg:col-span-2">
+                    <div class="valuation-card" data-aos="fade-right">
+                        <h2 class="text-2xl font-bold mb-2">Get Your Home's Value</h2>
+                        <p class="text-gray-500 mb-6">Enter your property details for an instant estimate</p>
+
+                        <form id="valuationForm" class="space-y-6">
+                            <!-- Address -->
+                            <div>
+                                <label class="block font-medium mb-2">Property Address <span
+                                        class="text-red-500">*</span></label>
+                                <input type="text" class="form-input" placeholder="Street address" required
+                                    id="propertyAddress">
+                                <div class="grid grid-cols-2 gap-3 mt-3">
+                                    <input type="text" class="form-input" placeholder="City" required id="propertyCity">
+                                    <input type="text" class="form-input" placeholder="ZIP Code" required
+                                        id="propertyZip">
+                                </div>
+                            </div>
+
+                            <!-- Property Type -->
+                            <div>
+                                <label class="block font-medium mb-2">Property Type</label>
+                                <select class="form-select" id="propertyType">
+                                    <option>Single Family Home</option>
+                                    <option>Condo/Townhouse</option>
+                                    <option>Multi-Family (2-4 units)</option>
+                                    <option>Luxury Estate</option>
+                                    <option>Land/Lot</option>
+                                </select>
+                            </div>
+
+                            <!-- Bedrooms & Bathrooms -->
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block font-medium mb-2">Bedrooms</label>
+                                    <select class="form-select" id="bedrooms">
+                                        <option>1</option>
+                                        <option>2</option>
+                                        <option selected>3</option>
+                                        <option>4</option>
+                                        <option>5+</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block font-medium mb-2">Bathrooms</label>
+                                    <select class="form-select" id="bathrooms">
+                                        <option>1</option>
+                                        <option>1.5</option>
+                                        <option selected>2</option>
+                                        <option>2.5</option>
+                                        <option>3</option>
+                                        <option>3.5</option>
+                                        <option>4+</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Square Footage & Lot Size -->
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block font-medium mb-2">Square Footage</label>
+                                    <input type="number" class="form-input" placeholder="Living area sq ft"
+                                        id="squareFeet" value="2000">
+                                </div>
+                                <div>
+                                    <label class="block font-medium mb-2">Lot Size (acres)</label>
+                                    <input type="text" class="form-input" placeholder="Lot size" id="lotSize"
+                                        value="0.25">
+                                </div>
+                            </div>
+
+                            <!-- Year Built -->
+                            <div>
+                                <label class="block font-medium mb-2">Year Built</label>
+                                <input type="number" class="form-input" placeholder="Year" id="yearBuilt" value="2005">
+                            </div>
+
+                            <!-- Condition -->
+                            <div>
+                                <label class="block font-medium mb-3">Home Condition</label>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                    <div class="condition-btn" data-condition="excellent">✨ Excellent<br><span
+                                            class="text-xs">Move-in ready</span></div>
+                                    <div class="condition-btn active" data-condition="good">👍 Good<br><span
+                                            class="text-xs">Well maintained</span></div>
+                                    <div class="condition-btn" data-condition="fair">🔧 Fair<br><span
+                                            class="text-xs">Needs updates</span></div>
+                                    <div class="condition-btn" data-condition="poor">🏚️ Poor<br><span
+                                            class="text-xs">Major repairs</span></div>
+                                </div>
+                                <input type="hidden" id="condition" value="good">
+                            </div>
+
+                            <!-- Features -->
+                            <div>
+                                <label class="block font-medium mb-3">Key Features</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label class="flex items-center gap-2"><input type="checkbox" class="feature-check"
+                                            value="pool"> Swimming Pool</label>
+                                    <label class="flex items-center gap-2"><input type="checkbox" class="feature-check"
+                                            value="garage"> Garage</label>
+                                    <label class="flex items-center gap-2"><input type="checkbox" class="feature-check"
+                                            value="basement"> Finished Basement</label>
+                                    <label class="flex items-center gap-2"><input type="checkbox" class="feature-check"
+                                            value="waterfront"> Waterfront</label>
+                                    <label class="flex items-center gap-2"><input type="checkbox" class="feature-check"
+                                            value="renovated"> Recently Renovated</label>
+                                    <label class="flex items-center gap-2"><input type="checkbox" class="feature-check"
+                                            value="solar"> Solar Panels</label>
+                                </div>
+                            </div>
+
+                            <!-- Contact Info -->
+                            <div class="border-t border-soft pt-6 mt-6">
+                                <h3 class="font-bold text-lg mb-4">Get Your Detailed Valuation</h3>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <input type="text" class="form-input" placeholder="Full Name" required
+                                        id="sellerName">
+                                    <input type="email" class="form-input" placeholder="Email Address" required
+                                        id="sellerEmail">
+                                    <input type="tel" class="form-input" placeholder="Phone Number" id="sellerPhone">
+                                    <select class="form-select" id="timeline">
+                                        <option>I'm ready to sell now</option>
+                                        <option>Planning to sell in 1-3 months</option>
+                                        <option>Just exploring options</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-primary w-full py-3 rounded-xl text-lg font-semibold">
+                                Get Instant Valuation <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right Column: Estimate Preview & Tips -->
+                <div data-aos="fade-left">
+                    <div class="estimate-result mb-6">
+                        <p class="text-sm opacity-90 mb-2">Estimated Home Value</p>
+                        <div class="text-3xl md:text-4xl font-bold mb-2" id="estimatePrice">$625,000</div>
+                        <p class="text-sm opacity-80">Based on comparable properties in your area</p>
+                        <div class="mt-4 pt-4 border-t border-white/20">
+                            <div class="flex justify-between text-sm">
+                                <span>Price per sq ft:</span>
+                                <span id="pricePerSqFt">$313</span>
+                            </div>
+                            <div class="flex justify-between text-sm mt-2">
+                                <span>Range estimate:</span>
+                                <span id="priceRange">$593,750 - $656,250</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="selling-tip mb-6">
+                        <i class="bi bi-lightbulb text-[#ff5a5f] text-xl mb-2 block"></i>
+                        <h3 class="font-semibold mb-2">Maximize Your Sale Price</h3>
+                        <ul class="text-sm space-y-2 text-gray-600">
+                            <li><i class="bi bi-check-circle-fill text-[#00a699] text-xs"></i> Stage your home for
+                                photos</li>
+                            <li><i class="bi bi-check-circle-fill text-[#00a699] text-xs"></i> Professional photography
+                                increases offers by 15%</li>
+                            <li><i class="bi bi-check-circle-fill text-[#00a699] text-xs"></i> Minor repairs can add
+                                $10k+ to sale price</li>
+                            <li><i class="bi bi-check-circle-fill text-[#00a699] text-xs"></i> List on Thursday for
+                                weekend showings</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white border border-soft rounded-xl p-5">
+                        <h3 class="font-bold mb-3">Selling Timeline</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-8 h-8 bg-[#f8f9fa] rounded-full flex items-center justify-center text-sm font-bold">
+                                    1</div>
+                                <div><span class="font-medium">Get Valuation</span><br><span
+                                        class="text-xs text-gray-500">Instant estimate + agent consultation</span></div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-8 h-8 bg-[#f8f9fa] rounded-full flex items-center justify-center text-sm font-bold">
+                                    2</div>
+                                <div><span class="font-medium">Prepare Your Home</span><br><span
+                                        class="text-xs text-gray-500">Staging, repairs, professional photos</span></div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-8 h-8 bg-[#f8f9fa] rounded-full flex items-center justify-center text-sm font-bold">
+                                    3</div>
+                                <div><span class="font-medium">List & Market</span><br><span
+                                        class="text-xs text-gray-500">MLS listing, open houses, digital marketing</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-8 h-8 bg-[#f8f9fa] rounded-full flex items-center justify-center text-sm font-bold">
+                                    4</div>
+                                <div><span class="font-medium">Receive Offers</span><br><span
+                                        class="text-xs text-gray-500">Negotiate best price & terms</span></div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-8 h-8 bg-[#f8f9fa] rounded-full flex items-center justify-center text-sm font-bold">
+                                    5</div>
+                                <div><span class="font-medium">Close & Move</span><br><span
+                                        class="text-xs text-gray-500">Escrow, inspections, final walkthrough</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WHY SELL WITH US ==================== -->
+    <section class="py-12 bg-[#f8f9fa]">
+        <div class="container">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="section-tag">Why Choose NestFinder</span>
+                <h2 class="text-3xl font-bold mt-2">We Help You Sell Smarter</h2>
+                <p class="text-gray-500 mt-2">Our proven approach delivers results</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="text-center p-6 bg-white rounded-xl" data-aos="fade-up">
+                    <div class="w-16 h-16 bg-[#f8f9fa] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="bi bi-graph-up text-2xl text-[#0066cc]"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-[#0066cc]">7%</div>
+                    <div class="text-sm text-gray-600">Higher sale price vs market average</div>
+                </div>
+                <div class="text-center p-6 bg-white rounded-xl" data-aos="fade-up" data-aos-delay="50">
+                    <div class="w-16 h-16 bg-[#f8f9fa] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="bi bi-clock text-2xl text-[#0066cc]"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-[#0066cc]">21 Days</div>
+                    <div class="text-sm text-gray-600">Average days on market</div>
+                </div>
+                <div class="text-center p-6 bg-white rounded-xl" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-[#f8f9fa] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="bi bi-people text-2xl text-[#0066cc]"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-[#0066cc]">98%</div>
+                    <div class="text-sm text-gray-600">Of sellers would recommend us</div>
+                </div>
+                <div class="text-center p-6 bg-white rounded-xl" data-aos="fade-up" data-aos-delay="150">
+                    <div class="w-16 h-16 bg-[#f8f9fa] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="bi bi-camera text-2xl text-[#0066cc]"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-[#0066cc]">3x</div>
+                    <div class="text-sm text-gray-600">More views with pro photography</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MARKET INSIGHTS ==================== -->
+    <section class="py-12">
+        <div class="container">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="valuation-card" data-aos="fade-right">
+                    <i class="bi bi-bar-chart-line text-3xl text-[#0066cc] mb-4 block"></i>
+                    <h3 class="text-xl font-bold mb-2">Current Market Conditions</h3>
+                    <p class="text-gray-500 mb-4">Understanding your local market is key to pricing right</p>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span>Seller's Market Indicator</span>
+                            <span class="font-semibold text-[#00a699]">Strong</span>
+                        </div>
+                        <div class="commute-bar">
+                            <div class="commute-fill" style="width: 78%; background: #00a699;"></div>
+                        </div>
+                        <div class="flex justify-between text-sm mt-2">
+                            <span>Inventory Level</span>
+                            <span>Low (2.3 months supply)</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span>Days on Market (Average)</span>
+                            <span>28 days</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span>Sale-to-List Price Ratio</span>
+                            <span>98.7%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="valuation-card" data-aos="fade-left">
+                    <i class="bi bi-calculator text-3xl text-[#0066cc] mb-4 block"></i>
+                    <h3 class="text-xl font-bold mb-2">Net Proceeds Estimator</h3>
+                    <p class="text-gray-500 mb-4">Estimate what you'll take home after sale</p>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span>Estimated Sale Price</span>
+                            <span class="font-semibold" id="netSalePrice">$625,000</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span>Agent Commission (5%)</span>
+                            <span id="agentCommission">-$31,250</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span>Closing Costs (1.5%)</span>
+                            <span id="closingCosts">-$9,375</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span>Remaining Mortgage</span>
+                            <span id="remainingMortgage">-$0</span>
+                        </div>
+                        <div class="border-t pt-3 mt-2 flex justify-between font-bold">
+                            <span>Estimated Net Proceeds</span>
+                            <span class="text-[#0066cc]" id="netProceeds">$584,375</span>
+                        </div>
+                        <div class="mt-3">
+                            <input type="text" class="form-input text-sm" placeholder="Remaining mortgage balance"
+                                id="mortgageBalance">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer mt-12">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">NestFinder</div>
+                    <p class="footer-description">Find your perfect home with confidence. Premium real estate services
+                        since 2012.</p>
+                    <div class="equal-housing"><img src="https://placehold.co/120x40/e9ecef/333?text=Equal+Housing+Logo"
+                            alt="Equal Housing Opportunity"></div>
+                    <p class="license">CA DRE #02123456 | FL #CQ1067890</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="listings.html">All Listings</a></li>
+                        <li><a href="map-search.html">Map Search</a></li>
+                        <li><a href="agents.html">Find an Agent</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="mortgage-calculator.html">Mortgage Calculator</a></li>
+                        <li><a href="sell.html">Home Valuation</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-geo-alt"></i> 888 Market St, San Francisco, CA</li>
+                        <li><i class="bi bi-telephone"></i> (800) 555-1234</li>
+                        <li><i class="bi bi-envelope"></i> hello@nestfinder.com</li>
+                    </ul>
+                    <div class="social-links"><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i
+                                class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-linkedin"></i></a></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 NestFinder Real Estate. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 600, once: true });
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        });
+
+        // Condition buttons
+        document.querySelectorAll('.condition-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.condition-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('condition').value = btn.dataset.condition;
+                updateValuation();
+            });
+        });
+
+        // Update valuation on input changes
+        const inputs = ['squareFeet', 'yearBuilt', 'bedrooms', 'bathrooms', 'propertyType'];
+        inputs.forEach(id => {
+            const element = document.getElementById(id);
+            if (element) element.addEventListener('input', updateValuation);
+            if (element && element.tagName === 'SELECT') element.addEventListener('change', updateValuation);
+        });
+
+        function updateValuation() {
+            const sqft = parseInt(document.getElementById('squareFeet')?.value) || 2000;
+            const yearBuilt = parseInt(document.getElementById('yearBuilt')?.value) || 2005;
+            const bedrooms = parseInt(document.getElementById('bedrooms')?.value) || 3;
+            const condition = document.getElementById('condition')?.value || 'good';
+            const propertyType = document.getElementById('propertyType')?.value || 'Single Family Home';
+
+            // Base price per sqft by property type
+            let basePricePerSqft = 300;
+            if (propertyType.includes('Luxury')) basePricePerSqft = 450;
+            else if (propertyType.includes('Condo')) basePricePerSqft = 350;
+            else if (propertyType.includes('Multi')) basePricePerSqft = 280;
+            else basePricePerSqft = 310;
+
+            // Adjust for year built
+            let yearMultiplier = 1;
+            if (yearBuilt >= 2020) yearMultiplier = 1.25;
+            else if (yearBuilt >= 2010) yearMultiplier = 1.15;
+            else if (yearBuilt >= 2000) yearMultiplier = 1.05;
+            else if (yearBuilt >= 1990) yearMultiplier = 0.95;
+            else if (yearBuilt >= 1980) yearMultiplier = 0.85;
+            else yearMultiplier = 0.75;
+
+            // Adjust for condition
+            let conditionMultiplier = 1;
+            if (condition === 'excellent') conditionMultiplier = 1.15;
+            else if (condition === 'good') conditionMultiplier = 1;
+            else if (condition === 'fair') conditionMultiplier = 0.85;
+            else conditionMultiplier = 0.7;
+
+            // Adjust for bedrooms
+            let bedroomBonus = 0;
+            if (bedrooms >= 4) bedroomBonus = 0.08;
+            else if (bedrooms === 3) bedroomBonus = 0.03;
+            else if (bedrooms <= 2) bedroomBonus = -0.05;
+
+            const pricePerSqft = basePricePerSqft * yearMultiplier * conditionMultiplier * (1 + bedroomBonus);
+            let estimatedPrice = sqft * pricePerSqft;
+
+            // Round to nearest $5,000
+            estimatedPrice = Math.round(estimatedPrice / 5000) * 5000;
+
+            const minPrice = Math.round(estimatedPrice * 0.95);
+            const maxPrice = Math.round(estimatedPrice * 1.05);
+
+            document.getElementById('estimatePrice').innerHTML = `$${estimatedPrice.toLocaleString()}`;
+            document.getElementById('pricePerSqFt').innerHTML = `$${Math.round(pricePerSqft)}`;
+            document.getElementById('priceRange').innerHTML = `$${minPrice.toLocaleString()} - $${maxPrice.toLocaleString()}`;
+            document.getElementById('netSalePrice').innerHTML = `$${estimatedPrice.toLocaleString()}`;
+
+            // Update net proceeds
+            updateNetProceeds(estimatedPrice);
+        }
+
+        function updateNetProceeds(salePrice) {
+            const commission = salePrice * 0.05;
+            const closingCosts = salePrice * 0.015;
+            const mortgageBalance = parseInt(document.getElementById('mortgageBalance')?.value) || 0;
+            const netProceeds = salePrice - commission - closingCosts - mortgageBalance;
+
+            document.getElementById('agentCommission').innerHTML = `-$${Math.round(commission).toLocaleString()}`;
+            document.getElementById('closingCosts').innerHTML = `-$${Math.round(closingCosts).toLocaleString()}`;
+            document.getElementById('remainingMortgage').innerHTML = mortgageBalance > 0 ? `-$${mortgageBalance.toLocaleString()}` : '-$0';
+            document.getElementById('netProceeds').innerHTML = `$${Math.max(0, Math.round(netProceeds)).toLocaleString()}`;
+        }
+
+        document.getElementById('mortgageBalance')?.addEventListener('input', () => {
+            const salePrice = parseInt(document.getElementById('estimatePrice')?.innerHTML.replace(/[^0-9]/g, '')) || 625000;
+            updateNetProceeds(salePrice);
+        });
+
+        // Form submission
+        document.getElementById('valuationForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('sellerName')?.value;
+            alert(`Thank you ${name || 'there'}! A NestFinder agent will contact you within 24 hours with your detailed home valuation report.`);
+            e.target.reset();
+            updateValuation();
+        });
+
+        // Initial valuation
+        updateValuation();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NestFinder Real Estate | Mortgage Calculator</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Premium CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts - Inter only -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Chart.js for amortization chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Calculator specific styles */
+        .calculator-card {
+            background: white;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e9ecef;
+        }
+
+        .input-slider {
+            width: 100%;
+            height: 4px;
+            border-radius: 5px;
+            background: #e9ecef;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .input-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #0066cc;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3);
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #0066cc 0%, #00a699 100%);
+            border-radius: 24px;
+            padding: 32px;
+            color: white;
+        }
+
+        .payment-breakdown {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 24px;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .breakdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        .input-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #4a5568;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .tip-card {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 20px;
+            border-left: 4px solid #ff5a5f;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-card {
+                padding: 20px;
+            }
+
+            .result-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-inner">
+                <a href="index.html" class="logo">NestFinder</a>
+                <div class="nav-links">
+                    <a href="buy.html" class="nav-link">Buy</a>
+                    <a href="sell.html" class="nav-link">Sell</a>
+                    <a href="listings.html" class="nav-link">Listings</a>
+                    <a href="map-search.html" class="nav-link">Map Search</a>
+                    <a href="agents.html" class="nav-link">Agents</a>
+                    <a href="neighborhood-guide.html" class="nav-link">Neighborhoods</a>
+                    <a href="blog.html" class="nav-link">Insights</a>
+                </div>
+                <div class="nav-actions">
+                    <a href="saved-listings.html" class="favorites-icon">
+                        <i class="bi bi-heart"></i>
+                        <span class="favorites-count">3</span>
+                    </a>
+                    <a href="contact.html" class="btn-contact">Contact</a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="buy.html">Buy</a>
+                <a href="sell.html">Sell</a>
+                <a href="listings.html">Listings</a>
+                <a href="map-search.html">Map Search</a>
+                <a href="agents.html">Agents</a>
+                <a href="neighborhood-guide.html">Neighborhoods</a>
+                <a href="blog.html">Insights</a>
+                <a href="saved-listings.html">Favorites</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== PAGE HEADER ==================== -->
+    <section class="bg-gradient-to-r from-[#f8faff] to-white py-12">
+        <div class="container text-center" data-aos="fade-up">
+            <i class="bi bi-calculator-fill text-4xl text-[#0066cc] mb-4 block"></i>
+            <h1 class="text-3xl md:text-4xl font-bold mb-4">Mortgage Calculator</h1>
+            <p class="text-lg text-gray-500 max-w-2xl mx-auto">
+                Estimate your monthly mortgage payments, see the full amortization schedule, and understand your buying
+                power.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN CALCULATOR ==================== -->
+    <section class="py-12">
+        <div class="container">
+            <div class="grid lg:grid-cols-2 gap-8">
+
+                <!-- Left Column: Input Form -->
+                <div class="calculator-card" data-aos="fade-right">
+                    <h2 class="text-2xl font-bold mb-6">Enter Your Details</h2>
+
+                    <!-- Home Price -->
+                    <div class="input-group">
+                        <div class="input-label">
+                            <label>Home Price</label>
+                            <span id="homePriceDisplay" class="text-[#0066cc] font-semibold">$350,000</span>
+                        </div>
+                        <input type="range" id="homePrice" class="input-slider" min="50000" max="2000000" step="10000"
+                            value="350000">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>$50k</span>
+                            <span>$1M</span>
+                            <span>$2M</span>
+                        </div>
+                    </div>
+
+                    <!-- Down Payment -->
+                    <div class="input-group">
+                        <div class="input-label">
+                            <label>Down Payment</label>
+                            <div>
+                                <span id="downPaymentPercent" class="text-[#0066cc] font-semibold">20%</span>
+                                <span id="downPaymentAmount" class="text-gray-500 ml-2">$70,000</span>
+                            </div>
+                        </div>
+                        <input type="range" id="downPayment" class="input-slider" min="0" max="50" step="1" value="20">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>0%</span>
+                            <span>25%</span>
+                            <span>50%</span>
+                        </div>
+                    </div>
+
+                    <!-- Loan Term -->
+                    <div class="input-group">
+                        <div class="input-label">
+                            <label>Loan Term</label>
+                            <span id="loanTermDisplay" class="text-[#0066cc] font-semibold">30 years</span>
+                        </div>
+                        <div class="flex gap-4 mt-2">
+                            <button
+                                class="term-btn flex-1 py-3 rounded-xl border border-soft hover:border-[#0066cc] transition"
+                                data-term="15">15 years</button>
+                            <button
+                                class="term-btn flex-1 py-3 rounded-xl border border-soft hover:border-[#0066cc] transition active"
+                                data-term="30">30 years</button>
+                        </div>
+                    </div>
+
+                    <!-- Interest Rate -->
+                    <div class="input-group">
+                        <div class="input-label">
+                            <label>Interest Rate</label>
+                            <span id="interestRateDisplay" class="text-[#0066cc] font-semibold">6.5%</span>
+                        </div>
+                        <input type="range" id="interestRate" class="input-slider" min="2" max="10" step="0.125"
+                            value="6.5">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>2%</span>
+                            <span>6%</span>
+                            <span>10%</span>
+                        </div>
+                    </div>
+
+                    <!-- Property Tax -->
+                    <div class="input-group">
+                        <div class="input-label">
+                            <label>Annual Property Tax</label>
+                            <span id="propertyTaxDisplay" class="text-[#0066cc] font-semibold">1.2%</span>
+                        </div>
+                        <input type="range" id="propertyTax" class="input-slider" min="0.5" max="3" step="0.1"
+                            value="1.2">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>0.5%</span>
+                            <span>1.5%</span>
+                            <span>3%</span>
+                        </div>
+                    </div>
+
+                    <!-- Home Insurance -->
+                    <div class="input-group">
+                        <div class="input-label">
+                            <label>Annual Home Insurance</label>
+                            <span id="insuranceDisplay" class="text-[#0066cc] font-semibold">$1,200</span>
+                        </div>
+                        <input type="range" id="homeInsurance" class="input-slider" min="500" max="3000" step="50"
+                            value="1200">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>$500</span>
+                            <span>$1,500</span>
+                            <span>$3,000</span>
+                        </div>
+                    </div>
+
+                    <!-- HOA Fees -->
+                    <div class="input-group">
+                        <div class="input-label">
+                            <label>Monthly HOA Fees</label>
+                            <span id="hoaDisplay" class="text-[#0066cc] font-semibold">$0</span>
+                        </div>
+                        <input type="range" id="hoaFees" class="input-slider" min="0" max="1000" step="25" value="0">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>$0</span>
+                            <span>$500</span>
+                            <span>$1,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Results -->
+                <div data-aos="fade-left">
+                    <!-- Monthly Payment Result -->
+                    <div class="result-card mb-8">
+                        <p class="text-sm opacity-90 mb-2">Your estimated monthly payment</p>
+                        <div class="text-4xl md:text-5xl font-bold mb-4" id="monthlyPayment">$1,774</div>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <div class="opacity-75">Principal & Interest</div>
+                                <div class="font-semibold text-lg" id="principalInterest">$1,774</div>
+                            </div>
+                            <div>
+                                <div class="opacity-75">Property Tax</div>
+                                <div class="font-semibold text-lg" id="monthlyTax">$350</div>
+                            </div>
+                            <div>
+                                <div class="opacity-75">Home Insurance</div>
+                                <div class="font-semibold text-lg" id="monthlyInsurance">$100</div>
+                            </div>
+                            <div>
+                                <div class="opacity-75">HOA Fees</div>
+                                <div class="font-semibold text-lg" id="monthlyHOA">$0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Breakdown -->
+                    <div class="payment-breakdown mb-8">
+                        <h3 class="font-bold text-lg mb-4">Payment Breakdown</h3>
+                        <div class="breakdown-item">
+                            <span>Loan Amount</span>
+                            <span class="font-semibold" id="loanAmount">$280,000</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Total Principal & Interest</span>
+                            <span class="font-semibold" id="totalPI">$638,640</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Total Property Tax</span>
+                            <span class="font-semibold" id="totalTax">$126,000</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Total Insurance</span>
+                            <span class="font-semibold" id="totalInsurance">$36,000</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Total HOA Fees</span>
+                            <span class="font-semibold" id="totalHOA">$0</span>
+                        </div>
+                        <div class="breakdown-item pt-4 mt-2 border-t-2 border-gray-300">
+                            <span class="font-bold">Total Cost Over Loan Term</span>
+                            <span class="font-bold text-[#0066cc]" id="totalCost">$800,640</span>
+                        </div>
+                    </div>
+
+                    <!-- Affordability Tip -->
+                    <div class="tip-card">
+                        <i class="bi bi-lightbulb text-[#ff5a5f] text-xl mb-2 block"></i>
+                        <h4 class="font-semibold mb-2">Affordability Tip</h4>
+                        <p class="text-sm text-gray-600">
+                            Lenders typically recommend that your monthly housing expenses (including taxes and
+                            insurance) should not exceed 28% of your gross monthly income.
+                        </p>
+                        <div class="mt-3 pt-3 border-t border-gray-200">
+                            <div class="flex justify-between text-sm">
+                                <span>Required monthly income:</span>
+                                <span class="font-semibold" id="requiredIncome">$7,943</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== AMORTIZATION CHART ==================== -->
+    <section class="py-12 bg-[#f8f9fa]">
+        <div class="container">
+            <div class="calculator-card" data-aos="fade-up">
+                <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold">Amortization Schedule</h2>
+                        <p class="text-gray-500 text-sm mt-1">How your payments break down over time</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <button
+                            class="amortization-btn px-4 py-2 rounded-lg border border-soft hover:border-[#0066cc] transition active"
+                            data-years="5">5 Years</button>
+                        <button
+                            class="amortization-btn px-4 py-2 rounded-lg border border-soft hover:border-[#0066cc] transition"
+                            data-years="10">10 Years</button>
+                        <button
+                            class="amortization-btn px-4 py-2 rounded-lg border border-soft hover:border-[#0066cc] transition"
+                            data-years="15">15 Years</button>
+                        <button
+                            class="amortization-btn px-4 py-2 rounded-lg border border-soft hover:border-[#0066cc] transition"
+                            data-years="30">Full Term</button>
+                    </div>
+                </div>
+                <canvas id="amortizationChart" height="300"></canvas>
+                <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div class="p-3 bg-[#f8f9fa] rounded-xl">
+                        <div class="text-sm text-gray-500">Year 1 Interest</div>
+                        <div class="font-bold text-[#0066cc]" id="year1Interest">$0</div>
+                    </div>
+                    <div class="p-3 bg-[#f8f9fa] rounded-xl">
+                        <div class="text-sm text-gray-500">Year 1 Principal</div>
+                        <div class="font-bold text-[#00a699]" id="year1Principal">$0</div>
+                    </div>
+                    <div class="p-3 bg-[#f8f9fa] rounded-xl">
+                        <div class="text-sm text-gray-500">Remaining Balance (5yr)</div>
+                        <div class="font-bold" id="balance5yr">$0</div>
+                    </div>
+                    <div class="p-3 bg-[#f8f9fa] rounded-xl">
+                        <div class="text-sm text-gray-500">Remaining Balance (10yr)</div>
+                        <div class="font-bold" id="balance10yr">$0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== COMPARE LOANS SECTION ==================== -->
+    <section class="py-12">
+        <div class="container">
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="calculator-card text-center" data-aos="fade-up">
+                    <i class="bi bi-building text-3xl text-[#0066cc] mb-3 block"></i>
+                    <h3 class="font-bold text-lg mb-2">FHA Loans</h3>
+                    <p class="text-sm text-gray-500 mb-3">Low down payment options</p>
+                    <div class="text-2xl font-bold text-[#0066cc]">3.5%</div>
+                    <div class="text-xs text-gray-500">minimum down payment</div>
+                </div>
+                <div class="calculator-card text-center" data-aos="fade-up" data-aos-delay="100">
+                    <i class="bi bi-shield-check text-3xl text-[#0066cc] mb-3 block"></i>
+                    <h3 class="font-bold text-lg mb-2">VA Loans</h3>
+                    <p class="text-sm text-gray-500 mb-3">For veterans & military</p>
+                    <div class="text-2xl font-bold text-[#0066cc]">0%</div>
+                    <div class="text-xs text-gray-500">down payment required</div>
+                </div>
+                <div class="calculator-card text-center" data-aos="fade-up" data-aos-delay="200">
+                    <i class="bi bi-cash-stack text-3xl text-[#0066cc] mb-3 block"></i>
+                    <h3 class="font-bold text-lg mb-2">Conventional</h3>
+                    <p class="text-sm text-gray-500 mb-3">Traditional financing</p>
+                    <div class="text-2xl font-bold text-[#0066cc]">5-20%</div>
+                    <div class="text-xs text-gray-500">typical down payment</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer mt-12">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">NestFinder</div>
+                    <p class="footer-description">Find your perfect home with confidence. Premium real estate services
+                        since 2012.</p>
+                    <div class="equal-housing">
+                        <img src="https://placehold.co/120x40/e9ecef/333?text=Equal+Housing+Logo"
+                            alt="Equal Housing Opportunity">
+                    </div>
+                    <p class="license">CA DRE #02123456 | FL #CQ1067890</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="listings.html">All Listings</a></li>
+                        <li><a href="map-search.html">Map Search</a></li>
+                        <li><a href="agents.html">Find an Agent</a></li>
+                        <li><a href="blog.html">Market Trends</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="mortgage-calculator.html">Mortgage Calculator</a></li>
+                        <li><a href="sell.html">Home Valuation</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-geo-alt"></i> 888 Market St, San Francisco, CA</li>
+                        <li><i class="bi bi-telephone"></i> (800) 555-1234</li>
+                        <li><i class="bi bi-envelope"></i> hello@nestfinder.com</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 NestFinder Real Estate. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 600, once: true });
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        });
+
+        // DOM Elements
+        const homePriceSlider = document.getElementById('homePrice');
+        const downPaymentSlider = document.getElementById('downPayment');
+        const interestRateSlider = document.getElementById('interestRate');
+        const propertyTaxSlider = document.getElementById('propertyTax');
+        const insuranceSlider = document.getElementById('homeInsurance');
+        const hoaSlider = document.getElementById('hoaFees');
+
+        let currentTerm = 30;
+        let amortizationChart = null;
+
+        // Calculate mortgage
+        function calculateMortgage() {
+            const homePrice = parseFloat(homePriceSlider.value);
+            const downPercent = parseFloat(downPaymentSlider.value);
+            const downPayment = homePrice * (downPercent / 100);
+            const loanAmount = homePrice - downPayment;
+            const annualRate = parseFloat(interestRateSlider.value);
+            const monthlyRate = annualRate / 100 / 12;
+            const months = currentTerm * 12;
+
+            let monthlyPI = 0;
+            if (monthlyRate > 0 && months > 0) {
+                monthlyPI = loanAmount * monthlyRate * Math.pow(1 + monthlyRate, months) / (Math.pow(1 + monthlyRate, months) - 1);
+            } else {
+                monthlyPI = loanAmount / months;
+            }
+
+            const annualTax = homePrice * (parseFloat(propertyTaxSlider.value) / 100);
+            const monthlyTax = annualTax / 12;
+            const monthlyInsurance = parseFloat(insuranceSlider.value) / 12;
+            const monthlyHOA = parseFloat(hoaSlider.value);
+
+            const totalMonthly = monthlyPI + monthlyTax + monthlyInsurance + monthlyHOA;
+
+            // Update displays
+            document.getElementById('monthlyPayment').innerHTML = `$${Math.round(totalMonthly).toLocaleString()}`;
+            document.getElementById('principalInterest').innerHTML = `$${Math.round(monthlyPI).toLocaleString()}`;
+            document.getElementById('monthlyTax').innerHTML = `$${Math.round(monthlyTax).toLocaleString()}`;
+            document.getElementById('monthlyInsurance').innerHTML = `$${Math.round(monthlyInsurance).toLocaleString()}`;
+            document.getElementById('monthlyHOA').innerHTML = `$${Math.round(monthlyHOA).toLocaleString()}`;
+
+            document.getElementById('loanAmount').innerHTML = `$${Math.round(loanAmount).toLocaleString()}`;
+            document.getElementById('homePriceDisplay').innerHTML = `$${Math.round(homePrice).toLocaleString()}`;
+            document.getElementById('downPaymentPercent').innerHTML = `${Math.round(downPercent)}%`;
+            document.getElementById('downPaymentAmount').innerHTML = `$${Math.round(downPayment).toLocaleString()}`;
+            document.getElementById('loanTermDisplay').innerHTML = `${currentTerm} years`;
+            document.getElementById('interestRateDisplay').innerHTML = `${annualRate}%`;
+            document.getElementById('propertyTaxDisplay').innerHTML = `${propertyTaxSlider.value}%`;
+            document.getElementById('insuranceDisplay').innerHTML = `$${Math.round(insuranceSlider.value).toLocaleString()}`;
+            document.getElementById('hoaDisplay').innerHTML = `$${Math.round(monthlyHOA).toLocaleString()}`;
+
+            // Total costs
+            const totalPI = monthlyPI * months;
+            const totalTax = annualTax * currentTerm;
+            const totalInsurance = parseFloat(insuranceSlider.value) * currentTerm;
+            const totalHOA = monthlyHOA * months;
+            const totalCost = totalPI + totalTax + totalInsurance + totalHOA;
+
+            document.getElementById('totalPI').innerHTML = `$${Math.round(totalPI).toLocaleString()}`;
+            document.getElementById('totalTax').innerHTML = `$${Math.round(totalTax).toLocaleString()}`;
+            document.getElementById('totalInsurance').innerHTML = `$${Math.round(totalInsurance).toLocaleString()}`;
+            document.getElementById('totalHOA').innerHTML = `$${Math.round(totalHOA).toLocaleString()}`;
+            document.getElementById('totalCost').innerHTML = `$${Math.round(totalCost).toLocaleString()}`;
+
+            // Required income (28% rule)
+            const requiredIncome = totalMonthly / 0.28;
+            document.getElementById('requiredIncome').innerHTML = `$${Math.round(requiredIncome).toLocaleString()}/month`;
+
+            // Update amortization
+            updateAmortization(loanAmount, monthlyRate, monthlyPI, months);
+
+            return { loanAmount, monthlyRate, monthlyPI, months };
+        }
+
+        // Update amortization chart
+        function updateAmortization(loanAmount, monthlyRate, monthlyPayment, totalMonths) {
+            const selectedYears = parseInt(document.querySelector('.amortization-btn.active')?.dataset.years || '5');
+            const displayYears = selectedYears === 30 ? 30 : selectedYears;
+            const displayMonths = Math.min(displayYears * 12, totalMonths);
+
+            let balance = loanAmount;
+            const years = [];
+            const interestData = [];
+            const principalData = [];
+            const remainingBalance = [];
+
+            for (let year = 1; year <= displayYears; year++) {
+                let yearInterest = 0;
+                let yearPrincipal = 0;
+
+                for (let month = 1; month <= 12; month++) {
+                    const monthIndex = (year - 1) * 12 + month;
+                    if (monthIndex > displayMonths) break;
+
+                    const interest = balance * monthlyRate;
+                    const principal = monthlyPayment - interest;
+
+                    if (principal > 0) {
+                        yearInterest += interest;
+                        yearPrincipal += principal;
+                        balance -= principal;
+                    }
+
+                    if (balance <= 0) break;
+                }
+
+                years.push(`Year ${year}`);
+                interestData.push(Math.round(yearInterest));
+                principalData.push(Math.round(yearPrincipal));
+                remainingBalance.push(Math.max(0, Math.round(balance)));
+            }
+
+            // Update year 1 stats
+            if (interestData[0]) {
+                document.getElementById('year1Interest').innerHTML = `$${interestData[0].toLocaleString()}`;
+                document.getElementById('year1Principal').innerHTML = `$${principalData[0].toLocaleString()}`;
+            }
+
+            // Update balance at 5 and 10 years
+            document.getElementById('balance5yr').innerHTML = remainingBalance[4] ? `$${remainingBalance[4].toLocaleString()}` : '$0';
+            document.getElementById('balance10yr').innerHTML = remainingBalance[9] ? `$${remainingBalance[9].toLocaleString()}` : '$0';
+
+            // Update chart
+            if (amortizationChart) {
+                amortizationChart.destroy();
+            }
+
+            const ctx = document.getElementById('amortizationChart').getContext('2d');
+            amortizationChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: years,
+                    datasets: [
+                        {
+                            label: 'Interest Paid',
+                            data: interestData,
+                            backgroundColor: '#ff5a5f',
+                            borderRadius: 8
+                        },
+                        {
+                            label: 'Principal Paid',
+                            data: principalData,
+                            backgroundColor: '#00a699',
+                            borderRadius: 8
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { position: 'top' },
+                        tooltip: { callbacks: { label: (context) => `$${context.raw.toLocaleString()}` } }
+                    },
+                    scales: {
+                        y: { ticks: { callback: (value) => `$${value.toLocaleString()}` } }
+                    }
+                }
+            });
+        }
+
+        // Event listeners for sliders
+        homePriceSlider.addEventListener('input', calculateMortgage);
+        downPaymentSlider.addEventListener('input', calculateMortgage);
+        interestRateSlider.addEventListener('input', calculateMortgage);
+        propertyTaxSlider.addEventListener('input', calculateMortgage);
+        insuranceSlider.addEventListener('input', calculateMortgage);
+        hoaSlider.addEventListener('input', calculateMortgage);
+
+        // Term buttons
+        document.querySelectorAll('.term-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.term-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentTerm = parseInt(btn.dataset.term);
+                calculateMortgage();
+            });
+        });
+
+        // Amortization view buttons
+        document.querySelectorAll('.amortization-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.amortization-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                calculateMortgage();
+            });
+        });
+
+        // Initial calculation
+        calculateMortgage();
+    </script>
+
+</body>
+
+</html>

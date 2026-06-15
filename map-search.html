@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NestFinder Real Estate | Map Search</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Premium CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts - Inter only -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Leaflet CSS & JS (OpenStreetMap - Free alternative to Google Maps) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Map specific styles */
+        .map-container {
+            height: calc(100vh - 70px);
+            width: 100%;
+            position: relative;
+            background: #f8f9fa;
+        }
+
+        #map {
+            height: 100%;
+            width: 100%;
+            z-index: 1;
+        }
+
+        /* Search overlay on map */
+        .map-search-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            z-index: 10;
+            max-width: 500px;
+            background: white;
+            border-radius: 60px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            padding: 8px 16px 8px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .map-search-overlay input {
+            flex: 1;
+            border: none;
+            padding: 12px 0;
+            font-size: 1rem;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .map-search-overlay button {
+            background: #ff5a5f;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .map-search-overlay button:hover {
+            background: #e14b50;
+            transform: translateY(-1px);
+        }
+
+        /* Property card popup custom styling */
+        .custom-popup .property-card-mini {
+            min-width: 260px;
+        }
+
+        .leaflet-popup-content {
+            margin: 0;
+            min-width: 280px;
+        }
+
+        .leaflet-popup-content-wrapper {
+            border-radius: 16px;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        /* Sidebar for property list */
+        .properties-sidebar {
+            position: absolute;
+            right: 0;
+            top: 80px;
+            bottom: 20px;
+            width: 380px;
+            background: white;
+            border-radius: 20px 0 0 20px;
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.08);
+            z-index: 5;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .properties-sidebar.collapsed {
+            transform: translateX(100%);
+        }
+
+        .sidebar-toggle {
+            position: absolute;
+            left: -48px;
+            top: 20px;
+            background: white;
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 24px 0 0 24px;
+            box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: #0066cc;
+            transition: all 0.2s;
+        }
+
+        .sidebar-toggle:hover {
+            background: #f8f9fa;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        .sidebar-property-item {
+            padding: 16px 20px;
+            border-bottom: 1px solid #e9ecef;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            gap: 12px;
+        }
+
+        .sidebar-property-item:hover {
+            background: #f8f9fa;
+            transform: translateX(-4px);
+        }
+
+        .sidebar-property-item.active {
+            background: #f0f7ff;
+            border-left: 3px solid #0066cc;
+        }
+
+        .sidebar-property-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .sidebar-property-info {
+            flex: 1;
+        }
+
+        .sidebar-property-price {
+            font-weight: 700;
+            color: #0066cc;
+            font-size: 1rem;
+        }
+
+        .sidebar-property-address {
+            font-size: 0.8125rem;
+            color: #6c757d;
+            margin: 4px 0;
+        }
+
+        .sidebar-property-details {
+            font-size: 0.75rem;
+            color: #4a5568;
+            display: flex;
+            gap: 12px;
+        }
+
+        /* Filter chips */
+        .filter-chips {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            z-index: 10;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-chip {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e9ecef;
+        }
+
+        .filter-chip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .filter-chip.active {
+            background: #0066cc;
+            color: white;
+            border-color: #0066cc;
+        }
+
+        /* Controls */
+        .map-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .map-control-btn {
+            background: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s;
+            border: 1px solid #e9ecef;
+        }
+
+        .map-control-btn:hover {
+            background: #f8f9fa;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .properties-sidebar {
+                width: 100%;
+                max-width: 100%;
+                border-radius: 20px 20px 0 0;
+                top: auto;
+                bottom: 0;
+                height: 50vh;
+                transform: translateY(0);
+            }
+
+            .properties-sidebar.collapsed {
+                transform: translateY(calc(100% - 60px));
+            }
+
+            .sidebar-toggle {
+                left: auto;
+                right: 20px;
+                top: -48px;
+                border-radius: 20px 20px 0 0;
+                width: 60px;
+                height: 48px;
+            }
+
+            .map-search-overlay {
+                left: 12px;
+                right: 12px;
+                max-width: none;
+            }
+
+            .filter-chips {
+                bottom: calc(50vh + 20px);
+            }
+        }
+
+        /* Custom marker styling */
+        .custom-marker {
+            background: #ff5a5f;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            border: 2px solid white;
+            transition: all 0.2s;
+        }
+
+        .custom-marker:hover {
+            transform: scale(1.1);
+            background: #0066cc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-inner">
+                <a href="index.html" class="logo">NestFinder</a>
+                <div class="nav-links">
+                    <a href="buy.html" class="nav-link">Buy</a>
+                    <a href="sell.html" class="nav-link">Sell</a>
+                    <a href="listings.html" class="nav-link">Listings</a>
+                    <a href="map-search.html" class="nav-link active">Map Search</a>
+                    <a href="agents.html" class="nav-link">Agents</a>
+                    <a href="neighborhood-guide.html" class="nav-link">Neighborhoods</a>
+                    <a href="blog.html" class="nav-link">Insights</a>
+                </div>
+                <div class="nav-actions">
+                    <a href="saved-listings.html" class="favorites-icon">
+                        <i class="bi bi-heart"></i>
+                        <span class="favorites-count">3</span>
+                    </a>
+                    <a href="contact.html" class="btn-contact">Contact</a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="buy.html">Buy</a>
+                <a href="sell.html">Sell</a>
+                <a href="listings.html">Listings</a>
+                <a href="map-search.html">Map Search</a>
+                <a href="agents.html">Agents</a>
+                <a href="neighborhood-guide.html">Neighborhoods</a>
+                <a href="blog.html">Insights</a>
+                <a href="saved-listings.html">Favorites</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== MAP CONTAINER ==================== -->
+    <div class="map-container">
+        <div id="map"></div>
+
+        <!-- Search Overlay -->
+        <div class="map-search-overlay">
+            <i class="bi bi-search text-gray-400"></i>
+            <input type="text" id="locationSearch" placeholder="Search by city, neighborhood, or ZIP"
+                value="Los Angeles, CA">
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="filter-chips">
+            <div class="filter-chip active" data-filter="all">All Properties</div>
+            <div class="filter-chip" data-filter="for-sale">For Sale</div>
+            <div class="filter-chip" data-filter="for-rent">For Rent</div>
+            <div class="filter-chip" data-filter="price-under-1m">Under $1M</div>
+            <div class="filter-chip" data-filter="price-over-1m">Over $1M</div>
+        </div>
+
+        <!-- Map Controls -->
+        <div class="map-controls">
+            <div class="map-control-btn" id="zoomInBtn">
+                <i class="bi bi-plus-lg"></i>
+            </div>
+            <div class="map-control-btn" id="zoomOutBtn">
+                <i class="bi bi-dash-lg"></i>
+            </div>
+            <div class="map-control-btn" id="locateBtn">
+                <i class="bi bi-geo-alt-fill"></i>
+            </div>
+        </div>
+
+        <!-- Properties Sidebar -->
+        <div class="properties-sidebar" id="propertiesSidebar">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="bi bi-chevron-right" id="toggleIcon"></i>
+            </button>
+            <div class="sidebar-header">
+                <h3 class="font-bold text-lg">Properties in Area</h3>
+                <p class="text-sm text-gray-500" id="propertyCount">24 properties found</p>
+            </div>
+            <div id="sidebarPropertiesList" class="sidebar-properties-list">
+                <!-- Properties will be dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER (minimal for map page) ==================== -->
+    <footer class="footer" style="display: none;">
+        <!-- Footer hidden on map page for full-screen experience -->
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 600, once: true });
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        });
+
+        // Sample property data with coordinates
+        const properties = [
+            { id: 1, price: 895000, address: "1428 Sunset Blvd", city: "Los Angeles, CA", lat: 34.0928, lng: -118.3287, beds: 4, baths: 3, sqft: 2450, type: "for-sale", image: "https://placehold.co/400x300/e9ecef/222?text=Modern+Villa", status: "Hot Home" },
+            { id: 2, price: 649000, address: "855 Grand Ave #PH", city: "Austin, TX", lat: 30.2672, lng: -97.7431, beds: 2, baths: 2, sqft: 1280, type: "for-sale", image: "https://placehold.co/400x300/e9ecef/222?text=Downtown+Condo", status: "New" },
+            { id: 3, price: 1250000, address: "27 Magnolia Lane", city: "Greenwich, CT", lat: 41.0262, lng: -73.6282, beds: 5, baths: 4, sqft: 3800, type: "for-sale", image: "https://placehold.co/400x300/e9ecef/222?text=Suburban+Estate" },
+            { id: 4, price: 2495000, address: "412 Ocean Drive", city: "Miami, FL", lat: 25.7617, lng: -80.1918, beds: 4, baths: 3.5, sqft: 2950, type: "for-sale", image: "https://placehold.co/400x300/e9ecef/222?text=Beachfront+Retreat", status: "Hot Home" },
+            { id: 5, price: 525000, address: "1890 Elm Street", city: "Denver, CO", lat: 39.7392, lng: -104.9903, beds: 3, baths: 2, sqft: 1650, type: "for-sale", image: "https://placehold.co/400x300/e9ecef/222?text=Mountain+View" },
+            { id: 6, price: 789000, address: "4500 Lake Shore Dr", city: "Chicago, IL", lat: 41.8781, lng: -87.6298, beds: 3, baths: 2.5, sqft: 2100, type: "for-sale", image: "https://placehold.co/400x300/e9ecef/222?text=Lakefront+Condos" },
+            { id: 7, price: 1850000, address: "123 Beverly Hills Dr", city: "Beverly Hills, CA", lat: 34.0736, lng: -118.4004, beds: 5, baths: 5, sqft: 4500, type: "for-sale", image: "https://placehold.co/400x300/e9ecef/222?text=Luxury+Estate", status: "Luxury" },
+            { id: 8, price: 3200, address: "789 Urban Loft", city: "New York, NY", lat: 40.7128, lng: -74.0060, beds: 1, baths: 1, sqft: 850, type: "for-rent", image: "https://placehold.co/400x300/e9ecef/222?text=Urban+Loft" },
+            { id: 9, price: 975000, address: "567 Pacific Heights", city: "San Francisco, CA", lat: 37.7749, lng: -122.4194, beds: 3, baths: 2, sqft: 1850, type: "for-sale", image: "https://placehold.co/400x300/e9ecef/222?text=Pacific+Heights" },
+            { id: 10, price: 445000, address: "321 Maple Avenue", city: "Seattle, WA", lat: 47.6062, lng: -122.3321, beds: 2, baths: 1.5, sqft: 1120, type: "for-sale", image: "https://placehold.co/400x300/e9ecef/222?text=Maple+Avenue" }
+        ];
+
+        let map;
+        let markers = [];
+        let currentFilter = "all";
+        let activePopup = null;
+
+        // Initialize map
+        function initMap() {
+            map = L.map('map').setView([34.0522, -118.2437], 10);
+
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; CartoDB',
+                subdomains: 'abcd',
+                maxZoom: 19,
+                minZoom: 3
+            }).addTo(map);
+
+            addMarkers(properties);
+            updateSidebar(properties);
+        }
+
+        // Custom marker icon
+        function createCustomMarker(price) {
+            const markerDiv = document.createElement('div');
+            markerDiv.className = 'custom-marker';
+            const priceDisplay = price >= 1000000 ? `$${(price / 1000000).toFixed(1)}M` : `$${(price / 1000).toFixed(0)}k`;
+            markerDiv.innerHTML = priceDisplay;
+            return L.divIcon({
+                html: markerDiv,
+                className: '',
+                iconSize: [30, 30],
+                popupAnchor: [0, -15]
+            });
+        }
+
+        // Add markers to map
+        function addMarkers(propertiesToShow) {
+            // Clear existing markers
+            markers.forEach(marker => map.removeLayer(marker));
+            markers = [];
+
+            propertiesToShow.forEach(prop => {
+                const marker = L.marker([prop.lat, prop.lng], {
+                    icon: createCustomMarker(prop.price)
+                }).addTo(map);
+
+                // Create popup content
+                const popupContent = `
+        <div class="custom-popup" style="width: 280px;">
+          <img src="${prop.image}" style="width: 100%; height: 160px; object-fit: cover;">
+          <div style="padding: 12px;">
+            <div style="font-size: 1.25rem; font-weight: 700; color: #0066cc;">$${prop.price.toLocaleString()}</div>
+            <div style="font-weight: 500; margin: 4px 0;">${prop.address}</div>
+            <div style="font-size: 0.75rem; color: #6c757d; margin-bottom: 8px;">${prop.city}</div>
+            <div style="display: flex; gap: 12px; font-size: 0.75rem; color: #4a5568; margin-bottom: 12px;">
+              <span>🛏️ ${prop.beds}</span>
+              <span>🛁 ${prop.baths}</span>
+              <span>📐 ${prop.sqft.toLocaleString()} sqft</span>
+            </div>
+            <button onclick="window.location.href='property-detail.html?id=${prop.id}'" style="background: #0066cc; color: white; border: none; padding: 8px 16px; border-radius: 40px; width: 100%; cursor: pointer; font-weight: 500;">
+              View Details
+            </button>
+          </div>
+        </div>
+      `;
+
+                marker.bindPopup(popupContent);
+
+                marker.on('click', () => {
+                    highlightSidebarItem(prop.id);
+                    map.setView([prop.lat, prop.lng], 15);
+                });
+
+                markers.push(marker);
+            });
+        }
+
+        // Update sidebar with properties
+        function updateSidebar(propertiesToShow) {
+            const sidebarList = document.getElementById('sidebarPropertiesList');
+            const propertyCount = document.getElementById('propertyCount');
+            propertyCount.innerText = `${propertiesToShow.length} properties found`;
+
+            sidebarList.innerHTML = propertiesToShow.map(prop => `
+      <div class="sidebar-property-item" data-id="${prop.id}" onclick="focusOnProperty(${prop.id}, ${prop.lat}, ${prop.lng})">
+        <img src="${prop.image}" class="sidebar-property-img">
+        <div class="sidebar-property-info">
+          <div class="sidebar-property-price">$${prop.price.toLocaleString()}</div>
+          <div class="sidebar-property-address">${prop.address}</div>
+          <div class="sidebar-property-details">
+            <span>${prop.beds} beds</span>
+            <span>${prop.baths} baths</span>
+            <span>${prop.sqft.toLocaleString()} sqft</span>
+          </div>
+          ${prop.status ? `<div style="margin-top: 6px;"><span class="property-badge property-badge-hot" style="font-size: 0.625rem; padding: 2px 8px;">${prop.status}</span></div>` : ''}
+        </div>
+      </div>
+    `).join('');
+        }
+
+        // Highlight sidebar item
+        function highlightSidebarItem(id) {
+            document.querySelectorAll('.sidebar-property-item').forEach(item => {
+                item.classList.remove('active');
+                if (parseInt(item.dataset.id) === id) {
+                    item.classList.add('active');
+                    item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        }
+
+        // Focus on property from sidebar
+        window.focusOnProperty = function (id, lat, lng) {
+            map.setView([lat, lng], 16);
+            highlightSidebarItem(id);
+            // Find and open popup
+            const marker = markers.find((m, idx) => {
+                const markerLatLng = m.getLatLng();
+                return markerLatLng.lat === lat && markerLatLng.lng === lng;
+            });
+            if (marker) {
+                marker.openPopup();
+            }
+        };
+
+        // Filter properties
+        function filterProperties() {
+            let filtered = [...properties];
+
+            switch (currentFilter) {
+                case 'for-sale':
+                    filtered = filtered.filter(p => p.type === 'for-sale');
+                    break;
+                case 'for-rent':
+                    filtered = filtered.filter(p => p.type === 'for-rent');
+                    break;
+                case 'price-under-1m':
+                    filtered = filtered.filter(p => p.price < 1000000);
+                    break;
+                case 'price-over-1m':
+                    filtered = filtered.filter(p => p.price >= 1000000);
+                    break;
+                default:
+                    break;
+            }
+
+            addMarkers(filtered);
+            updateSidebar(filtered);
+        }
+
+        // Geocode search (simplified - would use actual geocoding API in production)
+        function searchLocation(query) {
+            // Simple coordinate mapping for demo
+            const locations = {
+                'los angeles': [34.0522, -118.2437],
+                'austin': [30.2672, -97.7431],
+                'miami': [25.7617, -80.1918],
+                'new york': [40.7128, -74.0060],
+                'san francisco': [37.7749, -122.4194],
+                'chicago': [41.8781, -87.6298],
+                'denver': [39.7392, -104.9903],
+                'seattle': [47.6062, -122.3321]
+            };
+
+            const lowerQuery = query.toLowerCase();
+            for (const [city, coords] of Object.entries(locations)) {
+                if (lowerQuery.includes(city)) {
+                    map.flyTo(coords, 12, { duration: 1.5 });
+                    return;
+                }
+            }
+
+            // Default fallback
+            map.flyTo([34.0522, -118.2437], 10);
+        }
+
+        // Event listeners
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            const query = document.getElementById('locationSearch').value;
+            searchLocation(query);
+        });
+
+        document.getElementById('locationSearch').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                document.getElementById('searchBtn').click();
+            }
+        });
+
+        // Filter chips
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                currentFilter = chip.dataset.filter;
+                filterProperties();
+            });
+        });
+
+        // Zoom controls
+        document.getElementById('zoomInBtn').addEventListener('click', () => {
+            map.zoomIn();
+        });
+
+        document.getElementById('zoomOutBtn').addEventListener('click', () => {
+            map.zoomOut();
+        });
+
+        document.getElementById('locateBtn').addEventListener('click', () => {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition((position) => {
+                    map.flyTo([position.coords.latitude, position.coords.longitude], 13);
+                }, () => {
+                    alert('Unable to get your location');
+                });
+            } else {
+                alert('Geolocation not supported');
+            }
+        });
+
+        // Sidebar toggle for mobile/responsive
+        const sidebar = document.getElementById('propertiesSidebar');
+        const toggleIcon = document.getElementById('toggleIcon');
+        let isSidebarCollapsed = false;
+
+        document.getElementById('sidebarToggle').addEventListener('click', () => {
+            isSidebarCollapsed = !isSidebarCollapsed;
+            if (isSidebarCollapsed) {
+                sidebar.classList.add('collapsed');
+                toggleIcon.classList.remove('bi-chevron-right');
+                toggleIcon.classList.add('bi-chevron-left');
+            } else {
+                sidebar.classList.remove('collapsed');
+                toggleIcon.classList.remove('bi-chevron-left');
+                toggleIcon.classList.add('bi-chevron-right');
+            }
+        });
+
+        // Initialize map when page loads
+        window.addEventListener('load', () => {
+            initMap();
+        });
+    </script>
+
+</body>
+
+</html>

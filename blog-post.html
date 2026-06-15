@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NestFinder Real Estate | 2025 Housing Market Outlook</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Premium CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts - Inter only -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Blog post specific styles */
+        .article-content {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #4a5568;
+        }
+
+        .article-content h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem;
+            color: #222222;
+        }
+
+        .article-content h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.75rem;
+            color: #222222;
+        }
+
+        .article-content p {
+            margin-bottom: 1.25rem;
+        }
+
+        .article-content ul,
+        .article-content ol {
+            margin: 1rem 0 1.5rem 1.5rem;
+        }
+
+        .article-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .article-content blockquote {
+            border-left: 4px solid #0066cc;
+            padding-left: 1.5rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: #6c757d;
+        }
+
+        .share-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .comment-input,
+        .comment-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .comment-input:focus,
+        .comment-textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .comment-card {
+            display: flex;
+            gap: 16px;
+            padding: 20px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .comment-card:last-child {
+            border-bottom: none;
+        }
+
+        .table-of-contents {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 24px 0;
+        }
+
+        .table-of-contents a {
+            display: block;
+            padding: 8px 0;
+            color: #0066cc;
+            text-decoration: none;
+            font-size: 0.875rem;
+        }
+
+        .table-of-contents a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .article-content {
+                font-size: 1rem;
+            }
+
+            .article-content h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-inner">
+                <a href="index.html" class="logo">NestFinder</a>
+                <div class="nav-links">
+                    <a href="buy.html" class="nav-link">Buy</a>
+                    <a href="sell.html" class="nav-link">Sell</a>
+                    <a href="listings.html" class="nav-link">Listings</a>
+                    <a href="map-search.html" class="nav-link">Map Search</a>
+                    <a href="agents.html" class="nav-link">Agents</a>
+                    <a href="neighborhood-guide.html" class="nav-link">Neighborhoods</a>
+                    <a href="blog.html" class="nav-link active">Insights</a>
+                </div>
+                <div class="nav-actions">
+                    <a href="saved-listings.html" class="favorites-icon">
+                        <i class="bi bi-heart"></i>
+                        <span class="favorites-count">3</span>
+                    </a>
+                    <a href="contact.html" class="btn-contact">Contact</a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="buy.html">Buy</a>
+                <a href="sell.html">Sell</a>
+                <a href="listings.html">Listings</a>
+                <a href="map-search.html">Map Search</a>
+                <a href="agents.html">Agents</a>
+                <a href="neighborhood-guide.html">Neighborhoods</a>
+                <a href="blog.html">Insights</a>
+                <a href="saved-listings.html">Favorites</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== BREADCRUMB ==================== -->
+    <div class="container py-4">
+        <div class="text-sm text-gray-500">
+            <a href="index.html" class="hover:text-[#0066cc]">Home</a> /
+            <a href="blog.html" class="hover:text-[#0066cc]">Insights</a> /
+            <span class="text-[#222222]">2025 Housing Market Outlook</span>
+        </div>
+    </div>
+
+    <!-- ==================== ARTICLE HEADER ==================== -->
+    <section class="py-8">
+        <div class="container max-w-4xl mx-auto">
+            <div class="text-center" data-aos="fade-up">
+                <span class="category-tag bg-[#0066cc] text-white px-4 py-1 rounded-full text-sm">Market Trends</span>
+                <h1 class="text-3xl md:text-5xl font-bold mt-6 mb-4">2025 Housing Market Outlook: What Buyers and
+                    Sellers Need to Know</h1>
+                <div class="flex items-center justify-center gap-4 text-sm text-gray-500 mb-8">
+                    <div class="flex items-center gap-2">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-10 h-10 rounded-full">
+                        <span class="font-medium text-gray-700">Sarah Chen</span>
+                    </div>
+                    <span>•</span>
+                    <span>Jan 15, 2025</span>
+                    <span>•</span>
+                    <span>8 min read</span>
+                </div>
+            </div>
+
+            <!-- Featured Image -->
+            <img src="https://placehold.co/1200x600/e9ecef/222?text=2025+Market+Outlook" alt="Market Outlook"
+                class="rounded-2xl w-full mb-8" data-aos="fade-up">
+
+            <!-- Social Share Buttons -->
+            <div class="flex justify-center gap-3 mb-8" data-aos="fade-up">
+                <div class="share-btn bg-[#1877f2] text-white" onclick="shareArticle('facebook')"><i
+                        class="bi bi-facebook"></i></div>
+                <div class="share-btn bg-[#1da1f2] text-white" onclick="shareArticle('twitter')"><i
+                        class="bi bi-twitter-x"></i></div>
+                <div class="share-btn bg-[#0077b5] text-white" onclick="shareArticle('linkedin')"><i
+                        class="bi bi-linkedin"></i></div>
+                <div class="share-btn bg-[#25d366] text-white" onclick="shareArticle('whatsapp')"><i
+                        class="bi bi-whatsapp"></i></div>
+                <div class="share-btn bg-gray-600 text-white" onclick="copyLink()"><i class="bi bi-link"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ARTICLE CONTENT ==================== -->
+    <section class="py-8">
+        <div class="container max-w-4xl mx-auto">
+            <div class="table-of-contents" data-aos="fade-up">
+                <h3 class="font-bold text-lg mb-3">Table of Contents</h3>
+                <div class="grid md:grid-cols-2 gap-2">
+                    <a href="#section1">1. Interest Rate Forecast</a>
+                    <a href="#section2">2. Home Price Trends</a>
+                    <a href="#section3">3. Inventory Outlook</a>
+                    <a href="#section4">4. Buyer & Seller Strategies</a>
+                    <a href="#section5">5. Regional Market Variations</a>
+                    <a href="#section6">6. Expert Predictions</a>
+                </div>
+            </div>
+
+            <div class="article-content" data-aos="fade-up">
+                <p>As we turn the calendar to 2025, the housing market stands at a fascinating crossroads. After years
+                    of volatility, experts predict a year of stabilization and opportunity for both buyers and sellers.
+                    In this comprehensive outlook, we'll explore the key trends shaping the market and what they mean
+                    for your real estate journey.</p>
+
+                <h2 id="section1">Interest Rate Forecast: A Gradual Decline</h2>
+                <p>After reaching two-decade highs in late 2024, mortgage rates are expected to begin a gradual decline
+                    throughout 2025. Major financial institutions predict the average 30-year fixed mortgage rate will
+                    settle between 5.5% and 6.5% by year-end, creating renewed affordability for prospective buyers.</p>
+                <p>This anticipated decrease, while modest, could unlock significant purchasing power. For every 1% drop
+                    in interest rates, buyers can afford approximately 10% more home for the same monthly payment. For
+                    sellers, lower rates mean a larger pool of qualified buyers entering the market.</p>
+
+                <h2 id="section2">Home Price Trends: Modest Growth Ahead</h2>
+                <p>Nationwide, home prices are projected to increase by 3-5% in 2025, marking a return to more
+                    traditional appreciation rates after the double-digit gains of previous years. This moderation is
+                    welcome news for both buyers concerned about affordability and sellers seeking stable appreciation.
+                </p>
+                <blockquote>
+                    "The days of 20% year-over-year price increases are behind us, and that's healthy for the market.
+                    We're moving toward sustainable growth that benefits everyone," says Sarah Chen, CEO of NestFinder.
+                </blockquote>
+                <p>Regional variations will be significant, with Sun Belt markets like Austin, Nashville, and Miami
+                    continuing to see stronger growth, while coastal markets like San Francisco and New York stabilize
+                    after recent corrections.</p>
+
+                <h2 id="section3">Inventory Outlook: More Options Coming</h2>
+                <p>One of the most significant shifts in 2025 will be increasing inventory. As homeowners who locked in
+                    low rates begin to accept the "new normal" of 5-6% mortgages, more listings will enter the market.
+                    Additionally, new construction is expected to contribute meaningfully to supply for the first time
+                    in years.</p>
+                <p>For buyers, this means more choices and less pressure to make rushed decisions. For sellers, it means
+                    pricing strategically and presenting homes well to stand out in a more competitive landscape.</p>
+
+                <h2 id="section4">Strategies for Buyers and Sellers</h2>
+                <h3>For Buyers:</h3>
+                <ul>
+                    <li><strong>Get pre-approved early</strong> - Know your budget before house hunting</li>
+                    <li><strong>Consider rate buydowns</strong> - Negotiate seller concessions for temporary rate
+                        reductions</li>
+                    <li><strong>Look beyond the rate</strong> - Focus on long-term affordability and home value</li>
+                    <li><strong>Don't wait for "perfect" rates</strong> - Buy when you find the right home and refinance
+                        later</li>
+                </ul>
+
+                <h3>For Sellers:</h3>
+                <ul>
+                    <li><strong>Price realistically</strong> - Overpricing leads to longer days on market</li>
+                    <li><strong>Invest in presentation</strong> - Staging and professional photography matter more than
+                        ever</li>
+                    <li><strong>Be flexible</strong> - Consider offering concessions like rate buydowns to attract
+                        buyers</li>
+                    <li><strong>Time it right</strong> - Spring and early summer remain peak selling seasons</li>
+                </ul>
+
+                <h2 id="section5">Regional Market Variations</h2>
+                <p>While national trends provide a useful framework, local markets will tell their own stories in 2025.
+                    The Sun Belt continues to attract new residents, with Texas, Florida, and the Carolinas expected to
+                    outperform the national average. Meanwhile, Midwest markets like Columbus, Indianapolis, and Omaha
+                    offer exceptional affordability and steady appreciation.</p>
+                <p>Coastal markets are stabilizing after pandemic-era fluctuations, with San Francisco, Los Angeles, and
+                    New York seeing renewed interest as return-to-office policies take hold.</p>
+
+                <h2 id="section6">Expert Predictions for 2025</h2>
+                <p>We asked our team of real estate experts for their top predictions for the year ahead:</p>
+                <ul>
+                    <li><strong>Emily Chen, Senior Advisor:</strong> "Millennials will finally enter their peak
+                        home-buying years, driving demand for starter homes and suburban properties."</li>
+                    <li><strong>Marcus Lee, Investment Specialist:</strong> "Investors will pivot to buy-and-hold
+                        strategies as short-term rental markets stabilize."</li>
+                    <li><strong>Sarah Johnson, Luxury Director:</strong> "The luxury market will see continued strength,
+                        with high-end buyers prioritizing amenities and location."</li>
+                </ul>
+
+                <p>The housing market in 2025 promises to be more balanced, more predictable, and ultimately more
+                    accessible than we've seen in recent years. Whether you're buying your first home, upgrading for a
+                    growing family, or selling to downsize, understanding these trends will help you make confident
+                    decisions.</p>
+
+                <p><strong>Ready to make your move?</strong> Contact a NestFinder agent today to start your real estate
+                    journey.</p>
+            </div>
+
+            <!-- Author Bio -->
+            <div class="bg-[#f8f9fa] rounded-2xl p-6 mt-12 flex gap-4 flex-wrap md:flex-nowrap" data-aos="fade-up">
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-20 h-20 rounded-full object-cover">
+                <div>
+                    <h3 class="font-bold text-lg">Sarah Chen</h3>
+                    <p class="text-sm text-[#0066cc] mb-2">CEO & Co-Founder, NestFinder Real Estate</p>
+                    <p class="text-sm text-gray-600">With over 20 years in real estate, Sarah has helped thousands of
+                        families find their dream homes. She's a recognized industry expert and frequent contributor to
+                        major real estate publications.</p>
+                    <div class="flex gap-2 mt-3">
+                        <a href="#" class="text-gray-500 hover:text-[#0066cc]"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-[#0066cc]"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== COMMENTS SECTION ==================== -->
+    <section class="py-12 bg-[#f8f9fa]">
+        <div class="container max-w-4xl mx-auto">
+            <h2 class="text-2xl font-bold mb-6" data-aos="fade-up">Comments (3)</h2>
+
+            <!-- Comment Form -->
+            <div class="bg-white rounded-2xl p-6 mb-8" data-aos="fade-up">
+                <h3 class="font-bold mb-4">Leave a Comment</h3>
+                <div class="grid md:grid-cols-2 gap-4 mb-4">
+                    <input type="text" placeholder="Your Name" class="comment-input" id="commentName">
+                    <input type="email" placeholder="Email Address" class="comment-input" id="commentEmail">
+                </div>
+                <textarea rows="4" placeholder="Share your thoughts..." class="comment-textarea mb-4"
+                    id="commentText"></textarea>
+                <button class="btn-primary px-6 py-2 rounded-xl" id="submitComment">Post Comment</button>
+            </div>
+
+            <!-- Comments List -->
+            <div id="commentsList" data-aos="fade-up">
+                <div class="comment-card">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-10 h-10 rounded-full">
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="font-semibold">Michael Thompson</span>
+                                <span class="text-xs text-gray-400 ml-2">2 days ago</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mt-1">Great article! Really helpful insights for first-time
+                            buyers like myself. The section on interest rates was particularly useful.</p>
+                        <button class="text-xs text-[#0066cc] mt-2 hover:underline">Reply</button>
+                    </div>
+                </div>
+                <div class="comment-card">
+                    <img src="https://randomuser.me/api/portraits/women/45.jpg" class="w-10 h-10 rounded-full">
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="font-semibold">Jennifer Lee</span>
+                                <span class="text-xs text-gray-400 ml-2">5 days ago</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mt-1">As someone looking to sell this spring, this gave me great
+                            perspective on timing and pricing strategy. Thank you!</p>
+                        <button class="text-xs text-[#0066cc] mt-2 hover:underline">Reply</button>
+                    </div>
+                </div>
+                <div class="comment-card">
+                    <img src="https://randomuser.me/api/portraits/men/75.jpg" class="w-10 h-10 rounded-full">
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="font-semibold">David Rivera</span>
+                                <span class="text-xs text-gray-400 ml-2">1 week ago</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mt-1">Excellent breakdown of the regional variations. I'm
+                            considering a move to Austin and this confirmed what I've been hearing about the market
+                            there.</p>
+                        <button class="text-xs text-[#0066cc] mt-2 hover:underline">Reply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RELATED POSTS ==================== -->
+    <section class="py-12">
+        <div class="container">
+            <h2 class="text-2xl font-bold mb-6 text-center" data-aos="fade-up">You Might Also Like</h2>
+            <div class="grid md:grid-cols-3 gap-6" id="relatedPosts">
+                <!-- Related posts will be dynamically injected -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer mt-12">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">NestFinder</div>
+                    <p class="footer-description">Find your perfect home with confidence. Premium real estate services
+                        since 2012.</p>
+                    <div class="equal-housing"><img src="https://placehold.co/120x40/e9ecef/333?text=Equal+Housing+Logo"
+                            alt="Equal Housing Opportunity"></div>
+                    <p class="license">CA DRE #02123456 | FL #CQ1067890</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="listings.html">All Listings</a></li>
+                        <li><a href="map-search.html">Map Search</a></li>
+                        <li><a href="agents.html">Find an Agent</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="mortgage-calculator.html">Mortgage Calculator</a></li>
+                        <li><a href="sell.html">Home Valuation</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-geo-alt"></i> 888 Market St, San Francisco, CA</li>
+                        <li><i class="bi bi-telephone"></i> (800) 555-1234</li>
+                        <li><i class="bi bi-envelope"></i> hello@nestfinder.com</li>
+                    </ul>
+                    <div class="social-links"><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i
+                                class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-linkedin"></i></a></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 NestFinder Real Estate. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 600, once: true });
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        });
+
+        // Related posts data
+        const relatedPosts = [
+            {
+                id: 5,
+                title: "2025 Real Estate Market Predictions",
+                excerpt: "Expert analysis on where home prices, inventory, and interest rates are headed this year.",
+                image: "https://placehold.co/600x400/e9ecef/222?text=Market+Predictions",
+                date: "Dec 15, 2024",
+                readTime: "10 min read"
+            },
+            {
+                id: 1,
+                title: "10 Tips for First-Time Home Buyers in 2025",
+                excerpt: "Navigate the home buying process with confidence using these expert tips.",
+                image: "https://placehold.co/600x400/e9ecef/222?text=First+Time+Buyer",
+                date: "Jan 10, 2025",
+                readTime: "6 min read"
+            },
+            {
+                id: 3,
+                title: "Understanding Mortgage Rates: Fixed vs. Adjustable",
+                excerpt: "Compare fixed-rate and adjustable-rate mortgages to find the best fit.",
+                image: "https://placehold.co/600x400/e9ecef/222?text=Mortgage+Rates",
+                date: "Dec 28, 2024",
+                readTime: "7 min read"
+            }
+        ];
+
+        // Render related posts
+        function renderRelatedPosts() {
+            const container = document.getElementById('relatedPosts');
+            container.innerHTML = relatedPosts.map(post => `
+      <div class="blog-card cursor-pointer" onclick="window.location.href='blog-post.html?id=${post.id}'" data-aos="fade-up">
+        <img src="${post.image}" alt="${post.title}" class="blog-image" style="height: 200px;">
+        <div class="p-4">
+          <h3 class="font-bold text-lg mb-2 line-clamp-2">${post.title}</h3>
+          <p class="text-gray-500 text-sm mb-2 line-clamp-2">${post.excerpt}</p>
+          <div class="flex gap-3 text-xs text-gray-400">
+            <span>${post.date}</span>
+            <span>•</span>
+            <span>${post.readTime}</span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+        }
+
+        // Share functions
+        window.shareArticle = function (platform) {
+            const url = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent("2025 Housing Market Outlook");
+
+            let shareUrl = '';
+            switch (platform) {
+                case 'facebook':
+                    shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+                    break;
+                case 'twitter':
+                    shareUrl = `https://twitter.com/intent/tweet?text=${title}&url=${url}`;
+                    break;
+                case 'linkedin':
+                    shareUrl = `https://www.linkedin.com/shareArticle?mini=true&url=${url}&title=${title}`;
+                    break;
+                case 'whatsapp':
+                    shareUrl = `https://wa.me/?text=${title} ${url}`;
+                    break;
+            }
+            if (shareUrl) window.open(shareUrl, '_blank', 'width=600,height=400');
+        };
+
+        window.copyLink = function () {
+            navigator.clipboard.writeText(window.location.href);
+            alert('Link copied to clipboard!');
+        };
+
+        // Comment submission
+        document.getElementById('submitComment')?.addEventListener('click', () => {
+            const name = document.getElementById('commentName')?.value;
+            const email = document.getElementById('commentEmail')?.value;
+            const text = document.getElementById('commentText')?.value;
+
+            if (name && text) {
+                const commentsList = document.getElementById('commentsList');
+                const newComment = document.createElement('div');
+                newComment.className = 'comment-card';
+                newComment.innerHTML = `
+        <img src="https://randomuser.me/api/portraits/lego/1.jpg" class="w-10 h-10 rounded-full">
+        <div class="flex-1">
+          <div class="flex justify-between items-start">
+            <div>
+              <span class="font-semibold">${name}</span>
+              <span class="text-xs text-gray-400 ml-2">Just now</span>
+            </div>
+          </div>
+          <p class="text-gray-600 text-sm mt-1">${text}</p>
+          <button class="text-xs text-[#0066cc] mt-2 hover:underline">Reply</button>
+        </div>
+      `;
+                commentsList.insertBefore(newComment, commentsList.firstChild);
+
+                // Clear form
+                document.getElementById('commentName').value = '';
+                document.getElementById('commentEmail').value = '';
+                document.getElementById('commentText').value = '';
+
+                alert('Comment posted successfully!');
+            } else {
+                alert('Please enter your name and comment');
+            }
+        });
+
+        // Initial render
+        renderRelatedPosts();
+    </script>
+
+</body>
+
+</html>

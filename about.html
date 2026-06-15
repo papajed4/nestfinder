@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NestFinder Real Estate | About Us</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Premium CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts - Inter only -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* About page specific styles */
+        .stat-card-large {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .stat-card-large:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 32px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .value-card {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 28px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            background: white;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .leadership-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .leadership-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 32px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .leadership-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .award-badge {
+            background: linear-gradient(135deg, #ffd700, #ffb347);
+            color: #222;
+            padding: 12px 20px;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        .timeline-year {
+            min-width: 100px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0066cc;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding-bottom: 24px;
+            border-left: 2px solid #e9ecef;
+            padding-left: 24px;
+        }
+
+        .timeline-item:last-child .timeline-content {
+            border-left: 2px solid transparent;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-item {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .timeline-content {
+                border-left: none;
+                padding-left: 0;
+                border-top: 2px solid #e9ecef;
+                padding-top: 16px;
+            }
+
+            .leadership-image {
+                height: 240px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-inner">
+                <a href="index.html" class="logo">NestFinder</a>
+                <div class="nav-links">
+                    <a href="buy.html" class="nav-link">Buy</a>
+                    <a href="sell.html" class="nav-link">Sell</a>
+                    <a href="listings.html" class="nav-link">Listings</a>
+                    <a href="map-search.html" class="nav-link">Map Search</a>
+                    <a href="agents.html" class="nav-link">Agents</a>
+                    <a href="neighborhood-guide.html" class="nav-link">Neighborhoods</a>
+                    <a href="blog.html" class="nav-link">Insights</a>
+                </div>
+                <div class="nav-actions">
+                    <a href="saved-listings.html" class="favorites-icon">
+                        <i class="bi bi-heart"></i>
+                        <span class="favorites-count">3</span>
+                    </a>
+                    <a href="contact.html" class="btn-contact">Contact</a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="buy.html">Buy</a>
+                <a href="sell.html">Sell</a>
+                <a href="listings.html">Listings</a>
+                <a href="map-search.html">Map Search</a>
+                <a href="agents.html">Agents</a>
+                <a href="neighborhood-guide.html">Neighborhoods</a>
+                <a href="blog.html">Insights</a>
+                <a href="saved-listings.html">Favorites</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="bg-gradient-to-r from-[#0066cc] to-[#00a699] py-20 text-white">
+        <div class="container text-center" data-aos="fade-up">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">Our Story</h1>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto">
+                Helping families find their perfect home since 2012
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== COMPANY STORY ==================== -->
+    <section class="py-16">
+        <div class="container">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <span class="section-tag">Our Journey</span>
+                    <h2 class="text-3xl font-bold mt-2 mb-4">From a Dream to a Movement</h2>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        Founded in 2012 by real estate visionary Sarah Chen, NestFinder began with a simple idea: make
+                        finding a home feel less like a transaction and more like a journey. What started as a small
+                        boutique agency in San Francisco has grown into a trusted name across the nation.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        Today, NestFinder represents thousands of happy homeowners and buyers, with offices in major
+                        cities and a network of over 500 expert agents. We've helped over 10,000 families find their
+                        dream homes, with billions in successful transactions.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        Our commitment to innovation, transparency, and client-first service has earned us recognition
+                        as one of the fastest-growing real estate companies in the country. But more importantly, it's
+                        earned us the trust of the communities we serve.
+                    </p>
+                </div>
+                <div class="relative" data-aos="fade-left">
+                    <img src="https://placehold.co/600x500/e9ecef/222?text=NestFinder+Team+Photo" alt="NestFinder Team"
+                        class="rounded-2xl shadow-xl w-full">
+                    <div class="absolute -bottom-6 -right-6 bg-white rounded-xl p-4 shadow-lg">
+                        <div class="flex items-center gap-3">
+                            <i class="bi bi-people-fill text-3xl text-[#0066cc]"></i>
+                            <div>
+                                <div class="text-2xl font-bold">500+</div>
+                                <div class="text-sm text-gray-500">Expert Agents</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STATISTICS ==================== -->
+    <section class="py-16 bg-[#f8f9fa]">
+        <div class="container">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="section-tag">By The Numbers</span>
+                <h2 class="text-3xl font-bold mt-2">NestFinder in Numbers</h2>
+                <p class="text-gray-500 mt-2">The impact we've made together</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="stat-card-large" data-aos="fade-up">
+                    <div class="text-4xl font-bold text-[#0066cc] mb-2">10,000+</div>
+                    <div class="text-gray-600">Happy Families</div>
+                    <div class="text-sm text-gray-400 mt-2">Successfully placed</div>
+                </div>
+                <div class="stat-card-large" data-aos="fade-up" data-aos-delay="50">
+                    <div class="text-4xl font-bold text-[#0066cc] mb-2">$3.2B</div>
+                    <div class="text-gray-600">Total Sales Volume</div>
+                    <div class="text-sm text-gray-400 mt-2">Since 2012</div>
+                </div>
+                <div class="stat-card-large" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl font-bold text-[#0066cc] mb-2">500+</div>
+                    <div class="text-gray-600">Expert Agents</div>
+                    <div class="text-sm text-gray-400 mt-2">Nationwide</div>
+                </div>
+                <div class="stat-card-large" data-aos="fade-up" data-aos-delay="150">
+                    <div class="text-4xl font-bold text-[#0066cc] mb-2">4.9★</div>
+                    <div class="text-gray-600">Client Rating</div>
+                    <div class="text-sm text-gray-400 mt-2">5,000+ reviews</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== OUR VALUES ==================== -->
+    <section class="py-16">
+        <div class="container">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="section-tag">What We Believe</span>
+                <h2 class="text-3xl font-bold mt-2">Our Core Values</h2>
+                <p class="text-gray-500 mt-2">Guiding principles that define who we are</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="value-card" data-aos="fade-up">
+                    <i class="bi bi-heart-fill text-4xl text-[#ff5a5f] mb-4 block"></i>
+                    <h3 class="text-xl font-bold mb-2">Client First</h3>
+                    <p class="text-gray-500 text-sm">Your goals are our priority. We put your needs above everything
+                        else.</p>
+                </div>
+                <div class="value-card" data-aos="fade-up" data-aos-delay="50">
+                    <i class="bi bi-shield-check text-4xl text-[#0066cc] mb-4 block"></i>
+                    <h3 class="text-xl font-bold mb-2">Integrity</h3>
+                    <p class="text-gray-500 text-sm">Honest advice, transparent communication, and ethical practices.
+                    </p>
+                </div>
+                <div class="value-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="bi bi-lightbulb text-4xl text-[#00a699] mb-4 block"></i>
+                    <h3 class="text-xl font-bold mb-2">Innovation</h3>
+                    <p class="text-gray-500 text-sm">Embracing technology to make real estate simpler and smarter.</p>
+                </div>
+                <div class="value-card" data-aos="fade-up" data-aos-delay="150">
+                    <i class="bi bi-people text-4xl text-[#ff5a5f] mb-4 block"></i>
+                    <h3 class="text-xl font-bold mb-2">Community</h3>
+                    <p class="text-gray-500 text-sm">Building stronger neighborhoods through local engagement.</p>
+                </div>
+                <div class="value-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="bi bi-trophy text-4xl text-[#0066cc] mb-4 block"></i>
+                    <h3 class="text-xl font-bold mb-2">Excellence</h3>
+                    <p class="text-gray-500 text-sm">Striving for the highest standards in everything we do.</p>
+                </div>
+                <div class="value-card" data-aos="fade-up" data-aos-delay="250">
+                    <i class="bi bi-tree text-4xl text-[#00a699] mb-4 block"></i>
+                    <h3 class="text-xl font-bold mb-2">Sustainability</h3>
+                    <p class="text-gray-500 text-sm">Promoting eco-friendly homes and sustainable practices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LEADERSHIP TEAM ==================== -->
+    <section class="py-16 bg-[#f8f9fa]">
+        <div class="container">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="section-tag">Leadership</span>
+                <h2 class="text-3xl font-bold mt-2">Meet Our Founders</h2>
+                <p class="text-gray-500 mt-2">The visionaries behind NestFinder</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="leadership-card" data-aos="fade-up">
+                    <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sarah Chen"
+                        class="leadership-image">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold">Sarah Chen</h3>
+                        <p class="text-[#0066cc] text-sm mb-3">CEO & Co-Founder</p>
+                        <p class="text-gray-500 text-sm">20+ years in real estate. Passionate about innovation and
+                            client success.</p>
+                    </div>
+                </div>
+                <div class="leadership-card" data-aos="fade-up" data-aos-delay="50">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Roberts"
+                        class="leadership-image">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold">Michael Roberts</h3>
+                        <p class="text-[#0066cc] text-sm mb-3">President & Co-Founder</p>
+                        <p class="text-gray-500 text-sm">Former investment banker bringing financial expertise to real
+                            estate.</p>
+                    </div>
+                </div>
+                <div class="leadership-card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Jennifer Wong"
+                        class="leadership-image">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold">Jennifer Wong</h3>
+                        <p class="text-[#0066cc] text-sm mb-3">COO</p>
+                        <p class="text-gray-500 text-sm">Operations expert focused on delivering exceptional client
+                            experiences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MILESTONES TIMELINE ==================== -->
+    <section class="py-16">
+        <div class="container">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="section-tag">Our History</span>
+                <h2 class="text-3xl font-bold mt-2">Key Milestones</h2>
+            </div>
+            <div class="max-w-3xl mx-auto">
+                <div class="timeline-item" data-aos="fade-up">
+                    <div class="timeline-year">2012</div>
+                    <div class="timeline-content">
+                        <h3 class="font-bold text-lg">NestFinder Founded</h3>
+                        <p class="text-gray-500">Opened first office in San Francisco with just 5 agents</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="50">
+                    <div class="timeline-year">2015</div>
+                    <div class="timeline-content">
+                        <h3 class="font-bold text-lg">Expansion to Los Angeles</h3>
+                        <p class="text-gray-500">Opened second office, grew team to 50 agents</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="timeline-year">2018</div>
+                    <div class="timeline-content">
+                        <h3 class="font-bold text-lg">$1B in Sales</h3>
+                        <p class="text-gray-500">Reached billion-dollar sales milestone</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="150">
+                    <div class="timeline-year">2020</div>
+                    <div class="timeline-content">
+                        <h3 class="font-bold text-lg">National Expansion</h3>
+                        <p class="text-gray-500">Opened offices in New York, Miami, and Austin</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-content">
+                        <h3 class="font-bold text-lg">10,000 Families Served</h3>
+                        <p class="text-gray-500">Celebrated helping 10,000+ clients find their dream homes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== AWARDS & RECOGNITION ==================== -->
+    <section class="py-16 bg-[#f8f9fa]">
+        <div class="container">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="section-tag">Accolades</span>
+                <h2 class="text-3xl font-bold mt-2">Awards & Recognition</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl p-8 border border-soft" data-aos="fade-up">
+                    <div class="award-badge mb-4">
+                        <i class="bi bi-star-fill"></i> Best Real Estate Company
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Real Estate Excellence Awards 2023</h3>
+                    <p class="text-gray-500">Recognized for outstanding client satisfaction and innovation</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border border-soft" data-aos="fade-up" data-aos-delay="50">
+                    <div class="award-badge mb-4">
+                        <i class="bi bi-trophy-fill"></i> Top Workplace 2022-2024
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Great Place to Work Certified</h3>
+                    <p class="text-gray-500">Three consecutive years of excellence in company culture</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border border-soft" data-aos="fade-up" data-aos-delay="100">
+                    <div class="award-badge mb-4">
+                        <i class="bi bi-graph-up"></i> Fastest-Growing Agency
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Inc. 5000 List 2023</h3>
+                    <p class="text-gray-500">Ranked among America's fastest-growing private companies</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border border-soft" data-aos="fade-up" data-aos-delay="150">
+                    <div class="award-badge mb-4">
+                        <i class="bi bi-chat-heart-fill"></i> Client Choice Award
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">5-Star Rated 4 Years Running</h3>
+                    <p class="text-gray-500">Highest client satisfaction rating in our category</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== COMMUNITY IMPACT ==================== -->
+    <section class="py-16">
+        <div class="container">
+            <div class="bg-gradient-to-r from-[#0066cc] to-[#00a699] rounded-2xl p-8 md:p-12 text-white text-center"
+                data-aos="fade-up">
+                <i class="bi bi-tree-fill text-4xl mb-4 block"></i>
+                <h2 class="text-2xl md:text-3xl font-bold mb-3">Giving Back to Our Communities</h2>
+                <p class="opacity-90 max-w-2xl mx-auto mb-6">
+                    We believe in building stronger neighborhoods. Through our NestFinder Cares program, we've donated
+                    over $2M to local housing initiatives and community development.
+                </p>
+                <div class="flex flex-wrap justify-center gap-8 text-center">
+                    <div>
+                        <div class="text-2xl font-bold">$2M+</div>
+                        <div class="text-sm opacity-80">Community Donations</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold">50+</div>
+                        <div class="text-sm opacity-80">Nonprofit Partners</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold">5,000+</div>
+                        <div class="text-sm opacity-80">Volunteer Hours</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CTA SECTION ==================== -->
+    <section class="py-16 bg-[#f8f9fa]">
+        <div class="container text-center">
+            <div data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">Ready to Start Your Journey?</h2>
+                <p class="text-gray-500 mb-8 max-w-2xl mx-auto">
+                    Whether you're buying, selling, or just exploring, our team is here to help you every step of the
+                    way.
+                </p>
+                <div class="flex gap-4 justify-center flex-wrap">
+                    <a href="contact.html" class="btn-primary px-8 py-3 rounded-full font-semibold">Contact Us Today</a>
+                    <a href="listings.html"
+                        class="bg-white border border-soft px-8 py-3 rounded-full font-semibold hover:bg-gray-50 transition">Browse
+                        Listings</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">NestFinder</div>
+                    <p class="footer-description">Find your perfect home with confidence. Premium real estate services
+                        since 2012.</p>
+                    <div class="equal-housing"><img src="https://placehold.co/120x40/e9ecef/333?text=Equal+Housing+Logo"
+                            alt="Equal Housing Opportunity"></div>
+                    <p class="license">CA DRE #02123456 | FL #CQ1067890</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="listings.html">All Listings</a></li>
+                        <li><a href="map-search.html">Map Search</a></li>
+                        <li><a href="agents.html">Find an Agent</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="mortgage-calculator.html">Mortgage Calculator</a></li>
+                        <li><a href="sell.html">Home Valuation</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-geo-alt"></i> 888 Market St, San Francisco, CA</li>
+                        <li><i class="bi bi-telephone"></i> (800) 555-1234</li>
+                        <li><i class="bi bi-envelope"></i> hello@nestfinder.com</li>
+                    </ul>
+                    <div class="social-links"><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i
+                                class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-linkedin"></i></a></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 NestFinder Real Estate. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 600, once: true });
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        });
+    </script>
+
+</body>
+
+</html>
